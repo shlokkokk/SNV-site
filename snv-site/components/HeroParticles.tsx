@@ -24,7 +24,7 @@ export default function HeroParticles() {
     renderer.setSize(width, height)
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     renderer.shadowMap.enabled = true
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    renderer.shadowMap.type = THREE.PCFShadowMap
     renderer.toneMapping = THREE.ACESFilmicToneMapping
     renderer.toneMappingExposure = 1.15
     container.appendChild(renderer.domElement)
@@ -63,7 +63,7 @@ export default function HeroParticles() {
       })
 
       data.paths.forEach((path) => {
-        const shapes = SVGLoader.createShapes(path)
+        const shapes = path.toShapes()
         shapes.forEach((shape) => {
           const geometry = new THREE.ExtrudeGeometry(shape, {
             depth: depth,
