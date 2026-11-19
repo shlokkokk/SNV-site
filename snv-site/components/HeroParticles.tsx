@@ -6,35 +6,35 @@ import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
 // ─── 3D Official Shree Narayan Vidhyalay Sculpted Monogram ──────────────────
-// An ultra-sharp, physical 3D extrusion of the authentic SNV emblem:
-// - Red Chevron Base ("V") & Upright Pillars ("N")
-// - Dynamic Royal Blue Soaring Flame ("S")
-// - Polished Heritage Gold Trim & Obsidian Medallion
+// 100% Exact geometry derived from the official school SVG:
+// - Exact asymmetric Red Chevron Base
+// - Exact sweeping Royal Blue Flame ("S") with crisp white rim separation
+// - Left & Right Red Vertical Uprights ("N")
+// - Obsidian & Heritage Gold Medallion Backing
 function SNV3DLogo() {
   const emblemGroup = useRef<THREE.Group>(null)
   const { size, viewport } = useThree()
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
 
-  // Fluid responsive positioning and auto-fitting for PC & mobile
+  // Fluid responsive positioning for desktop and mobile
   const isMobile = size.width < 768
   const responsiveScale = isMobile
-    ? Math.min(viewport.width / 5.2, 0.65)
-    : Math.min(viewport.width / 7.2, 0.95)
+    ? Math.min(viewport.width / 5.6, 0.58)
+    : Math.min(viewport.width / 7.6, 0.88)
 
-  const responsivePosX = isMobile ? 0 : Math.min(viewport.width * 0.23, 2.4)
+  const responsivePosX = isMobile ? 0 : Math.min(viewport.width * 0.23, 2.3)
   const responsivePosY = isMobile ? Math.min(viewport.height * 0.2, 1.2) : 0
 
-  // 1. Construct Chevron ("V") Shape
+  // 1. Exact Chevron Base Shape (from gemini-svg.svg)
   const chevronGeometry = useMemo(() => {
     const shape = new THREE.Shape()
-    // Outer V contour
-    shape.moveTo(-1.25, -0.45)
-    shape.lineTo(0, -1.65)
-    shape.lineTo(1.25, -0.45)
-    shape.lineTo(0.85, -0.45)
-    // Inner V contour
-    shape.lineTo(0, -1.25)
-    shape.lineTo(-0.85, -0.45)
+    shape.moveTo(-1.757, -0.657)
+    shape.lineTo(-0.257, -0.657)
+    shape.lineTo(0.386, -1.371)
+    shape.lineTo(1.386, -0.657)
+    shape.lineTo(1.764, -0.657)
+    shape.lineTo(0.243, -1.964)
+    shape.lineTo(-0.379, -1.964)
     shape.closePath()
 
     return new THREE.ExtrudeGeometry(shape, {
@@ -47,17 +47,14 @@ function SNV3DLogo() {
     })
   }, [])
 
-  // 2. Construct Soaring Flame ("S") Shape
+  // 2. Exact Soaring Flame Shape (from gemini-svg.svg)
   const flameGeometry = useMemo(() => {
     const shape = new THREE.Shape()
-    // Starts at top tip
-    shape.moveTo(-0.12, 1.25)
-    // Outer convex curve sweeping down to right pillar
-    shape.bezierCurveTo(0.08, 0.95, 0.55, 0.55, 0.72, -0.42)
-    // Small bottom rounded edge
-    shape.lineTo(0.55, -0.42)
-    // Inner concave curve sweeping back up to the top tip
-    shape.bezierCurveTo(0.35, 0.25, 0.08, 0.68, -0.12, 1.25)
+    shape.moveTo(-0.257, 1.964)
+    shape.bezierCurveTo(-0.129, 1.107, 1.55, 0.857, 1.55, -0.071)
+    shape.bezierCurveTo(1.55, -0.393, 1.407, -0.643, 1.286, -0.821)
+    shape.bezierCurveTo(1.229, 0.214, -0.429, 0.357, -0.429, 1.393)
+    shape.bezierCurveTo(-0.429, 1.643, -0.343, 1.821, -0.257, 1.964)
     shape.closePath()
 
     return new THREE.ExtrudeGeometry(shape, {
@@ -70,6 +67,26 @@ function SNV3DLogo() {
     })
   }, [])
 
+  // 3. Flame White Border Halo
+  const flameBorderGeometry = useMemo(() => {
+    const shape = new THREE.Shape()
+    shape.moveTo(-0.257, 1.964)
+    shape.bezierCurveTo(-0.129, 1.107, 1.55, 0.857, 1.55, -0.071)
+    shape.bezierCurveTo(1.55, -0.393, 1.407, -0.643, 1.286, -0.821)
+    shape.bezierCurveTo(1.229, 0.214, -0.429, 0.357, -0.429, 1.393)
+    shape.bezierCurveTo(-0.429, 1.643, -0.343, 1.821, -0.257, 1.964)
+    shape.closePath()
+
+    return new THREE.ExtrudeGeometry(shape, {
+      depth: 0.24,
+      bevelEnabled: true,
+      bevelSegments: 3,
+      steps: 1,
+      bevelSize: 0.055,
+      bevelThickness: 0.055,
+    })
+  }, [])
+
   useFrame((state) => {
     const t = state.clock.getElapsedTime()
 
@@ -79,8 +96,8 @@ function SNV3DLogo() {
 
     if (emblemGroup.current) {
       // Gentle mouse parallax tilt with ambient float
-      emblemGroup.current.rotation.y = mouse.current.x * 0.5 + Math.sin(t * 0.6) * 0.06
-      emblemGroup.current.rotation.x = -mouse.current.y * 0.35 + Math.cos(t * 0.8) * 0.04
+      emblemGroup.current.rotation.y = mouse.current.x * 0.45 + Math.sin(t * 0.5) * 0.05
+      emblemGroup.current.rotation.x = -mouse.current.y * 0.3 + Math.cos(t * 0.7) * 0.03
     }
   })
 
@@ -95,8 +112,8 @@ function SNV3DLogo() {
       scale={responsiveScale}
     >
       {/* ─── Luxury Obsidian & Heritage Gold Medallion Backing ─── */}
-      <mesh position={[0, -0.1, -0.22]}>
-        <cylinderGeometry args={[2.0, 2.05, 0.12, 64]} />
+      <mesh position={[0, -0.1, -0.25]}>
+        <cylinderGeometry args={[2.3, 2.35, 0.12, 64]} />
         <meshStandardMaterial
           color="#141414"
           roughness={0.3}
@@ -105,8 +122,8 @@ function SNV3DLogo() {
       </mesh>
 
       {/* Outer Polished Heritage Gold Bezel Ring */}
-      <mesh position={[0, -0.1, -0.16]}>
-        <torusGeometry args={[1.98, 0.035, 24, 80]} />
+      <mesh position={[0, -0.1, -0.18]}>
+        <torusGeometry args={[2.28, 0.038, 24, 80]} />
         <meshStandardMaterial
           color="#C8963E"
           metalness={0.95}
@@ -115,8 +132,8 @@ function SNV3DLogo() {
       </mesh>
 
       {/* Inner Fine Gold Hairline Ring */}
-      <mesh position={[0, -0.1, -0.15]}>
-        <torusGeometry args={[1.82, 0.015, 16, 80]} />
+      <mesh position={[0, -0.1, -0.17]}>
+        <torusGeometry args={[2.1, 0.016, 16, 80]} />
         <meshStandardMaterial
           color="#FAF6EE"
           metalness={0.9}
@@ -125,10 +142,10 @@ function SNV3DLogo() {
       </mesh>
 
       {/* ─── Left Red Vertical Pillar of N ─── */}
-      <mesh position={[-0.72, 0.38, 0]}>
-        <boxGeometry args={[0.26, 1.85, 0.18]} />
+      <mesh position={[-0.421, 0.589, 0]}>
+        <boxGeometry args={[0.271, 2.25, 0.18]} />
         <meshPhysicalMaterial
-          color="#E61E14"
+          color="#E32219"
           roughness={0.2}
           metalness={0.65}
           clearcoat={1.0}
@@ -137,10 +154,10 @@ function SNV3DLogo() {
       </mesh>
 
       {/* ─── Right Red Vertical Pillar of N ─── */}
-      <mesh position={[0.72, 0.38, 0]}>
-        <boxGeometry args={[0.26, 1.85, 0.18]} />
+      <mesh position={[1.621, 0.554, 0]}>
+        <boxGeometry args={[0.285, 2.25, 0.18]} />
         <meshPhysicalMaterial
-          color="#E61E14"
+          color="#E32219"
           roughness={0.2}
           metalness={0.65}
           clearcoat={1.0}
@@ -151,7 +168,7 @@ function SNV3DLogo() {
       {/* ─── Bottom Red Chevron of V ─── */}
       <mesh geometry={chevronGeometry} position={[0, 0, -0.08]}>
         <meshPhysicalMaterial
-          color="#E61E14"
+          color="#E32219"
           roughness={0.2}
           metalness={0.65}
           clearcoat={1.0}
@@ -159,10 +176,15 @@ function SNV3DLogo() {
         />
       </mesh>
 
-      {/* ─── Soaring Royal Blue Flame of S ─── */}
+      {/* ─── Soaring Royal Blue Flame of S with Crisp White Rim ─── */}
+      {/* White Rim Layer */}
+      <mesh geometry={flameBorderGeometry} position={[0, 0, -0.07]}>
+        <meshStandardMaterial color="#FFFFFF" roughness={0.3} />
+      </mesh>
+      {/* Main Royal Blue Core */}
       <mesh geometry={flameGeometry} position={[0, 0, -0.05]}>
         <meshPhysicalMaterial
-          color="#0052CC"
+          color="#002AE8"
           roughness={0.15}
           metalness={0.5}
           clearcoat={1.0}
@@ -171,8 +193,8 @@ function SNV3DLogo() {
       </mesh>
 
       {/* ─── Vadodara Inscription Base Bar ─── */}
-      <mesh position={[0, -1.82, 0]}>
-        <boxGeometry args={[2.1, 0.04, 0.06]} />
+      <mesh position={[0, -2.15, 0]}>
+        <boxGeometry args={[2.4, 0.045, 0.06]} />
         <meshStandardMaterial
           color="#C8963E"
           metalness={0.9}
@@ -180,10 +202,10 @@ function SNV3DLogo() {
         />
       </mesh>
 
-      {/* Ambient Sparkles of Excellence */}
-      {[-1.2, 1.2, -1.5, 1.4].map((x, i) => (
-        <mesh key={i} position={[x, (i % 2 === 0 ? 0.9 : -0.7), 0.3]}>
-          <sphereGeometry args={[0.022, 12, 12]} />
+      {/* Ambient Sparkles */}
+      {[-1.4, 1.4, -1.7, 1.6].map((x, i) => (
+        <mesh key={i} position={[x, (i % 2 === 0 ? 1.0 : -0.8), 0.3]}>
+          <sphereGeometry args={[0.024, 12, 12]} />
           <meshBasicMaterial color="#C8963E" />
         </mesh>
       ))}
@@ -211,7 +233,7 @@ export default function HeroParticles() {
         color="#FFE4B5"
       />
 
-      <Float speed={1.6} rotationIntensity={0.12} floatIntensity={0.25}>
+      <Float speed={1.5} rotationIntensity={0.1} floatIntensity={0.22}>
         <SNV3DLogo />
       </Float>
     </Canvas>
