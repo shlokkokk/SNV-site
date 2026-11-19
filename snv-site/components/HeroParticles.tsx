@@ -1,170 +1,263 @@
 'use client'
 
-import { useRef, useMemo } from 'react'
-import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Float } from '@react-three/drei'
+import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
+import { SVGLoader } from 'three/examples/jsm/loaders/SVGLoader.js'
 
-// ─── 3D Official Heritage Plaque of Shree Narayan Vidhyalay ─────────────────
-// An elite architectural 3D glass & heritage gold installation featuring
-// the 100% exact official school logo with full typography and curves.
-function OfficialSNVEmblem() {
-  const groupRef = useRef<THREE.Group>(null)
-  const { size, viewport } = useThree()
-  const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
+export default function HeroParticles() {
+  const containerRef = useRef<HTMLDivElement>(null)
 
-  // Fluid responsive positioning for desktop and mobile:
-  // Desktop: comfortably anchored in the right hemisphere with zero overlap onto text
-  // Mobile: elevated in the upper portion so text remains 100% readable
-  const isMobile = size.width < 768
-  const responsiveScale = isMobile
-    ? Math.min(viewport.width / 5.4, 0.58)
-    : Math.min(viewport.width / 8.5, 0.85)
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) return
 
-  const responsivePosX = isMobile ? 0 : Math.min(viewport.width * 0.28, 2.7)
-  const responsivePosY = isMobile ? Math.min(viewport.height * 0.22, 1.4) : 0
+    // 1. Scene, Camera & Renderer Setup
+    const scene = new THREE.Scene()
 
-  // Load the 1800x2340 vector SVG texture
-  const logoTexture = useMemo(() => {
-    if (typeof window === 'undefined') return null
-    const loader = new THREE.TextureLoader()
-    const tex = loader.load('/snv_logo.svg')
-    tex.colorSpace = THREE.SRGBColorSpace
-    tex.anisotropy = 16
-    tex.minFilter = THREE.LinearMipmapLinearFilter
-    tex.magFilter = THREE.LinearFilter
-    return tex
+    const width = container.clientWidth || window.innerWidth
+    const height = container.clientHeight || window.innerHeight
+
+    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 2000)
+    camera.position.set(0, 0, 950)
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' })
+    renderer.setSize(width, height)
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+    renderer.shadowMap.enabled = true
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap
+    renderer.toneMapping = THREE.ACESFilmicToneMapping
+    renderer.toneMappingExposure = 1.15
+    container.appendChild(renderer.domElement)
+
+    // 2. Studio Lighting
+    const ambientLight = new THREE.AmbientLight(0xfff8ed, 1.6)
+    scene.add(ambientLight)
+
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4)
+    keyLight.position.set(300, 400, 500)
+    keyLight.castShadow = true
+    scene.add(keyLight)
+
+    const rimLight = new THREE.DirectionalLight(0xc8963e, 1.4)
+    rimLight.position.set(-400, -200, -300)
+    scene.add(rimLight)
+
+    const frontFill = new THREE.DirectionalLight(0xffffff, 0.8)
+    frontFill.position.set(0, 0, 600)
+    scene.add(frontFill)
+
+    // 3. Parent Group for the Entire 3D Logo
+    const logoGroup = new THREE.Group()
+    scene.add(logoGroup)
+
+    // Helper function to extrude vector shapes into 3D meshes
+    function createExtrudedPart(svgString: string, colorHex: number, depth: number, zOffset: number, bevelSize = 2.5) {
+      const loader = new SVGLoader()
+      const data = loader.parse(svgString)
+      const partGroup = new THREE.Group()
+
+      const material = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.28,
+        metalness: 0.18,
+      })
+
+      data.paths.forEach((path) => {
+        const shapes = SVGLoader.createShapes(path)
+        shapes.forEach((shape) => {
+          const geometry = new THREE.ExtrudeGeometry(shape, {
+            depth: depth,
+            bevelEnabled: true,
+            bevelThickness: bevelSize,
+            bevelSize: bevelSize,
+            bevelSegments: 4,
+            curveSegments: 32,
+          })
+
+          const mesh = new THREE.Mesh(geometry, material)
+          mesh.castShadow = true
+          mesh.receiveShadow = true
+          mesh.position.z = zOffset
+          partGroup.add(mesh)
+        })
+      })
+
+      // Flip Y-axis because SVG coordinates go top-down while Three.js goes bottom-up
+      partGroup.scale.y = -1
+      partGroup.position.set(-300, 390, 0) // Center the 600x780 coordinate space at (0,0,0)
+      return partGroup
+    }
+
+    // 4. Build 3D Geometric Elements
+
+    // A. Left Vertical Red Pillar
+    const leftPillarSVG = `<svg xmlns="http://www.w3.org/2000/svg"><path d="M 260 150 H 298 V 465 H 260 Z"/></svg>`
+    logoGroup.add(createExtrudedPart(leftPillarSVG, 0xE32219, 22, 0))
+
+    // B. Right Vertical Red Pillar
+    const rightPillarSVG = `<svg xmlns="http://www.w3.org/2000/svg"><path d="M 545 155 H 585 V 470 H 545 Z"/></svg>`
+    logoGroup.add(createExtrudedPart(rightPillarSVG, 0xE32219, 22, 0))
+
+    // C. Bottom Red Chevron / Base
+    const chevronSVG = `<svg xmlns="http://www.w3.org/2000/svg"><path d="M 92,482 L 302,482 L 392,582 L 532,482 L 585,482 L 372,665 L 285,665 Z"/></svg>`
+    logoGroup.add(createExtrudedPart(chevronSVG, 0xE32219, 24, 2))
+
+    // D. White Backing Frame for Blue S-Curve (creates crisp 3D separation)
+    const whiteBackSVG = `<svg xmlns="http://www.w3.org/2000/svg">
+      <path d="M 302,108 C 324,230 562,265 562,400 C 562,448 540,486 520,512 C 506,365 271,343 271,195 C 271,156 286,129 302,108 Z"/>
+    </svg>`
+    logoGroup.add(createExtrudedPart(whiteBackSVG, 0xFFFFFF, 26, 8, 1.5))
+
+    // E. Central Blue Flame / S-Curve (raised slightly forward for depth)
+    const blueCurveSVG = `<svg xmlns="http://www.w3.org/2000/svg">
+      <path d="M 302,115 C 320,235 555,270 555,400 C 555,445 535,480 518,505 C 510,360 278,340 278,195 C 278,160 290,135 302,115 Z"/>
+    </svg>`
+    logoGroup.add(createExtrudedPart(blueCurveSVG, 0x002AE8, 28, 12, 2.5))
+
+    // F. Outer Dark Navy Curved Border Line (smooth TubeGeometry)
+    const arcCurve = new THREE.CurvePath<THREE.Vector3>()
+    arcCurve.add(new THREE.LineCurve3(new THREE.Vector3(88, 465, 0), new THREE.Vector3(88, 245, 0)))
+
+    // EllipseCurve for corner arc
+    const cornerArc = new THREE.EllipseCurve(250, 245, 162, 162, Math.PI, Math.PI * 1.5, false)
+    const arcPoints = cornerArc.getPoints(32).map((p) => new THREE.Vector3(p.x, p.y, 0))
+    arcCurve.add(new THREE.CatmullRomCurve3(arcPoints))
+    arcCurve.add(new THREE.LineCurve3(new THREE.Vector3(250, 83, 0), new THREE.Vector3(575, 83, 0)))
+
+    const tubeGeo = new THREE.TubeGeometry(arcCurve, 80, 3.2, 12, false)
+    const navyMat = new THREE.MeshStandardMaterial({ color: 0x1C245B, roughness: 0.3 })
+    const navyBorderMesh = new THREE.Mesh(tubeGeo, navyMat)
+    navyBorderMesh.scale.y = -1
+    navyBorderMesh.position.set(-300, 390, 10)
+    logoGroup.add(navyBorderMesh)
+
+    // G. Horizontal Maroon/Red Divider Bar
+    const dividerSVG = `<svg xmlns="http://www.w3.org/2000/svg"><path d="M 38 683 H 585 V 689 H 38 Z"/></svg>`
+    logoGroup.add(createExtrudedPart(dividerSVG, 0xA82A24, 16, 4, 1))
+
+    // 5. High-DPI Vector Typography Overlay ("SHREE NARAYAN VIDHYALAY" & "VADODARA")
+    const textSVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 780" width="1200" height="1560">
+        <defs>
+          <path id="textArc" d="M 65,465 L 65,245 A 185,185 0 0 1 250,60 L 580,60" fill="none" />
+        </defs>
+        <text font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="47" fill="#BD201A" letter-spacing="1.8">
+          <textPath href="#textArc" startOffset="0%">SHREE NARAYAN VIDHYALAY</textPath>
+        </text>
+        <text x="290" y="756" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="68" fill="#0A239E" letter-spacing="2">
+          VADODARA
+        </text>
+      </svg>
+    `
+
+    const img = new Image()
+    const svgBlob = new Blob([textSVG], { type: 'image/svg+xml;charset=utf-8' })
+    const url = URL.createObjectURL(svgBlob)
+
+    img.onload = () => {
+      const texture = new THREE.Texture(img)
+      texture.colorSpace = THREE.SRGBColorSpace
+      texture.needsUpdate = true
+
+      const textPlaneGeo = new THREE.PlaneGeometry(600, 780)
+      const textPlaneMat = new THREE.MeshStandardMaterial({
+        map: texture,
+        transparent: true,
+        roughness: 0.35,
+        depthWrite: false,
+      })
+
+      // Layer 3 subtle planes closely together for crisp 3D thickness
+      for (let i = 0; i < 3; i++) {
+        const textMesh = new THREE.Mesh(textPlaneGeo, textPlaneMat)
+        textMesh.position.z = 10 + i * 1.5
+        logoGroup.add(textMesh)
+      }
+      URL.revokeObjectURL(url)
+    }
+    img.src = url
+
+    // 6. Dynamic Responsive Layout & Positioning
+    const updateLayout = () => {
+      const w = container.clientWidth || window.innerWidth
+      const h = container.clientHeight || window.innerHeight
+
+      camera.aspect = w / h
+      camera.updateProjectionMatrix()
+      renderer.setSize(w, h)
+
+      const isMobile = w < 768
+      if (isMobile) {
+        // Mobile: Centered, elevated in upper third so text is 100% clear
+        const scale = Math.min(w / 750, 0.52)
+        logoGroup.scale.set(scale, scale, scale)
+        logoGroup.position.set(0, h * 0.14, 0)
+      } else {
+        // Desktop: Anchored comfortably in right half without colliding with title
+        const scale = Math.min(w / 1400, 0.78)
+        logoGroup.scale.set(scale, scale, scale)
+        // Position on the right side
+        const posX = Math.min(w * 0.22, 280)
+        logoGroup.position.set(posX, 10, 0)
+      }
+    }
+
+    updateLayout()
+    window.addEventListener('resize', updateLayout)
+
+    // 7. Interactive Mouse Parallax (smooth damped tracking)
+    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 }
+
+    const onMouseMove = (e: MouseEvent) => {
+      mouse.targetX = (e.clientX / window.innerWidth) * 2 - 1
+      mouse.targetY = -(e.clientY / window.innerHeight) * 2 + 1
+    }
+    window.addEventListener('mousemove', onMouseMove)
+
+    // 8. Animation Loop
+    let animId: number
+    const clock = new THREE.Clock()
+
+    const animate = () => {
+      animId = requestAnimationFrame(animate)
+      const elapsed = clock.getElapsedTime()
+
+      // Smooth inertia tracking
+      mouse.x += (mouse.targetX - mouse.x) * 0.05
+      mouse.y += (mouse.targetY - mouse.y) * 0.05
+
+      // Natural 3D tilt tracking cursor + gentle ambient breathing float
+      logoGroup.rotation.y = mouse.x * 0.35 + Math.sin(elapsed * 0.8) * 0.06
+      logoGroup.rotation.x = -mouse.y * 0.25 + Math.cos(elapsed * 0.6) * 0.04
+      logoGroup.position.y += Math.sin(elapsed * 1.2) * 0.15
+
+      renderer.render(scene, camera)
+    }
+
+    animate()
+
+    // Cleanup
+    return () => {
+      cancelAnimationFrame(animId)
+      window.removeEventListener('resize', updateLayout)
+      window.removeEventListener('mousemove', onMouseMove)
+      renderer.dispose()
+      if (container.contains(renderer.domElement)) {
+        container.removeChild(renderer.domElement)
+      }
+    }
   }, [])
 
-  // Proportions of 600x780 SVG -> 2.4w x 3.12h
-  const plaqueWidth = 2.45
-  const plaqueHeight = 3.18
-  const plaqueDepth = 0.08
-
-  useFrame((state) => {
-    const t = state.clock.getElapsedTime()
-
-    // Smooth inertia tracking
-    mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.05
-    mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.05
-
-    if (groupRef.current) {
-      // Gentle mouse parallax tilt with ambient float
-      groupRef.current.rotation.y = mouse.current.x * 0.45 + Math.sin(t * 0.4) * 0.04
-      groupRef.current.rotation.x = -mouse.current.y * 0.3 + Math.cos(t * 0.5) * 0.03
-    }
-  })
-
   return (
-    <group
-      ref={groupRef}
-      onPointerMove={(e) => {
-        mouse.current.targetX = (e.clientX / size.width) * 2 - 1
-        mouse.current.targetY = -(e.clientY / size.height) * 2 + 1
+    <div
+      ref={containerRef}
+      style={{
+        width: '100%',
+        height: '100%',
+        position: 'absolute',
+        inset: 0,
+        pointerEvents: 'none',
       }}
-      position={[responsivePosX, responsivePosY, 0]}
-      scale={responsiveScale}
-    >
-      {/* ─── Frosted Smoked Glass Plaque Slab ─── */}
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[plaqueWidth, plaqueHeight, plaqueDepth]} />
-        <meshPhysicalMaterial
-          color="#0F0F0F"
-          roughness={0.2}
-          metalness={0.2}
-          transmission={0.6}
-          ior={1.5}
-          thickness={0.5}
-          reflectivity={0.8}
-          clearcoat={1.0}
-          clearcoatRoughness={0.1}
-          transparent
-          opacity={0.92}
-        />
-      </mesh>
-
-      {/* ─── Heritage Gold Border Frame ─── */}
-      {/* Top Bar */}
-      <mesh position={[0, plaqueHeight / 2 + 0.015, 0]}>
-        <boxGeometry args={[plaqueWidth + 0.06, 0.03, plaqueDepth + 0.03]} />
-        <meshStandardMaterial color="#C8963E" metalness={0.95} roughness={0.18} />
-      </mesh>
-      {/* Bottom Bar */}
-      <mesh position={[0, -plaqueHeight / 2 - 0.015, 0]}>
-        <boxGeometry args={[plaqueWidth + 0.06, 0.03, plaqueDepth + 0.03]} />
-        <meshStandardMaterial color="#C8963E" metalness={0.95} roughness={0.18} />
-      </mesh>
-      {/* Left Bar */}
-      <mesh position={[-plaqueWidth / 2 - 0.015, 0, 0]}>
-        <boxGeometry args={[0.03, plaqueHeight + 0.06, plaqueDepth + 0.03]} />
-        <meshStandardMaterial color="#C8963E" metalness={0.95} roughness={0.18} />
-      </mesh>
-      {/* Right Bar */}
-      <mesh position={[plaqueWidth / 2 + 0.015, 0, 0]}>
-        <boxGeometry args={[0.03, plaqueHeight + 0.06, plaqueDepth + 0.03]} />
-        <meshStandardMaterial color="#C8963E" metalness={0.95} roughness={0.18} />
-      </mesh>
-
-      {/* ─── Corner Gold Rivets / Fasteners ─── */}
-      {[
-        [-plaqueWidth / 2 + 0.1, plaqueHeight / 2 - 0.1],
-        [plaqueWidth / 2 - 0.1, plaqueHeight / 2 - 0.1],
-        [-plaqueWidth / 2 + 0.1, -plaqueHeight / 2 + 0.1],
-        [plaqueWidth / 2 - 0.1, -plaqueHeight / 2 + 0.1],
-      ].map(([x, y], i) => (
-        <mesh key={i} position={[x, y, plaqueDepth / 2 + 0.01]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[0.035, 0.035, 0.02, 16]} />
-          <meshStandardMaterial color="#E8B86D" metalness={0.95} roughness={0.15} />
-        </mesh>
-      ))}
-
-      {/* ─── The Official Vector Logo (Front Face) ─── */}
-      {logoTexture && (
-        <mesh position={[0, 0, plaqueDepth / 2 + 0.005]}>
-          <planeGeometry args={[plaqueWidth - 0.15, plaqueHeight - 0.15]} />
-          <meshStandardMaterial
-            map={logoTexture}
-            transparent
-            roughness={0.25}
-            metalness={0.1}
-          />
-        </mesh>
-      )}
-
-      {/* ─── Subtle Ambient Golden Thought Sparks ─── */}
-      {[-1.5, 1.5, -1.8, 1.7].map((x, i) => (
-        <mesh key={i} position={[x, (i % 2 === 0 ? 1.2 : -1.0), 0.2]}>
-          <sphereGeometry args={[0.02, 12, 12]} />
-          <meshBasicMaterial color="#C8963E" />
-        </mesh>
-      ))}
-    </group>
-  )
-}
-
-// ─── Main Canvas ────────────────────────────────────────────────────────────
-export default function HeroParticles() {
-  return (
-    <Canvas
-      camera={{ position: [0, 0, 6.2], fov: 45 }}
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      style={{ background: 'transparent' }}
-    >
-      <ambientLight intensity={1.4} />
-      <directionalLight position={[6, 8, 7]} intensity={2.6} color="#FFF8E7" />
-      <directionalLight position={[-6, -4, -4]} intensity={1.2} color="#C8963E" />
-      <spotLight
-        position={[0, 6, 5]}
-        intensity={2.2}
-        angle={0.6}
-        penumbra={1}
-        color="#FFE4B5"
-      />
-
-      <Float speed={1.5} rotationIntensity={0.08} floatIntensity={0.2}>
-        <OfficialSNVEmblem />
-      </Float>
-    </Canvas>
+    />
   )
 }
