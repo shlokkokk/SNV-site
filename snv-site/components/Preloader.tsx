@@ -141,6 +141,21 @@ export default function Preloader() {
           userSelect: 'none',
         }}
       >
+        {/* Official School Crest */}
+        <div className="preloader-text-reveal" style={{ marginBottom: '1.25rem' }}>
+          <img
+            src="/snv_logo_transparent.png"
+            alt="Shree Narayan Vidhyalay"
+            style={{
+              height: '68px',
+              width: 'auto',
+              display: 'block',
+              margin: '0 auto',
+              filter: 'drop-shadow(0 4px 20px rgba(0,0,0,0.8))',
+            }}
+          />
+        </div>
+
         {/* Eyebrow badge */}
         <div className="preloader-text-reveal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
           <span style={{ width: '1.5rem', height: '1px', background: 'linear-gradient(to right, transparent, #C8963E)' }} />

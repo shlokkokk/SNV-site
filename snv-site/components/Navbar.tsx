@@ -49,8 +49,13 @@ export default function Navbar() {
           transition: 'backdrop-filter 0.4s ease, background 0.4s ease',
         }}
       >
-        <Link href="#hero" className="navbar__logo" onClick={closeMenu}>
-          Shree Narayan Vidhyalay
+        <Link href="#hero" className="navbar__logo" onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+          <img
+            src="/snv_logo_transparent.png"
+            alt="Shree Narayan Vidhyalay"
+            style={{ height: '34px', width: 'auto', display: 'block' }}
+          />
+          <span>Shree Narayan Vidhyalay</span>
         </Link>
 
         {/* Desktop links */}

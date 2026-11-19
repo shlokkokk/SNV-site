@@ -5,50 +5,69 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Float } from '@react-three/drei'
 import * as THREE from 'three'
 
-// ─── Celestial Armillary of Vidhya (Knowledge & Heritage) ───────────────────
-// A bespoke, high-precision astronomical astrolabe / armillary sphere
-// representing the timeless pursuit of wisdom across Science, Commerce & Arts.
-function ArmillarySphere() {
-  const masterGroup = useRef<THREE.Group>(null)
-  const ring1Ref = useRef<THREE.Group>(null)
-  const ring2Ref = useRef<THREE.Group>(null)
-  const ring3Ref = useRef<THREE.Group>(null)
-  const coreRef = useRef<THREE.Mesh>(null)
-  const orbit1Ref = useRef<THREE.Group>(null)
-  const orbit2Ref = useRef<THREE.Group>(null)
-  const orbit3Ref = useRef<THREE.Group>(null)
-
+// ─── 3D Official Shree Narayan Vidhyalay Sculpted Monogram ──────────────────
+// An ultra-sharp, physical 3D extrusion of the authentic SNV emblem:
+// - Red Chevron Base ("V") & Upright Pillars ("N")
+// - Dynamic Royal Blue Soaring Flame ("S")
+// - Polished Heritage Gold Trim & Obsidian Medallion
+function SNV3DLogo() {
+  const emblemGroup = useRef<THREE.Group>(null)
   const { size, viewport } = useThree()
   const mouse = useRef({ x: 0, y: 0, targetX: 0, targetY: 0 })
 
-  // Perfectly dynamic responsive sizing & positioning:
-  // Desktop: comfortably anchored in the right hemisphere without edge clipping
-  // Mobile: elevated in the upper third behind/above title so typography stays clean
+  // Fluid responsive positioning and auto-fitting for PC & mobile
   const isMobile = size.width < 768
   const responsiveScale = isMobile
-    ? Math.min(viewport.width / 5.8, 0.68)
-    : Math.min(viewport.width / 7.8, 1.05)
+    ? Math.min(viewport.width / 5.2, 0.65)
+    : Math.min(viewport.width / 7.2, 0.95)
 
-  const responsivePosX = isMobile ? 0 : Math.min(viewport.width * 0.22, 2.3)
-  const responsivePosY = isMobile ? Math.min(viewport.height * 0.22, 1.4) : 0
+  const responsivePosX = isMobile ? 0 : Math.min(viewport.width * 0.23, 2.4)
+  const responsivePosY = isMobile ? Math.min(viewport.height * 0.2, 1.2) : 0
 
-  // Golden stardust coordinates
-  const stardust = useMemo(() => {
-    const points: [number, number, number][] = []
-    for (let i = 0; i < 48; i++) {
-      const u = Math.random()
-      const v = Math.random()
-      const theta = u * 2.0 * Math.PI
-      const phi = Math.acos(2.0 * v - 1.0)
-      const r = 1.3 + Math.random() * 1.5
-      const sinPhi = Math.sin(phi)
-      points.push([
-        r * sinPhi * Math.cos(theta),
-        r * sinPhi * Math.sin(theta),
-        r * Math.cos(phi),
-      ])
-    }
-    return points
+  // 1. Construct Chevron ("V") Shape
+  const chevronGeometry = useMemo(() => {
+    const shape = new THREE.Shape()
+    // Outer V contour
+    shape.moveTo(-1.25, -0.45)
+    shape.lineTo(0, -1.65)
+    shape.lineTo(1.25, -0.45)
+    shape.lineTo(0.85, -0.45)
+    // Inner V contour
+    shape.lineTo(0, -1.25)
+    shape.lineTo(-0.85, -0.45)
+    shape.closePath()
+
+    return new THREE.ExtrudeGeometry(shape, {
+      depth: 0.16,
+      bevelEnabled: true,
+      bevelSegments: 4,
+      steps: 1,
+      bevelSize: 0.035,
+      bevelThickness: 0.035,
+    })
+  }, [])
+
+  // 2. Construct Soaring Flame ("S") Shape
+  const flameGeometry = useMemo(() => {
+    const shape = new THREE.Shape()
+    // Starts at top tip
+    shape.moveTo(-0.12, 1.25)
+    // Outer convex curve sweeping down to right pillar
+    shape.bezierCurveTo(0.08, 0.95, 0.55, 0.55, 0.72, -0.42)
+    // Small bottom rounded edge
+    shape.lineTo(0.55, -0.42)
+    // Inner concave curve sweeping back up to the top tip
+    shape.bezierCurveTo(0.35, 0.25, 0.08, 0.68, -0.12, 1.25)
+    shape.closePath()
+
+    return new THREE.ExtrudeGeometry(shape, {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelSegments: 5,
+      steps: 1,
+      bevelSize: 0.03,
+      bevelThickness: 0.03,
+    })
   }, [])
 
   useFrame((state) => {
@@ -58,43 +77,16 @@ function ArmillarySphere() {
     mouse.current.x += (mouse.current.targetX - mouse.current.x) * 0.05
     mouse.current.y += (mouse.current.targetY - mouse.current.y) * 0.05
 
-    if (masterGroup.current) {
-      masterGroup.current.rotation.y = mouse.current.x * 0.5 + Math.sin(t * 0.15) * 0.1
-      masterGroup.current.rotation.x = -mouse.current.y * 0.35 + Math.cos(t * 0.2) * 0.08
+    if (emblemGroup.current) {
+      // Gentle mouse parallax tilt with ambient float
+      emblemGroup.current.rotation.y = mouse.current.x * 0.5 + Math.sin(t * 0.6) * 0.06
+      emblemGroup.current.rotation.x = -mouse.current.y * 0.35 + Math.cos(t * 0.8) * 0.04
     }
-
-    // Outer Equator Ring (Slow majestic precession)
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z = t * 0.12
-    }
-
-    // Middle Meridian Ring (Counter-rotational gyroscopic balance)
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.y = -t * 0.18
-      ring2Ref.current.rotation.x = Math.sin(t * 0.2) * 0.2
-    }
-
-    // Inner Diagonal Ring (Quick orbital drift)
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x = t * 0.22
-      ring3Ref.current.rotation.z = -t * 0.15
-    }
-
-    // Faceted Crystal Core Rotation
-    if (coreRef.current) {
-      coreRef.current.rotation.y = t * 0.3
-      coreRef.current.rotation.x = Math.sin(t * 0.4) * 0.2
-    }
-
-    // Academic Satellites (Science, Commerce, Arts)
-    if (orbit1Ref.current) orbit1Ref.current.rotation.y = t * 0.45
-    if (orbit2Ref.current) orbit2Ref.current.rotation.x = t * 0.35
-    if (orbit3Ref.current) orbit3Ref.current.rotation.z = t * 0.4
   })
 
   return (
     <group
-      ref={masterGroup}
+      ref={emblemGroup}
       onPointerMove={(e) => {
         mouse.current.targetX = (e.clientX / size.width) * 2 - 1
         mouse.current.targetY = -(e.clientY / size.height) * 2 + 1
@@ -102,119 +94,97 @@ function ArmillarySphere() {
       position={[responsivePosX, responsivePosY, 0]}
       scale={responsiveScale}
     >
-      {/* ─── Center Luminous Light of Vidhya (Knowledge) ─── */}
-      <pointLight color="#FFE898" intensity={4} distance={4} />
+      {/* ─── Luxury Obsidian & Heritage Gold Medallion Backing ─── */}
+      <mesh position={[0, -0.1, -0.22]}>
+        <cylinderGeometry args={[2.0, 2.05, 0.12, 64]} />
+        <meshStandardMaterial
+          color="#141414"
+          roughness={0.3}
+          metalness={0.7}
+        />
+      </mesh>
 
-      {/* Radiant Faceted Icosahedron Gem (The Heart of Wisdom) */}
-      <mesh ref={coreRef}>
-        <icosahedronGeometry args={[0.55, 0]} />
+      {/* Outer Polished Heritage Gold Bezel Ring */}
+      <mesh position={[0, -0.1, -0.16]}>
+        <torusGeometry args={[1.98, 0.035, 24, 80]} />
+        <meshStandardMaterial
+          color="#C8963E"
+          metalness={0.95}
+          roughness={0.15}
+        />
+      </mesh>
+
+      {/* Inner Fine Gold Hairline Ring */}
+      <mesh position={[0, -0.1, -0.15]}>
+        <torusGeometry args={[1.82, 0.015, 16, 80]} />
+        <meshStandardMaterial
+          color="#FAF6EE"
+          metalness={0.9}
+          roughness={0.2}
+        />
+      </mesh>
+
+      {/* ─── Left Red Vertical Pillar of N ─── */}
+      <mesh position={[-0.72, 0.38, 0]}>
+        <boxGeometry args={[0.26, 1.85, 0.18]} />
         <meshPhysicalMaterial
-          color="#FFF2CE"
-          roughness={0.1}
-          metalness={0.15}
-          transmission={0.8}
-          ior={1.6}
-          thickness={1.2}
-          reflectivity={0.9}
-          clearcoat={1}
+          color="#E61E14"
+          roughness={0.2}
+          metalness={0.65}
+          clearcoat={1.0}
           clearcoatRoughness={0.1}
         />
       </mesh>
 
-      {/* Internal Golden Emitting Core */}
-      <mesh>
-        <sphereGeometry args={[0.22, 24, 24]} />
-        <meshBasicMaterial color="#FFCF55" />
+      {/* ─── Right Red Vertical Pillar of N ─── */}
+      <mesh position={[0.72, 0.38, 0]}>
+        <boxGeometry args={[0.26, 1.85, 0.18]} />
+        <meshPhysicalMaterial
+          color="#E61E14"
+          roughness={0.2}
+          metalness={0.65}
+          clearcoat={1.0}
+          clearcoatRoughness={0.1}
+        />
       </mesh>
 
-      {/* ─── Ring 1: Primary Heritage Gold Equator Ring ─── */}
-      <group ref={ring1Ref}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <torusGeometry args={[1.9, 0.032, 24, 80]} />
-          <meshStandardMaterial
-            color="#C8963E"
-            metalness={0.92}
-            roughness={0.18}
-          />
-        </mesh>
-        {/* Cardinal Meridian Marker Nodes on Equator */}
-        {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((angle, i) => (
-          <mesh
-            key={i}
-            position={[Math.cos(angle) * 1.9, 0, Math.sin(angle) * 1.9]}
-          >
-            <sphereGeometry args={[0.065, 16, 16]} />
-            <meshStandardMaterial color="#FAF6EE" metalness={0.95} roughness={0.1} />
-          </mesh>
-        ))}
-      </group>
+      {/* ─── Bottom Red Chevron of V ─── */}
+      <mesh geometry={chevronGeometry} position={[0, 0, -0.08]}>
+        <meshPhysicalMaterial
+          color="#E61E14"
+          roughness={0.2}
+          metalness={0.65}
+          clearcoat={1.0}
+          clearcoatRoughness={0.1}
+        />
+      </mesh>
 
-      {/* ─── Ring 2: Antique Bronze Polar Meridian Ring ─── */}
-      <group ref={ring2Ref} rotation={[0.4, 0.6, 0]}>
-        <mesh>
-          <torusGeometry args={[1.58, 0.026, 24, 72]} />
-          <meshStandardMaterial
-            color="#8B3A2A"
-            metalness={0.85}
-            roughness={0.25}
-          />
-        </mesh>
-        <mesh rotation={[0, 0, Math.PI / 4]}>
-          <torusGeometry args={[1.56, 0.012, 16, 64]} />
-          <meshStandardMaterial
-            color="#C8963E"
-            metalness={0.9}
-            roughness={0.2}
-          />
-        </mesh>
-      </group>
+      {/* ─── Soaring Royal Blue Flame of S ─── */}
+      <mesh geometry={flameGeometry} position={[0, 0, -0.05]}>
+        <meshPhysicalMaterial
+          color="#0052CC"
+          roughness={0.15}
+          metalness={0.5}
+          clearcoat={1.0}
+          clearcoatRoughness={0.08}
+        />
+      </mesh>
 
-      {/* ─── Ring 3: Fine Ecliptic Gold Ring with Degree Ticks ─── */}
-      <group ref={ring3Ref} rotation={[-0.5, 0.3, 0.4]}>
-        <mesh>
-          <torusGeometry args={[1.25, 0.022, 24, 64]} />
-          <meshStandardMaterial
-            color="#F4EDE1"
-            metalness={0.88}
-            roughness={0.15}
-          />
-        </mesh>
-      </group>
+      {/* ─── Vadodara Inscription Base Bar ─── */}
+      <mesh position={[0, -1.82, 0]}>
+        <boxGeometry args={[2.1, 0.04, 0.06]} />
+        <meshStandardMaterial
+          color="#C8963E"
+          metalness={0.9}
+          roughness={0.2}
+        />
+      </mesh>
 
-      {/* ─── Academic Pillar Satellites ─── */}
-      {/* 1. Science Stream: Electron/Orbital Sphere */}
-      <group ref={orbit1Ref}>
-        <mesh position={[1.4, 0.2, 0]}>
-          <sphereGeometry args={[0.09, 20, 20]} />
-          <meshStandardMaterial color="#4AE3B5" metalness={0.8} roughness={0.2} />
-        </mesh>
-        <mesh position={[1.4, 0.2, 0]} rotation={[0.8, 0.4, 0]}>
-          <torusGeometry args={[0.16, 0.008, 12, 32]} />
-          <meshBasicMaterial color="#4AE3B5" />
-        </mesh>
-      </group>
-
-      {/* 2. Commerce Stream: Precision Golden Octahedron */}
-      <group ref={orbit2Ref}>
-        <mesh position={[0, 1.35, 0.3]} rotation={[0.5, 0.5, 0]}>
-          <octahedronGeometry args={[0.11]} />
-          <meshStandardMaterial color="#E8B86D" metalness={0.95} roughness={0.15} />
-        </mesh>
-      </group>
-
-      {/* 3. Arts & Humanities: Luminous Alabaster Pearl */}
-      <group ref={orbit3Ref}>
-        <mesh position={[-0.9, -0.9, 0.6]}>
-          <sphereGeometry args={[0.08, 18, 18]} />
-          <meshStandardMaterial color="#F4EDE1" metalness={0.4} roughness={0.2} />
-        </mesh>
-      </group>
-
-      {/* ─── Subtle Constellation Points of Thought ─── */}
-      {stardust.map((pt, i) => (
-        <mesh key={i} position={pt}>
-          <sphereGeometry args={[0.018, 8, 8]} />
-          <meshBasicMaterial color="#C8963E" transparent opacity={0.65} />
+      {/* Ambient Sparkles of Excellence */}
+      {[-1.2, 1.2, -1.5, 1.4].map((x, i) => (
+        <mesh key={i} position={[x, (i % 2 === 0 ? 0.9 : -0.7), 0.3]}>
+          <sphereGeometry args={[0.022, 12, 12]} />
+          <meshBasicMaterial color="#C8963E" />
         </mesh>
       ))}
     </group>
@@ -230,19 +200,19 @@ export default function HeroParticles() {
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
       style={{ background: 'transparent' }}
     >
-      <ambientLight intensity={0.9} />
-      <directionalLight position={[6, 8, 6]} intensity={2.2} color="#FFF8E7" />
+      <ambientLight intensity={1.2} />
+      <directionalLight position={[6, 8, 7]} intensity={2.6} color="#FFF8E7" />
       <directionalLight position={[-6, -4, -4]} intensity={1.2} color="#C8963E" />
       <spotLight
-        position={[0, 6, 4]}
-        intensity={2.0}
+        position={[0, 6, 5]}
+        intensity={2.4}
         angle={0.6}
         penumbra={1}
         color="#FFE4B5"
       />
 
-      <Float speed={1.5} rotationIntensity={0.15} floatIntensity={0.35}>
-        <ArmillarySphere />
+      <Float speed={1.6} rotationIntensity={0.12} floatIntensity={0.25}>
+        <SNV3DLogo />
       </Float>
     </Canvas>
   )
