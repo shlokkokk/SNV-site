@@ -32,9 +32,6 @@ export default function LegacySection() {
   }, [])
 
   useEffect(() => {
-    // Only enable horizontal GSAP pinning on desktop - 100% UNTOUCHED
-    if (window.innerWidth <= 768) return
-
     const ctx = gsap.context(() => {
       const track = trackRef.current
       const wrapper = wrapperRef.current
@@ -84,27 +81,12 @@ export default function LegacySection() {
     <div ref={wrapperRef} className="legacy-wrapper" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
       <div
         className="legacy-sticky"
-        style={
-          isMobile
-            ? { position: 'relative', width: '100%', overflow: 'hidden' }
-            : { position: 'relative', height: '100vh', width: '100%', overflow: 'hidden' }
-        }
+        style={{ position: 'relative', height: isMobile ? '100svh' : '100vh', width: '100%', overflow: 'hidden' }}
       >
         <div
           ref={trackRef}
           className="legacy-track"
-          style={
-            isMobile
-              ? {
-                  display: 'flex',
-                  width: '100%',
-                  overflowX: 'auto',
-                  scrollSnapType: 'x mandatory',
-                  WebkitOverflowScrolling: 'touch',
-                  scrollbarWidth: 'none',
-                }
-              : { display: 'flex', height: '100%', width: '400vw', willChange: 'transform' }
-          }
+          style={{ display: 'flex', height: '100%', width: '400vw', willChange: 'transform' }}
         >
           {/* Panel 01 — Vision */}
           <div
@@ -113,13 +95,12 @@ export default function LegacySection() {
               isMobile
                 ? {
                     width: '100vw',
-                    minHeight: '80vh',
+                    height: '100svh',
                     flexShrink: 0,
-                    scrollSnapAlign: 'start',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '3rem 1.5rem',
+                    padding: '4.5rem 1.5rem 2rem',
                     boxSizing: 'border-box',
                   }
                 : {
@@ -153,13 +134,12 @@ export default function LegacySection() {
               isMobile
                 ? {
                     width: '100vw',
-                    minHeight: '80vh',
+                    height: '100svh',
                     flexShrink: 0,
-                    scrollSnapAlign: 'start',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '3rem 1.5rem',
+                    padding: '4.5rem 1.5rem 2rem',
                     boxSizing: 'border-box',
                   }
                 : {
@@ -185,7 +165,7 @@ export default function LegacySection() {
                 <div
                   key={i}
                   style={{
-                    padding: '1.25rem 0',
+                    padding: isMobile ? '0.85rem 0' : '1.25rem 0',
                     borderTop: '1px solid rgba(250,250,250,0.07)',
                     display: 'flex',
                     alignItems: 'baseline',
@@ -210,13 +190,12 @@ export default function LegacySection() {
               isMobile
                 ? {
                     width: '100vw',
-                    minHeight: '80vh',
+                    height: '100svh',
                     flexShrink: 0,
-                    scrollSnapAlign: 'start',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '3rem 1.5rem',
+                    padding: '4.5rem 1.5rem 2rem',
                     boxSizing: 'border-box',
                   }
                 : {
@@ -266,13 +245,12 @@ export default function LegacySection() {
               isMobile
                 ? {
                     width: '100vw',
-                    minHeight: '80vh',
+                    height: '100svh',
                     flexShrink: 0,
-                    scrollSnapAlign: 'start',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    padding: '3rem 1.5rem',
+                    padding: '4.5rem 1.5rem 2rem',
                     boxSizing: 'border-box',
                   }
                 : {
@@ -295,7 +273,7 @@ export default function LegacySection() {
                   fontSize: 'clamp(1.75rem, 5vw, 3rem)',
                   fontWeight: 400,
                   color: 'var(--ink)',
-                  marginBottom: '2rem',
+                  marginBottom: isMobile ? '1.25rem' : '2rem',
                   letterSpacing: '-0.02em',
                 }}
               >
@@ -309,7 +287,7 @@ export default function LegacySection() {
                       display: 'grid',
                       gridTemplateColumns: isMobile ? '80px 1fr' : '120px 1fr auto',
                       alignItems: 'center',
-                      padding: '1rem 0',
+                      padding: isMobile ? '0.75rem 0' : '1rem 0',
                       borderTop: '1px solid rgba(14,14,14,0.1)',
                       gap: '0.75rem',
                     }}
@@ -317,7 +295,7 @@ export default function LegacySection() {
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
                       {l.role}
                     </span>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 400, color: 'var(--ink)' }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.05rem' : '1.2rem', fontWeight: 400, color: 'var(--ink)' }}>
                       {l.name}
                     </span>
                     {!isMobile && (
@@ -331,25 +309,6 @@ export default function LegacySection() {
             </div>
           </div>
         </div>
-
-        {/* Mobile Swipe Guidance Indicator */}
-        {isMobile && (
-          <div
-            style={{
-              padding: '0.75rem',
-              textAlign: 'center',
-              fontFamily: 'var(--font-mono)',
-              fontSize: '0.65rem',
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-              color: 'var(--muted)',
-              background: 'transparent',
-              pointerEvents: 'none',
-            }}
-          >
-            ← Swipe to view all 4 slides →
-          </div>
-        )}
       </div>
     </div>
   )

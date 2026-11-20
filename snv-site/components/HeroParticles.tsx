@@ -188,10 +188,10 @@ export default function HeroParticles() {
 
       const isMobile = w < 768
       if (isMobile) {
-        // Mobile: Centered, elevated in upper portion with comfortable clearance above text
-        const scale = Math.min(w / 1100, 0.36)
+        // Mobile: Scaled compactly and elevated into top third so it never collides with hero headline
+        const scale = Math.min(w / 1400, 0.26)
         logoGroup.scale.set(scale, scale, scale)
-        logoGroup.position.set(0, 160, 0)
+        logoGroup.position.set(0, 230, 0)
       } else {
         // Desktop: Anchored comfortably in right half without colliding with title - 100% UNTOUCHED
         const scale = Math.min(w / 1400, 0.78)
