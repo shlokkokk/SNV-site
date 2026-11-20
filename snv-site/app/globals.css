@@ -233,9 +233,13 @@ body {
 .hero__cta:hover { gap: 1.25rem; }
 .hero__mobile-emblem { display: none; }
 @media (max-width: 768px) {
-  .hero__canvas { display: block; opacity: 0.85; }
-  .hero__content { padding: 0 1.5rem 3.5rem; }
-  .hero__title { font-size: clamp(2.8rem, 10vw, 4.5rem); }
+  .hero { align-items: flex-end; }
+  .hero__canvas { display: block; opacity: 0.95; }
+  .hero__content { padding: 0 1.25rem 2.25rem; max-width: 100%; }
+  .hero__eyebrow { font-size: 0.65rem; letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+  .hero__title { font-size: clamp(2.2rem, 8.5vw, 3.2rem); line-height: 1.02; margin-bottom: 1.25rem; }
+  .hero__sub { font-size: 0.72rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+  .hero__cta { font-size: 0.75rem; }
 }
 
 /* ═══════════════════════════════════════

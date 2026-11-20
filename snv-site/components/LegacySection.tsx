@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -20,11 +20,19 @@ const LEADERS = [
 ]
 
 export default function LegacySection() {
+  const [isMobile, setIsMobile] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef   = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    // Only enable horizontal pinning on desktop
+    const check = () => setIsMobile(window.innerWidth <= 768)
+    check()
+    window.addEventListener('resize', check)
+    return () => window.removeEventListener('resize', check)
+  }, [])
+
+  useEffect(() => {
+    // Only enable horizontal GSAP pinning on desktop - 100% UNTOUCHED
     if (window.innerWidth <= 768) return
 
     const ctx = gsap.context(() => {
@@ -74,11 +82,58 @@ export default function LegacySection() {
 
   return (
     <div ref={wrapperRef} className="legacy-wrapper" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
-      <div className="legacy-sticky" style={{ position: 'relative', height: '100vh', width: '100%', overflow: 'hidden' }}>
-        <div ref={trackRef} className="legacy-track" style={{ display: 'flex', height: '100%', width: '400vw', willChange: 'transform' }}>
-
+      <div
+        className="legacy-sticky"
+        style={
+          isMobile
+            ? { position: 'relative', width: '100%', overflow: 'hidden' }
+            : { position: 'relative', height: '100vh', width: '100%', overflow: 'hidden' }
+        }
+      >
+        <div
+          ref={trackRef}
+          className="legacy-track"
+          style={
+            isMobile
+              ? {
+                  display: 'flex',
+                  width: '100%',
+                  overflowX: 'auto',
+                  scrollSnapType: 'x mandatory',
+                  WebkitOverflowScrolling: 'touch',
+                  scrollbarWidth: 'none',
+                }
+              : { display: 'flex', height: '100%', width: '400vw', willChange: 'transform' }
+          }
+        >
           {/* Panel 01 — Vision */}
-          <div className="legacy-panel legacy-panel--cream" style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 6rem', boxSizing: 'border-box' }}>
+          <div
+            className="legacy-panel legacy-panel--cream"
+            style={
+              isMobile
+                ? {
+                    width: '100vw',
+                    minHeight: '80vh',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'start',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '3rem 1.5rem',
+                    boxSizing: 'border-box',
+                  }
+                : {
+                    width: '100vw',
+                    height: '100vh',
+                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '4rem 6rem',
+                    boxSizing: 'border-box',
+                  }
+            }
+          >
             <div style={{ maxWidth: 750 }}>
               <span className="legacy-panel__number">01 · VISION</span>
               <blockquote className="legacy-panel__quote">
@@ -92,7 +147,33 @@ export default function LegacySection() {
           </div>
 
           {/* Panel 02 — Mission */}
-          <div className="legacy-panel legacy-panel--dark" style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 6rem', boxSizing: 'border-box' }}>
+          <div
+            className="legacy-panel legacy-panel--dark"
+            style={
+              isMobile
+                ? {
+                    width: '100vw',
+                    minHeight: '80vh',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'start',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '3rem 1.5rem',
+                    boxSizing: 'border-box',
+                  }
+                : {
+                    width: '100vw',
+                    height: '100vh',
+                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '4rem 6rem',
+                    boxSizing: 'border-box',
+                  }
+            }
+          >
             <div style={{ maxWidth: 750, width: '100%' }}>
               <span className="legacy-panel__number" style={{ color: 'var(--gold)' }}>02 · MISSION</span>
               {[
@@ -104,17 +185,17 @@ export default function LegacySection() {
                 <div
                   key={i}
                   style={{
-                    padding: '1.5rem 0',
+                    padding: '1.25rem 0',
                     borderTop: '1px solid rgba(250,250,250,0.07)',
                     display: 'flex',
                     alignItems: 'baseline',
-                    gap: '1.5rem',
+                    gap: '1.25rem',
                   }}
                 >
                   <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--gold)', flexShrink: 0 }}>
                     {String(i + 1).padStart(2, '0')}
                   </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.1rem, 2.2vw, 1.6rem)', fontWeight: 400, color: 'var(--white)', lineHeight: 1.2 }}>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4vw, 1.6rem)', fontWeight: 400, color: 'var(--white)', lineHeight: 1.25 }}>
                     {item}
                   </p>
                 </div>
@@ -123,7 +204,33 @@ export default function LegacySection() {
           </div>
 
           {/* Panel 03 — Numbers */}
-          <div className="legacy-panel legacy-panel--gold" style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 6rem', boxSizing: 'border-box' }}>
+          <div
+            className="legacy-panel legacy-panel--gold"
+            style={
+              isMobile
+                ? {
+                    width: '100vw',
+                    minHeight: '80vh',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'start',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '3rem 1.5rem',
+                    boxSizing: 'border-box',
+                  }
+                : {
+                    width: '100vw',
+                    height: '100vh',
+                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '4rem 6rem',
+                    boxSizing: 'border-box',
+                  }
+            }
+          >
             <div style={{ maxWidth: 850, width: '100%' }}>
               <span className="legacy-panel__number">03 · BY THE NUMBERS</span>
               <div className="legacy-stats">
@@ -153,16 +260,42 @@ export default function LegacySection() {
           </div>
 
           {/* Panel 04 — Leadership */}
-          <div className="legacy-panel legacy-panel--cream" style={{ width: '100vw', height: '100vh', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 6rem', boxSizing: 'border-box' }}>
+          <div
+            className="legacy-panel legacy-panel--cream"
+            style={
+              isMobile
+                ? {
+                    width: '100vw',
+                    minHeight: '80vh',
+                    flexShrink: 0,
+                    scrollSnapAlign: 'start',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '3rem 1.5rem',
+                    boxSizing: 'border-box',
+                  }
+                : {
+                    width: '100vw',
+                    height: '100vh',
+                    flexShrink: 0,
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '4rem 6rem',
+                    boxSizing: 'border-box',
+                  }
+            }
+          >
             <div style={{ maxWidth: 850, width: '100%' }}>
               <span className="legacy-panel__number" style={{ color: 'var(--terracotta)' }}>04 · LEADERSHIP</span>
               <h2
                 style={{
                   fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(2rem, 3.5vw, 3rem)',
+                  fontSize: 'clamp(1.75rem, 5vw, 3rem)',
                   fontWeight: 400,
                   color: 'var(--ink)',
-                  marginBottom: '2.5rem',
+                  marginBottom: '2rem',
                   letterSpacing: '-0.02em',
                 }}
               >
@@ -174,29 +307,49 @@ export default function LegacySection() {
                     key={l.name}
                     style={{
                       display: 'grid',
-                      gridTemplateColumns: '120px 1fr auto',
+                      gridTemplateColumns: isMobile ? '80px 1fr' : '120px 1fr auto',
                       alignItems: 'center',
-                      padding: '1.25rem 0',
+                      padding: '1rem 0',
                       borderTop: '1px solid rgba(14,14,14,0.1)',
-                      gap: '1.5rem',
+                      gap: '0.75rem',
                     }}
                   >
                     <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
                       {l.role}
                     </span>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 400, color: 'var(--ink)' }}>
+                    <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', fontWeight: 400, color: 'var(--ink)' }}>
                       {l.name}
                     </span>
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
-                      {l.note}
-                    </span>
+                    {!isMobile && (
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
+                        {l.note}
+                      </span>
+                    )}
                   </div>
                 ))}
               </div>
             </div>
           </div>
-
         </div>
+
+        {/* Mobile Swipe Guidance Indicator */}
+        {isMobile && (
+          <div
+            style={{
+              padding: '0.75rem',
+              textAlign: 'center',
+              fontFamily: 'var(--font-mono)',
+              fontSize: '0.65rem',
+              letterSpacing: '0.18em',
+              textTransform: 'uppercase',
+              color: 'var(--muted)',
+              background: 'transparent',
+              pointerEvents: 'none',
+            }}
+          >
+            ← Swipe to view all 4 slides →
+          </div>
+        )}
       </div>
     </div>
   )
