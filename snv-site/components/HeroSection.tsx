@@ -85,6 +85,22 @@ export default function HeroSection() {
         <HeroParticles />
       </div>
 
+      {/* Mobile-only Swiss Architectural Framing (completely hidden on desktop) */}
+      <div className="hero__mobile-meta" aria-hidden="true">
+        <span>EST. 1974</span>
+        <span>22.30° N · 73.18° E</span>
+        <span>VADODARA</span>
+      </div>
+
+      <div className="hero__mobile-reticle" aria-hidden="true">
+        <span className="reticle-corner reticle-corner--tl" />
+        <span className="reticle-corner reticle-corner--tr" />
+        <span className="reticle-corner reticle-corner--bl" />
+        <span className="reticle-corner reticle-corner--br" />
+        <span className="reticle-axis reticle-axis--h" />
+        <span className="reticle-axis reticle-axis--v" />
+      </div>
+
       <div className="hero__content">
         <span ref={eyebrowRef} className="hero__eyebrow" style={{ opacity: 0 }}>
           Waghodia Road, Vadodara · English Medium

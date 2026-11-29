@@ -43,7 +43,7 @@ export default function LegacySection() {
 
     // ─── DESKTOP: Smooth Horizontal Pinned Scroll ──────────────────────────
     mm.add('(min-width: 769px)', () => {
-      const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth)
+      const getScrollAmount = () => Math.max(0, track.scrollWidth - wrapper.clientWidth)
 
       const scrollTween = gsap.to(track, {
         x: () => -getScrollAmount(),
@@ -53,7 +53,9 @@ export default function LegacySection() {
           start: 'top top',
           end: () => `+=${getScrollAmount()}`,
           pin: true,
-          scrub: 0.85,
+          pinSpacing: true,
+          scrub: 0.1,
+          fastScrollEnd: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {

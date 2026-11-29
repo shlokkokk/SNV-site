@@ -265,38 +265,34 @@ body {
 
   .mobile-enquire-pill {
     position: fixed;
-    right: 1.15rem;
-    bottom: max(1.15rem, env(safe-area-inset-bottom));
+    right: 0;
+    bottom: max(1.25rem, env(safe-area-inset-bottom));
     z-index: 85;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    padding: 0.72rem 1.15rem;
-    border-radius: 999px;
-    background: rgba(14, 14, 14, 0.86);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(200, 150, 62, 0.5);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    padding: 0.65rem 1.05rem;
+    border-radius: 0;
+    background: #0E0E0E;
+    border: 1px solid rgba(200, 150, 62, 0.48);
+    border-right: none;
     color: var(--cream);
     text-decoration: none;
     transition: opacity 0.35s ease, transform 0.45s var(--ease-out-expo);
   }
   .mobile-enquire-pill.is-hidden {
     opacity: 0;
-    transform: translateY(18px) scale(0.94);
+    transform: translateX(100%);
     pointer-events: none;
   }
   .mobile-enquire-pill__dot {
-    width: clamp(5px, 1.3vw, 7px); height: clamp(5px, 1.3vw, 7px); border-radius: 50%;
+    width: 5px; height: 5px; border-radius: 0;
     background: var(--gold);
-    box-shadow: 0 0 8px rgba(200, 150, 62, 0.9);
-    animation: pulse-dot 2.2s ease-in-out infinite;
   }
   .mobile-enquire-pill__text {
     font-family: var(--font-mono);
-    font-size: 0.65rem;
-    letter-spacing: 0.14em;
+    font-size: 0.62rem;
+    letter-spacing: 0.18em;
     text-transform: uppercase;
     color: var(--cream);
   }
@@ -422,9 +418,72 @@ body {
 }
 .hero__cta:hover { gap: 1.25rem; }
 .hero__mobile-emblem { display: none; }
+.hero__mobile-meta { display: none; }
+.hero__mobile-reticle { display: none; }
+
 @media (max-width: 768px) {
   .hero { align-items: flex-end; }
   .hero__canvas { display: block; opacity: 0.95; }
+
+  /* Architectural Technical Metadata Header */
+  .hero__mobile-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: absolute;
+    top: clamp(68px, 11svh, 80px);
+    left: clamp(1rem, 4.5vw, 1.5rem);
+    right: clamp(1rem, 4.5vw, 1.5rem);
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    letter-spacing: 0.22em;
+    color: rgba(200, 150, 62, 0.7);
+    border-bottom: 1px solid rgba(200, 150, 62, 0.18);
+    padding-bottom: 0.45rem;
+    pointer-events: none;
+  }
+
+  /* Architectural Viewfinder Framing */
+  .hero__mobile-reticle {
+    display: block;
+    position: absolute;
+    top: clamp(100px, 15svh, 120px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: clamp(230px, 64vw, 290px);
+    height: clamp(230px, 64vw, 290px);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .reticle-corner {
+    position: absolute;
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid rgba(200, 150, 62, 0.45);
+  }
+  .reticle-corner--tl { top: 0; left: 0; border-right: none; border-bottom: none; }
+  .reticle-corner--tr { top: 0; right: 0; border-left: none; border-bottom: none; }
+  .reticle-corner--bl { bottom: 0; left: 0; border-right: none; border-top: none; }
+  .reticle-corner--br { bottom: 0; right: 0; border-left: none; border-top: none; }
+
+  .reticle-axis {
+    position: absolute;
+    background: rgba(200, 150, 62, 0.12);
+  }
+  .reticle-axis--h {
+    top: 50%;
+    left: -12px;
+    right: -12px;
+    height: 1px;
+  }
+  .reticle-axis--v {
+    left: 50%;
+    top: -12px;
+    bottom: -12px;
+    width: 1px;
+  }
+
   /* Content sits in the bottom 48 % of the viewport — logo owns the top 52 % via canvas */
   .hero__content {
     padding: 0 clamp(1rem, 4.5vw, 1.5rem) clamp(2rem, 6svh, 3.5rem);

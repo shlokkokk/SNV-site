@@ -102,7 +102,7 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Floating Editorial Enquire Pill — Sleek, thumb-friendly, never clutters top bar */}
+      {/* Mobile Architectural Enquire Bookmark Tab — Sharp editorial index tag, zero pill slop */}
       <a
         href="https://wa.me/919537575959"
         target="_blank"
@@ -111,7 +111,7 @@ export default function Navbar() {
         aria-label="Enquire Now on WhatsApp"
       >
         <span className="mobile-enquire-pill__dot" aria-hidden="true" />
-        <span className="mobile-enquire-pill__text">Enquire Now</span>
+        <span className="mobile-enquire-pill__text">Enquire</span>
         <span className="mobile-enquire-pill__arrow" aria-hidden="true">↗</span>
       </a>
 

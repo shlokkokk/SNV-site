@@ -200,16 +200,15 @@ export default function HeroParticles() {
 
       const isMobile = w <= 768
       if (isMobile) {
-        // Scale so the logo fills ≈55 % of the viewport width regardless of screen size
-        const targetLogoWidthPx = w * 0.55
-        const logoWorldWidth    = 600 // native SVG width in world units at scale 1
-        const scale             = targetLogoWidthPx / (logoWorldWidth * (950 / (950 + 0)))
-        // Clamp so it never goes outside [0.14, 0.26]
-        const clampedScale = Math.max(0.14, Math.min(scale, 0.26))
+        // Scale dynamically to sit cleanly inside the upper architectural stage
+        const targetLogoWidthPx = w * 0.44
+        const logoWorldWidth    = 600
+        const scale             = targetLogoWidthPx / logoWorldWidth
+        const clampedScale      = Math.max(0.15, Math.min(scale, 0.24))
         logoGroup.scale.set(clampedScale, clampedScale, clampedScale)
 
-        // Place vertically: centre of logo at ≈28 % from top of viewport (NDC ≈ +0.44)
-        baseY = worldYFromNDC(0.28)
+        // Position vertically in the upper-middle reticle stage (never touches navbar or bottom headline)
+        baseY = worldYFromNDC(0.24)
         logoGroup.position.set(0, baseY, 0)
       } else {
         // Desktop: scale to ≈ 42 % of viewport width, offset right
