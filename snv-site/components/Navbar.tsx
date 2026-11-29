@@ -53,21 +53,6 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ── Desktop only: Fixed left-edge editorial admission blade ── */}
-      <a
-        href={WA_ENQUIRE}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="adm-left-blade"
-        aria-label="Admissions Open — Enquire on WhatsApp"
-      >
-        <span className="adm-left-blade__dot" aria-hidden="true" />
-        <span className="adm-left-blade__text">
-          ADMISSIONS OPEN · 1 DEC 2026 · CALL 95375 75959
-        </span>
-        <span className="adm-left-blade__arrow" aria-hidden="true">↗</span>
-      </a>
-
       <nav
         ref={navRef}
         className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--menu-open' : ''}`}
@@ -91,18 +76,29 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop Enquire CTA */}
-        <a
-          href={WA_ENQUIRE}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="navbar__enquire"
-        >
-          <span className="navbar__enquire-bracket">[</span>
-          <span className="navbar__enquire-text">Enquire</span>
-          <span className="navbar__enquire-arrow" aria-hidden="true">↗</span>
-          <span className="navbar__enquire-bracket">]</span>
-        </a>
+        {/* Desktop Actions: Admission Status + Enquire CTA */}
+        <div className="navbar__actions">
+          <a
+            href="#admissions-announcement"
+            className="navbar__adm-badge"
+            aria-label="Admissions Open for Academic Year 2027-28"
+          >
+            <span className="navbar__adm-dot" aria-hidden="true" />
+            <span className="navbar__adm-text">Admissions Open &apos;27</span>
+          </a>
+
+          <a
+            href={WA_ENQUIRE}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="navbar__enquire"
+          >
+            <span className="navbar__enquire-bracket">[</span>
+            <span className="navbar__enquire-text">Enquire</span>
+            <span className="navbar__enquire-arrow" aria-hidden="true">↗</span>
+            <span className="navbar__enquire-bracket">]</span>
+          </a>
+        </div>
 
         {/* Mobile Hamburger */}
         <button
@@ -128,24 +124,6 @@ export default function Navbar() {
         <span className="mobile-enquire-pill__dot" aria-hidden="true" />
         <span className="mobile-enquire-pill__text">Enquire</span>
         <span className="mobile-enquire-pill__arrow" aria-hidden="true">↗</span>
-      </a>
-
-      {/* ── Mobile: Floating Admissions Badge (bottom-left corner) ── */}
-      <a
-        href={WA_ENQUIRE}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`mobile-adm-badge${menuOpen || nearContact ? ' is-hidden' : ''}`}
-        aria-label="Admissions Open — Enquire on WhatsApp"
-      >
-        <span className="mobile-adm-badge__live" aria-hidden="true">
-          <span className="mobile-adm-badge__pulse" />
-          <span className="mobile-adm-badge__dot" />
-        </span>
-        <span className="mobile-adm-badge__content">
-          <span className="mobile-adm-badge__title">ADMISSIONS OPEN</span>
-          <span className="mobile-adm-badge__sub">From 1st Dec 2026</span>
-        </span>
       </a>
 
       {/* Mobile overlay menu */}

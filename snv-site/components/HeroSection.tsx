@@ -16,7 +16,7 @@ export default function HeroSection() {
   const titleRef   = useRef<HTMLHeadingElement>(null)
   const eyebrowRef = useRef<HTMLSpanElement>(null)
   const subRef     = useRef<HTMLParagraphElement>(null)
-  const ctaRef     = useRef<HTMLAnchorElement>(null)
+  const ctaRef     = useRef<HTMLDivElement>(null)
   const isMobile   = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches
 
   useEffect(() => {
@@ -116,17 +116,26 @@ export default function HeroSection() {
           Nursery to Std 12 · Science · Commerce · Arts
         </p>
 
-        <a
-          ref={ctaRef}
-          href="#academics"
-          className="hero__cta"
-          style={{ opacity: 0 }}
-        >
-          Explore the School
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </a>
+        <div ref={ctaRef} className="hero__action-row" style={{ opacity: 0 }}>
+          <a
+            href="#academics"
+            className="hero__cta"
+          >
+            Explore the School
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+
+          <a
+            href="#admissions-announcement"
+            className="hero__adm-badge"
+          >
+            <span className="hero__adm-dot" aria-hidden="true" />
+            <span className="hero__adm-text">Admissions Open 2027–28</span>
+            <span className="hero__adm-date">· From 1st Dec 2026</span>
+          </a>
+        </div>
       </div>
     </section>
   )
