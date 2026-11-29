@@ -78,80 +78,136 @@ const FACILITIES = [
 ]
 
 export default function FacilitiesSection() {
-  const sectionRef  = useRef<HTMLElement>(null)
-  const tickerRef   = useRef<HTMLDivElement>(null)
-  const trackRef    = useRef<HTMLDivElement>(null)
-  const pausedRef   = useRef(false)
-  const rafRef      = useRef<number>(0)
-  const posRef      = useRef(0)
+  const sectionRef   = useRef<HTMLElement>(null)
+  const viewportRef  = useRef<HTMLDivElement>(null)
+  const trackRef     = useRef<HTMLDivElement>(null)
+  const isDragging   = useRef(false)
+  const startX       = useRef(0)
+  const startScroll  = useRef(0)
+  const rafId        = useRef<number>(0)
+  const autoSpeed    = useRef(0.6) // smooth auto-advance speed
+  const resumeTimer  = useRef<NodeJS.Timeout | null>(null)
 
   useEffect(() => {
-    // Desktop reveal animation (unchanged)
     const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.facility-card',
-        { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
-        {
-          clipPath: 'inset(0 0% 0 0)',
-          opacity: 1,
-          duration: 0.9,
-          ease: 'power4.out',
-          stagger: 0.12,
-          scrollTrigger: {
-            trigger: '.facilities-grid',
-            start: 'top 75%',
-          },
-        }
-      )
+      // DESKTOP entrance animation (unchanged)
+      const isDesktop = window.matchMedia('(min-width: 769px)').matches
+      if (isDesktop) {
+        gsap.fromTo(
+          '.facilities-grid--desktop .facility-card',
+          { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+          {
+            clipPath: 'inset(0 0% 0 0)',
+            opacity: 1,
+            duration: 0.9,
+            ease: 'power4.out',
+            stagger: 0.12,
+            scrollTrigger: {
+              trigger: '.facilities-grid--desktop',
+              start: 'top 75%',
+            },
+          }
+        )
+      } else {
+        // MOBILE entrance: immediate, stunning floating scale & fade up into view
+        gsap.fromTo(
+          '.facilities-header-anim',
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 85%',
+            },
+          }
+        )
+
+        gsap.fromTo(
+          '.facility-card--ticker',
+          { y: 40, opacity: 0, scale: 0.95 },
+          {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: '.facilities-viewport',
+              start: 'top 85%',
+            },
+          }
+        )
+      }
     }, sectionRef)
 
-    // Mobile infinite ticker (only on touch devices)
+    // Mobile continuous smooth auto-scroll + interactive drag/swipe
     const isMobile = window.matchMedia('(max-width: 768px)').matches
-    if (!isMobile || !tickerRef.current || !trackRef.current) {
+    const vp = viewportRef.current
+    if (!isMobile || !vp) {
       return () => ctx.revert()
     }
 
-    const ticker = tickerRef.current
-    const track  = trackRef.current
-    const SPEED  = 0.45 // px per frame — slow & readable
+    const loop = () => {
+      if (!isDragging.current && autoSpeed.current > 0) {
+        vp.scrollLeft += autoSpeed.current
 
-    // Duplicate cards for seamless loop
-    const clone = track.cloneNode(true) as HTMLDivElement
-    clone.setAttribute('aria-hidden', 'true')
-    ticker.appendChild(clone)
-
-    const getTrackWidth = () => track.scrollWidth
-
-    const step = () => {
-      if (!pausedRef.current) {
-        posRef.current -= SPEED
-        const tw = getTrackWidth()
-        // Reset when first copy fully scrolled out
-        if (Math.abs(posRef.current) >= tw) posRef.current = 0
-        ticker.style.transform = `translateX(${posRef.current}px)`
+        // Seamless endless looping
+        const maxScroll = vp.scrollWidth - vp.clientWidth
+        if (vp.scrollLeft >= maxScroll - 5) {
+          // If we reach near end, gently reset back to start for endless loop
+          vp.scrollLeft = 1
+        }
       }
-      rafRef.current = requestAnimationFrame(step)
+      rafId.current = requestAnimationFrame(loop)
     }
 
-    rafRef.current = requestAnimationFrame(step)
+    rafId.current = requestAnimationFrame(loop)
 
-    // Pause on touch
-    const pause  = () => { pausedRef.current = true }
-    const resume = () => { pausedRef.current = false }
-    ticker.addEventListener('touchstart', pause,  { passive: true })
-    ticker.addEventListener('touchend',   resume, { passive: true })
-    ticker.addEventListener('touchcancel',resume, { passive: true })
+    // Touch & Drag events for fluid interactive swiping
+    const onTouchStart = (e: TouchEvent) => {
+      isDragging.current = true
+      startX.current = e.touches[0].pageX
+      startScroll.current = vp.scrollLeft
+      if (resumeTimer.current) clearTimeout(resumeTimer.current)
+    }
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (!isDragging.current) return
+      const diff = e.touches[0].pageX - startX.current
+      vp.scrollLeft = startScroll.current - diff
+    }
+
+    const onTouchEnd = () => {
+      isDragging.current = false
+      // Pause auto-scroll briefly after manual touch swipe so user can comfortably read
+      autoSpeed.current = 0
+      if (resumeTimer.current) clearTimeout(resumeTimer.current)
+      resumeTimer.current = setTimeout(() => {
+        autoSpeed.current = 0.6
+      }, 2500)
+    }
+
+    vp.addEventListener('touchstart', onTouchStart, { passive: true })
+    vp.addEventListener('touchmove', onTouchMove, { passive: true })
+    vp.addEventListener('touchend', onTouchEnd, { passive: true })
+    vp.addEventListener('touchcancel', onTouchEnd, { passive: true })
 
     return () => {
       ctx.revert()
-      cancelAnimationFrame(rafRef.current)
-      ticker.removeEventListener('touchstart',  pause)
-      ticker.removeEventListener('touchend',    resume)
-      ticker.removeEventListener('touchcancel', resume)
+      cancelAnimationFrame(rafId.current)
+      if (resumeTimer.current) clearTimeout(resumeTimer.current)
+      vp.removeEventListener('touchstart', onTouchStart)
+      vp.removeEventListener('touchmove', onTouchMove)
+      vp.removeEventListener('touchend', onTouchEnd)
+      vp.removeEventListener('touchcancel', onTouchEnd)
     }
   }, [])
 
-  // Desktop grid cards (with large card spanning 2 rows)
+  // Desktop grid cards
   const desktopCards = FACILITIES.map((f, i) => (
     <div key={f.id} className={`facility-card${i === 0 ? ' facility-card--large' : ''}`}>
       <div className="facility-card__icon">{f.icon}</div>
@@ -165,23 +221,12 @@ export default function FacilitiesSection() {
     </div>
   ))
 
-  // Mobile ticker cards (all equal width, no large variant)
-  const tickerCards = FACILITIES.map((f) => (
-    <div key={f.id} className="facility-card facility-card--ticker">
-      <div className="facility-card__icon">{f.icon}</div>
-      <h3 className="facility-card__title">{f.title}</h3>
-      <p className="facility-card__desc">{f.desc}</p>
-      <ul className="facility-card__list">
-        {f.list.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  ))
+  // Mobile ticker items (rendered duplicate sequence to allow continuous scrolling)
+  const mobileList = [...FACILITIES, ...FACILITIES]
 
   return (
     <section id="facilities" ref={sectionRef} className="facilities">
-      <div className="facilities__header">
+      <div className="facilities__header facilities-header-anim">
         <span className="facilities__label">05 · Facilities</span>
         <h2 className="facilities__title">
           Spaces That<br />
@@ -194,12 +239,21 @@ export default function FacilitiesSection() {
         {desktopCards}
       </div>
 
-      {/* Mobile infinite ticker */}
-      <div className="facilities-ticker-wrap" aria-label="Facilities carousel">
-        <div className="facilities-ticker" ref={tickerRef}>
-          <div className="facilities-ticker__track" ref={trackRef}>
-            {tickerCards}
-          </div>
+      {/* Mobile interactive endless viewport with swipe/drag */}
+      <div className="facilities-viewport" ref={viewportRef} aria-label="Facilities carousel">
+        <div className="facilities-track" ref={trackRef}>
+          {mobileList.map((f, idx) => (
+            <div key={`${f.id}-${idx}`} className="facility-card facility-card--ticker">
+              <div className="facility-card__icon">{f.icon}</div>
+              <h3 className="facility-card__title">{f.title}</h3>
+              <p className="facility-card__desc">{f.desc}</p>
+              <ul className="facility-card__list">
+                {f.list.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>
