@@ -616,9 +616,9 @@ export default function HeroParticles({ fitRef }: { fitRef?: RefObject<HTMLEleme
       } else {
         const isMobile = W <= 768
         if (isMobile) {
-          logoW = Math.min(W * 0.72, H * 0.38, 320)
+          logoW = Math.min(W * 0.65, H * 0.33, 270)
           cx = W * 0.5
-          cy = H * 0.30
+          cy = H * 0.25
         } else {
           logoW = Math.min(W * 0.40, H * 0.70, 540)
           cx = W * 0.68

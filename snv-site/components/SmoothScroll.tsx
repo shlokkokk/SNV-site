@@ -17,25 +17,49 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       window.scrollTo(0, 0)
     }
 
-    // Skip smooth scroll on touch / mobile devices so native 120fps touch scroll is untouched
-    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.innerWidth <= 768) {
-      return
+    let lenis: Lenis | null = null
+
+    // Enable Lenis on desktop pointer devices
+    const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 768
+    if (isDesktop) {
+      lenis = new Lenis({
+        lerp: 0.09,
+        smoothWheel: true,
+        touchMultiplier: 0,
+      })
+
+      lenis.on('scroll', ScrollTrigger.update)
+
+      const updateLenis = (time: number) => {
+        lenis?.raf(time * 1000)
+      }
+
+      gsap.ticker.add(updateLenis)
+      gsap.ticker.lagSmoothing(0)
     }
 
-    const lenis = new Lenis({
-      lerp: 0.09,
-      smoothWheel: true,
-      touchMultiplier: 0,
-    })
-
-    lenis.on('scroll', ScrollTrigger.update)
-
-    const updateLenis = (time: number) => {
-      lenis.raf(time * 1000)
+    // Global smooth anchor click handler for all devices
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement).closest('a')
+      if (!target) return
+      const href = target.getAttribute('href')
+      if (href && href.startsWith('#') && href.length > 1) {
+        const targetEl = document.querySelector(href)
+        if (targetEl) {
+          e.preventDefault()
+          if (lenis) {
+            lenis.scrollTo(targetEl as HTMLElement, {
+              duration: 1.4,
+              easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            })
+          } else {
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          }
+        }
+      }
     }
 
-    gsap.ticker.add(updateLenis)
-    gsap.ticker.lagSmoothing(0)
+    document.addEventListener('click', handleAnchorClick)
 
     // Ensure ScrollTrigger recalculates after fonts & layout settle
     const onLoad = () => ScrollTrigger.refresh()
@@ -45,9 +69,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     }
 
     return () => {
+      document.removeEventListener('click', handleAnchorClick)
       window.removeEventListener('load', onLoad)
-      gsap.ticker.remove(updateLenis)
-      lenis.destroy()
+      if (lenis) {
+        lenis.destroy()
+      }
     }
   }, [])
 
