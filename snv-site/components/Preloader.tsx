@@ -135,7 +135,7 @@ export default function Preloader() {
           justifyContent: 'center',
           textAlign: 'center',
           width: '100%',
-          maxWidth: '650px',
+          maxWidth: '90vw',
           margin: 'auto',
           padding: '0 1.5rem',
           userSelect: 'none',
@@ -147,7 +147,7 @@ export default function Preloader() {
             src="/snv_logo_transparent.png"
             alt="Shree Narayan Vidhyalay"
             style={{
-              height: '68px',
+              height: 'clamp(52px, 10vw, 80px)',
               width: 'auto',
               display: 'block',
               margin: '0 auto',
@@ -159,7 +159,7 @@ export default function Preloader() {
         {/* Eyebrow badge */}
         <div className="preloader-text-reveal" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.75rem', marginBottom: '1rem' }}>
           <span style={{ width: '1.5rem', height: '1px', background: 'linear-gradient(to right, transparent, #C8963E)' }} />
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(200, 150, 62, 0.8)' }}>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 'clamp(0.55rem, 1.8vw, 0.68rem)', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'rgba(200, 150, 62, 0.8)' }}>
             Vadodara · Est. 51+ Years
           </span>
           <span style={{ width: '1.5rem', height: '1px', background: 'linear-gradient(to left, transparent, #C8963E)' }} />
