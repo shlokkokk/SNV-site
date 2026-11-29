@@ -8,7 +8,7 @@ import SplitType from 'split-type'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Load 3D canvas only on client, never SSR (WebGL needs window)
+// Load GPU particle canvas only on client, never SSR
 const HeroParticles = dynamic(() => import('./HeroParticles'), { ssr: false })
 
 export default function HeroSection() {
@@ -17,89 +17,90 @@ export default function HeroSection() {
   const eyebrowRef = useRef<HTMLSpanElement>(null)
   const subRef     = useRef<HTMLParagraphElement>(null)
   const ctaRef     = useRef<HTMLDivElement>(null)
-  const isMobile   = typeof window !== 'undefined' && !window.matchMedia('(hover: hover)').matches
+  const fitRef     = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
     if (!titleRef.current) return
 
-    const split = new SplitType(titleRef.current, { types: 'lines,words' })
+    let split: SplitType | null = null
+    let ctx: gsap.Context | null = null
 
-    const ctx = gsap.context(() => {
-      // Direct entrance animation
-      const tl = gsap.timeline({ delay: 0.5 })
+    const initAnimation = () => {
+      if (!titleRef.current || !sectionRef.current) return
+      split = new SplitType(titleRef.current, { types: 'lines,words' })
 
-      tl.fromTo(
-        eyebrowRef.current,
-        { y: '100%', opacity: 0 },
-        { y: '0%', opacity: 1, duration: 0.8, ease: 'power4.out' }
-      )
-      .fromTo(
-        split.words,
-        { y: '110%', opacity: 0 },
-        {
-          y: '0%',
-          opacity: 1,
-          duration: 1,
-          ease: 'power4.out',
-          stagger: 0.06,
-        },
-        '-=0.5'
-      )
-      .fromTo(
-        subRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
-        '-=0.6'
-      )
-      .fromTo(
-        ctaRef.current,
-        { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
-        '-=0.5'
-      )
+      ctx = gsap.context(() => {
+        const tl = gsap.timeline({ delay: 0.15 })
 
-      // Parallax on scroll (gentle on mobile so text never drifts into 3D emblem)
-      const isMobile = window.innerWidth <= 768
-      gsap.to('.hero__content', {
-        y: isMobile ? -24 : -80,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top top',
-          end: 'bottom top',
-          scrub: true,
-        },
-      })
-    }, sectionRef)
+        tl.fromTo(
+          eyebrowRef.current,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.7, ease: 'power4.out' }
+        )
+        .fromTo(
+          split!.words,
+          { y: 28, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power4.out',
+            stagger: 0.05,
+          },
+          '-=0.45'
+        )
+        .fromTo(
+          subRef.current,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+          '-=0.5'
+        )
+        .fromTo(
+          ctaRef.current,
+          { y: 16, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.65, ease: 'power3.out' },
+          '-=0.45'
+        )
+
+        // Parallax on scroll
+        const isMobile = window.innerWidth <= 768
+        gsap.to('.hero__content', {
+          y: isMobile ? -24 : -80,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+          },
+        })
+      }, sectionRef)
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(initAnimation)
+    } else {
+      initAnimation()
+    }
 
     return () => {
-      ctx.revert()
-      split.revert()
+      ctx?.revert()
+      split?.revert()
     }
   }, [])
 
   return (
     <section id="hero" ref={sectionRef} className="hero">
-      {/* 3D Celestial Armillary Canvas — Dynamically calibrated for all screens */}
+      {/* Background ambient lighting */}
+      <div className="hero__glow" aria-hidden="true" />
+
+      {/* 3D GPU Particle Sculpture Canvas */}
       <div className="hero__canvas" aria-hidden="true">
-        <HeroParticles />
+        <HeroParticles fitRef={fitRef} />
       </div>
 
-      {/* Mobile-only Swiss Architectural Framing (completely hidden on desktop) */}
-      <div className="hero__mobile-meta" aria-hidden="true">
-        <span>EST. 1974</span>
-        <span>22.30° N · 73.18° E</span>
-        <span>VADODARA</span>
-      </div>
-
-      <div className="hero__mobile-reticle" aria-hidden="true">
-        <span className="reticle-corner reticle-corner--tl" />
-        <span className="reticle-corner reticle-corner--tr" />
-        <span className="reticle-corner reticle-corner--bl" />
-        <span className="reticle-corner reticle-corner--br" />
-        <span className="reticle-axis reticle-axis--h" />
-        <span className="reticle-axis reticle-axis--v" />
-      </div>
+      {/* Target bounding box for particle logo layout positioning */}
+      <div className="hero__logo-target" ref={fitRef} aria-hidden="true" />
 
       <div className="hero__content">
         <span ref={eyebrowRef} className="hero__eyebrow" style={{ opacity: 0 }}>
