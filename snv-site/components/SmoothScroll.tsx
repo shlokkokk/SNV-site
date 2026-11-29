@@ -9,6 +9,14 @@ gsap.registerPlugin(ScrollTrigger)
 
 export default function SmoothScroll({ children }: { children: ReactNode }) {
   useEffect(() => {
+    // Force browser to always start at the very top (Hero) on fresh load or reload
+    if (typeof window !== 'undefined') {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual'
+      }
+      window.scrollTo(0, 0)
+    }
+
     // Skip smooth scroll on touch / mobile devices so native 120fps touch scroll is untouched
     if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches || window.innerWidth <= 768) {
       return
