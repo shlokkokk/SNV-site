@@ -178,6 +178,7 @@ export default function HeroParticles() {
     img.src = url
 
     // 6. Dynamic Responsive Layout & Positioning
+    let baseY = 10
     const updateLayout = () => {
       const w = container.clientWidth || window.innerWidth
       const h = container.clientHeight || window.innerHeight
@@ -186,19 +187,20 @@ export default function HeroParticles() {
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
 
-      const isMobile = w < 768
+      const isMobile = w <= 768
       if (isMobile) {
-        // Mobile: Scaled compactly and elevated into top third so it never collides with hero headline
-        const scale = Math.min(w / 1400, 0.26)
+        // Mobile: Scaled compactly and elevated into upper stage so it never collides with hero headline
+        const scale = Math.min(w / 1450, 0.25)
         logoGroup.scale.set(scale, scale, scale)
-        logoGroup.position.set(0, 230, 0)
+        baseY = Math.max(175, Math.min(h * 0.24, 215))
+        logoGroup.position.set(0, baseY, 0)
       } else {
-        // Desktop: Anchored comfortably in right half without colliding with title - 100% UNTOUCHED
+        // Desktop: Anchored comfortably in right half without colliding with title
         const scale = Math.min(w / 1400, 0.78)
         logoGroup.scale.set(scale, scale, scale)
-        // Position on the right side
         const posX = Math.min(w * 0.22, 280)
-        logoGroup.position.set(posX, 10, 0)
+        baseY = 10
+        logoGroup.position.set(posX, baseY, 0)
       }
     }
 
@@ -226,10 +228,10 @@ export default function HeroParticles() {
       mouse.x += (mouse.targetX - mouse.x) * 0.05
       mouse.y += (mouse.targetY - mouse.y) * 0.05
 
-      // Natural 3D tilt tracking cursor + gentle ambient breathing float
+      // Natural 3D tilt tracking cursor + gentle ambient breathing float (no frame-rate drift)
       logoGroup.rotation.y = mouse.x * 0.35 + Math.sin(elapsed * 0.8) * 0.06
       logoGroup.rotation.x = -mouse.y * 0.25 + Math.cos(elapsed * 0.6) * 0.04
-      logoGroup.position.y += Math.sin(elapsed * 1.2) * 0.15
+      logoGroup.position.y = baseY + Math.sin(elapsed * 1.2) * 6
 
       renderer.render(scene, camera)
     }

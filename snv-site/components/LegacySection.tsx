@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
@@ -13,58 +13,102 @@ const STATS = [
   { value: '360°', label: 'Holistic Student Development' },
 ]
 
+const MISSION_ITEMS = [
+  'Strong basics through expert, concept-based teaching',
+  'Personal care and regular assessment for every child',
+  'Sports, activities and values alongside academics',
+  'A clear path from school to higher education and careers',
+]
+
 const LEADERS = [
   { role: 'Director', name: 'Swapnil Shah', note: '29+ years · Founder, SSIC' },
   { role: 'Director', name: 'Pratik Desai', note: '22+ years · KAI-VIDHYA' },
   { role: 'Principal', name: 'Parmar Jitendrakumar', note: 'Leading since 2011' },
 ]
 
+const SLIDE_TITLES = ['Vision', 'Mission', 'By The Numbers', 'Leadership']
+
 export default function LegacySection() {
-  const [isMobile, setIsMobile] = useState(false)
   const wrapperRef = useRef<HTMLDivElement>(null)
   const trackRef   = useRef<HTMLDivElement>(null)
+  const progressBarRef = useRef<HTMLDivElement>(null)
+  const [activeSlide, setActiveSlide] = useState(0)
 
   useEffect(() => {
-    const check = () => setIsMobile(window.innerWidth <= 768)
-    check()
-    window.addEventListener('resize', check)
-    return () => window.removeEventListener('resize', check)
-  }, [])
+    const wrapper = wrapperRef.current
+    const track = trackRef.current
+    if (!wrapper || !track) return
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const track = trackRef.current
-      const wrapper = wrapperRef.current
-      if (!track || !wrapper) return
+    const mm = gsap.matchMedia()
 
-      const totalScroll = track.scrollWidth - window.innerWidth
+    // ─── DESKTOP: Smooth Horizontal Pinned Scroll ──────────────────────────
+    mm.add('(min-width: 769px)', () => {
+      const getScrollAmount = () => Math.max(0, track.scrollWidth - window.innerWidth)
 
-      gsap.to(track, {
-        x: -totalScroll,
+      const scrollTween = gsap.to(track, {
+        x: () => -getScrollAmount(),
         ease: 'none',
         scrollTrigger: {
           trigger: wrapper,
           start: 'top top',
-          end: `+=${totalScroll}`,
+          end: () => `+=${getScrollAmount()}`,
           pin: true,
-          scrub: 1,
+          scrub: 0.85,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          onUpdate: (self) => {
+            if (progressBarRef.current) {
+              progressBarRef.current.style.transform = `scaleX(${self.progress})`
+            }
+            const idx = Math.min(3, Math.floor(self.progress * 3.99))
+            setActiveSlide(idx)
+          },
         },
       })
 
-      // Counter animation for stat values
-      document.querySelectorAll('.stat-counter').forEach((el) => {
+      // Trigger stat counters right as Panel 03 slides into view horizontally
+      const counters = wrapper.querySelectorAll('.stat-counter')
+      counters.forEach((el) => {
         const target = parseFloat(el.getAttribute('data-target') || '0')
         if (isNaN(target)) return
         const obj = { val: 0 }
         gsap.to(obj, {
           val: target,
-          duration: 1.5,
+          duration: 1.4,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: el,
-            start: 'top 85%',
+            containerAnimation: scrollTween,
+            start: 'left 85%',
+            once: true,
+          },
+          onUpdate() {
+            el.textContent = Math.round(obj.val).toString()
+          },
+        })
+      })
+
+      return () => {
+        gsap.set(track, { clearProps: 'transform' })
+      }
+    })
+
+    // ─── MOBILE: Native Sticky Layered Deck (Zero pin-jacking glitches) ───
+    mm.add('(max-width: 768px)', () => {
+      gsap.set(track, { clearProps: 'transform' })
+
+      const counters = wrapper.querySelectorAll('.stat-counter')
+      counters.forEach((el) => {
+        const target = parseFloat(el.getAttribute('data-target') || '0')
+        if (isNaN(target)) return
+        const obj = { val: 0 }
+        gsap.to(obj, {
+          val: target,
+          duration: 1.2,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 90%',
             once: true,
           },
           onUpdate() {
@@ -74,53 +118,30 @@ export default function LegacySection() {
       })
     })
 
-    return () => ctx.revert()
+    // Refresh after fonts settle to guarantee accurate pin distances
+    const timer = setTimeout(() => ScrollTrigger.refresh(), 400)
+
+    return () => {
+      clearTimeout(timer)
+      mm.revert()
+    }
   }, [])
 
   return (
-    <div ref={wrapperRef} className="legacy-wrapper" style={{ position: 'relative', width: '100%', overflow: 'hidden' }}>
-      <div
-        className="legacy-sticky"
-        style={{ position: 'relative', height: isMobile ? '100svh' : '100vh', width: '100%', overflow: 'hidden' }}
-      >
-        <div
-          ref={trackRef}
-          className="legacy-track"
-          style={{ display: 'flex', height: '100%', width: '400vw', willChange: 'transform' }}
-        >
+    <section ref={wrapperRef} className="legacy-wrapper" aria-label="Institutional Legacy">
+      <div className="legacy-sticky">
+        <div ref={trackRef} className="legacy-track">
           {/* Panel 01 — Vision */}
-          <div
-            className="legacy-panel legacy-panel--cream"
-            style={
-              isMobile
-                ? {
-                    width: '100vw',
-                    height: '100svh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4.5rem 1.5rem 2rem',
-                    boxSizing: 'border-box',
-                  }
-                : {
-                    width: '100vw',
-                    height: '100vh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4rem 6rem',
-                    boxSizing: 'border-box',
-                  }
-            }
-          >
-            <div style={{ maxWidth: 750 }}>
-              <span className="legacy-panel__number">01 · VISION</span>
+          <div className="legacy-panel legacy-panel--cream legacy-panel--1">
+            <div className="legacy-panel__inner legacy-panel__inner--narrow">
+              <div className="legacy-panel__meta">
+                <span className="legacy-panel__number">01 · VISION</span>
+                <span className="legacy-panel__counter">01 / 04</span>
+              </div>
               <blockquote className="legacy-panel__quote">
                 To raise <em>confident, capable</em> and value-driven young minds who are ready for the world.
               </blockquote>
-              <p style={{ marginTop: '2rem', fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: 'var(--muted)', lineHeight: 1.7 }}>
+              <p className="legacy-panel__caption">
                 Shree Narayan Vidhyalay, Waghodia Road, Vadodara.<br />
                 English-medium · Nursery to Std 12.
               </p>
@@ -128,96 +149,38 @@ export default function LegacySection() {
           </div>
 
           {/* Panel 02 — Mission */}
-          <div
-            className="legacy-panel legacy-panel--dark"
-            style={
-              isMobile
-                ? {
-                    width: '100vw',
-                    height: '100svh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4.5rem 1.5rem 2rem',
-                    boxSizing: 'border-box',
-                  }
-                : {
-                    width: '100vw',
-                    height: '100vh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4rem 6rem',
-                    boxSizing: 'border-box',
-                  }
-            }
-          >
-            <div style={{ maxWidth: 750, width: '100%' }}>
-              <span className="legacy-panel__number" style={{ color: 'var(--gold)' }}>02 · MISSION</span>
-              {[
-                'Strong basics through expert, concept-based teaching',
-                'Personal care and regular assessment for every child',
-                'Sports, activities and values alongside academics',
-                'A clear path from school to higher education and careers',
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  style={{
-                    padding: isMobile ? '0.85rem 0' : '1.25rem 0',
-                    borderTop: '1px solid rgba(250,250,250,0.07)',
-                    display: 'flex',
-                    alignItems: 'baseline',
-                    gap: '1.25rem',
-                  }}
-                >
-                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--gold)', flexShrink: 0 }}>
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1rem, 4vw, 1.6rem)', fontWeight: 400, color: 'var(--white)', lineHeight: 1.25 }}>
-                    {item}
-                  </p>
-                </div>
-              ))}
+          <div className="legacy-panel legacy-panel--dark legacy-panel--2">
+            <div className="legacy-panel__inner legacy-panel__inner--narrow">
+              <div className="legacy-panel__meta">
+                <span className="legacy-panel__number">02 · MISSION</span>
+                <span className="legacy-panel__counter">02 / 04</span>
+              </div>
+              <div className="legacy-mission-list">
+                {MISSION_ITEMS.map((item, i) => (
+                  <div key={i} className="legacy-mission-item">
+                    <span className="legacy-mission-item__num">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <p className="legacy-mission-item__text">{item}</p>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
 
           {/* Panel 03 — Numbers */}
-          <div
-            className="legacy-panel legacy-panel--gold"
-            style={
-              isMobile
-                ? {
-                    width: '100vw',
-                    height: '100svh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4.5rem 1.5rem 2rem',
-                    boxSizing: 'border-box',
-                  }
-                : {
-                    width: '100vw',
-                    height: '100vh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4rem 6rem',
-                    boxSizing: 'border-box',
-                  }
-            }
-          >
-            <div style={{ maxWidth: 850, width: '100%' }}>
-              <span className="legacy-panel__number">03 · BY THE NUMBERS</span>
+          <div className="legacy-panel legacy-panel--gold legacy-panel--3">
+            <div className="legacy-panel__inner">
+              <div className="legacy-panel__meta">
+                <span className="legacy-panel__number">03 · BY THE NUMBERS</span>
+                <span className="legacy-panel__counter">03 / 04</span>
+              </div>
               <div className="legacy-stats">
                 {STATS.map((s) => {
                   const numericPart = parseFloat(s.value)
                   const hasNum = !isNaN(numericPart)
                   return (
-                    <div key={s.label}>
+                    <div key={s.label} className="legacy-stat-card">
                       <div className="legacy-stat__value">
                         {hasNum ? (
                           <>
@@ -239,77 +202,45 @@ export default function LegacySection() {
           </div>
 
           {/* Panel 04 — Leadership */}
-          <div
-            className="legacy-panel legacy-panel--cream"
-            style={
-              isMobile
-                ? {
-                    width: '100vw',
-                    height: '100svh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4.5rem 1.5rem 2rem',
-                    boxSizing: 'border-box',
-                  }
-                : {
-                    width: '100vw',
-                    height: '100vh',
-                    flexShrink: 0,
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    padding: '4rem 6rem',
-                    boxSizing: 'border-box',
-                  }
-            }
-          >
-            <div style={{ maxWidth: 850, width: '100%' }}>
-              <span className="legacy-panel__number" style={{ color: 'var(--terracotta)' }}>04 · LEADERSHIP</span>
-              <h2
-                style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize: 'clamp(1.75rem, 5vw, 3rem)',
-                  fontWeight: 400,
-                  color: 'var(--ink)',
-                  marginBottom: isMobile ? '1.25rem' : '2rem',
-                  letterSpacing: '-0.02em',
-                }}
-              >
-                A team built on <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>decades of expertise.</em>
+          <div className="legacy-panel legacy-panel--cream legacy-panel--4">
+            <div className="legacy-panel__inner">
+              <div className="legacy-panel__meta">
+                <span className="legacy-panel__number legacy-panel__number--terracotta">04 · LEADERSHIP</span>
+                <span className="legacy-panel__counter legacy-panel__counter--dark">04 / 04</span>
+              </div>
+              <h2 className="legacy-leadership__title">
+                A team built on <em>decades of expertise.</em>
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
+              <div className="legacy-leaders-list">
                 {LEADERS.map((l) => (
-                  <div
-                    key={l.name}
-                    style={{
-                      display: 'grid',
-                      gridTemplateColumns: isMobile ? '80px 1fr' : '120px 1fr auto',
-                      alignItems: 'center',
-                      padding: isMobile ? '0.75rem 0' : '1rem 0',
-                      borderTop: '1px solid rgba(14,14,14,0.1)',
-                      gap: '0.75rem',
-                    }}
-                  >
-                    <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: 'var(--muted)' }}>
-                      {l.role}
-                    </span>
-                    <span style={{ fontFamily: 'var(--font-display)', fontSize: isMobile ? '1.05rem' : '1.2rem', fontWeight: 400, color: 'var(--ink)' }}>
-                      {l.name}
-                    </span>
-                    {!isMobile && (
-                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.65rem', color: 'var(--muted)', letterSpacing: '0.1em' }}>
-                        {l.note}
-                      </span>
-                    )}
+                  <div key={l.name} className="legacy-leader-row">
+                    <span className="legacy-leader-row__role">{l.role}</span>
+                    <span className="legacy-leader-row__name">{l.name}</span>
+                    <span className="legacy-leader-row__note">{l.note}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
         </div>
+
+        {/* Desktop Sleek Horizontal Progress HUD */}
+        <div className="legacy-progress-hud" aria-hidden="true">
+          <div className="legacy-progress-hud__labels">
+            {SLIDE_TITLES.map((title, idx) => (
+              <span
+                key={title}
+                className={`legacy-progress-hud__item${activeSlide === idx ? ' is-active' : ''}`}
+              >
+                {String(idx + 1).padStart(2, '0')} · {title}
+              </span>
+            ))}
+          </div>
+          <div className="legacy-progress-hud__track">
+            <div ref={progressBarRef} className="legacy-progress-hud__fill" />
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -58,9 +58,10 @@ export default function HeroSection() {
         '-=0.5'
       )
 
-      // Parallax on scroll
+      // Parallax on scroll (gentle on mobile so text never drifts into 3D emblem)
+      const isMobile = window.innerWidth <= 768
       gsap.to('.hero__content', {
-        y: -80,
+        y: isMobile ? -24 : -80,
         ease: 'none',
         scrollTrigger: {
           trigger: sectionRef.current,

@@ -14,12 +14,21 @@ const NAV_LINKS = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [nearContact, setNearContact] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 80)
+    const onScroll = () => {
+      setScrolled(window.scrollY > 60)
+      const contactEl = document.getElementById('contact')
+      if (contactEl) {
+        const rect = contactEl.getBoundingClientRect()
+        setNearContact(rect.top < window.innerHeight * 0.75)
+      }
+    }
     window.addEventListener('scroll', onScroll, { passive: true })
+    onScroll()
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
@@ -28,34 +37,35 @@ export default function Navbar() {
     // Animate in after preloader
     gsap.fromTo(
       navRef.current,
-      { opacity: 0, y: -20 },
+      { opacity: 0, y: -16 },
       { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out', delay: 2.4 }
     )
   }, [])
 
-  const toggleMenu = () => setMenuOpen((v) => !v)
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [menuOpen])
 
+  const toggleMenu = () => setMenuOpen((v) => !v)
   const closeMenu = () => setMenuOpen(false)
 
   return (
     <>
       <nav
         ref={navRef}
-        className="navbar"
-        style={{
-          opacity: 0,
-          backdropFilter: scrolled ? 'blur(16px)' : 'none',
-          background: scrolled ? 'rgba(14,14,14,0.6)' : 'transparent',
-          transition: 'backdrop-filter 0.4s ease, background 0.4s ease',
-        }}
+        className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--menu-open' : ''}`}
+        style={{ opacity: 0 }}
       >
-        <Link href="#hero" className="navbar__logo" onClick={closeMenu} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+        <Link href="#hero" className="navbar__logo" onClick={closeMenu}>
           <img
             src="/snv_logo_transparent.png"
             alt="Shree Narayan Vidhyalay"
-            style={{ height: '34px', width: 'auto', display: 'block' }}
+            className="navbar__crest"
           />
-          <span>Shree Narayan Vidhyalay</span>
+          <span className="navbar__brand">Shree Narayan Vidhyalay</span>
         </Link>
 
         {/* Desktop links */}
@@ -67,69 +77,74 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* CTA */}
+        {/* Desktop Bespoke Editorial Enquire CTA */}
         <a
           href="https://wa.me/919537575959"
           target="_blank"
           rel="noopener noreferrer"
-          className="snest__cta"
-          style={{ padding: '0.6rem 1.25rem', fontSize: '0.7rem' }}
+          className="navbar__enquire"
         >
-          Enquire Now
+          <span className="navbar__enquire-dot" aria-hidden="true" />
+          <span>Enquire Now</span>
+          <span className="navbar__enquire-arrow" aria-hidden="true">↗</span>
         </a>
 
-        {/* Hamburger */}
+        {/* Minimalist Mobile Menu Trigger */}
         <button
           ref={hamburgerRef}
-          className="navbar__hamburger"
+          className={`navbar__hamburger${menuOpen ? ' is-open' : ''}`}
           onClick={toggleMenu}
           aria-label={menuOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={menuOpen}
         >
-          <span
-            style={{
-              transform: menuOpen ? 'rotate(45deg) translate(4px, 4px)' : 'none',
-              transition: 'transform 0.4s cubic-bezier(0.76, 0, 0.24, 1)',
-            }}
-          />
-          <span
-            style={{
-              opacity: menuOpen ? 0 : 1,
-              transition: 'opacity 0.3s ease',
-            }}
-          />
-          <span
-            style={{
-              transform: menuOpen ? 'rotate(-45deg) translate(4px, -4px)' : 'none',
-              transition: 'transform 0.4s cubic-bezier(0.76, 0, 0.24, 1)',
-            }}
-          />
+          <span className="navbar__ham-line navbar__ham-line--top" />
+          <span className="navbar__ham-line navbar__ham-line--bottom" />
         </button>
       </nav>
 
+      {/* Mobile Floating Editorial Enquire Pill — Sleek, thumb-friendly, never clutters top bar */}
+      <a
+        href="https://wa.me/919537575959"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`mobile-enquire-pill${menuOpen || nearContact ? ' is-hidden' : ''}`}
+        aria-label="Enquire Now on WhatsApp"
+      >
+        <span className="mobile-enquire-pill__dot" aria-hidden="true" />
+        <span className="mobile-enquire-pill__text">Enquire Now</span>
+        <span className="mobile-enquire-pill__arrow" aria-hidden="true">↗</span>
+      </a>
+
       {/* Mobile overlay menu */}
       <div className={`mobile-nav${menuOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
-        <ul className="mobile-nav__links">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
-              <a href={link.href} onClick={closeMenu}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-          <li>
+        <div className="mobile-nav__inner">
+          <span className="mobile-nav__eyebrow">Navigation · Est. 1974</span>
+          <ul className="mobile-nav__links">
+            {NAV_LINKS.map((link, idx) => (
+              <li key={link.href}>
+                <a href={link.href} onClick={closeMenu}>
+                  <span className="mobile-nav__num">{String(idx + 1).padStart(2, '0')}</span>
+                  <span className="mobile-nav__label">{link.label}</span>
+                  <span className="mobile-nav__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mobile-nav__footer">
             <a
               href="https://wa.me/919537575959"
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}
-              style={{ color: 'var(--gold)' }}
+              className="mobile-nav__cta"
             >
-              Enquire
+              <span>Admissions &amp; Enquiry</span>
+              <span>↗</span>
             </a>
-          </li>
-        </ul>
-        <p className="mobile-nav__contact">95375 75959 · Waghodia Road, Vadodara</p>
+            <p className="mobile-nav__contact">95375 75959 · Waghodia Road, Vadodara</p>
+          </div>
+        </div>
       </div>
     </>
   )
