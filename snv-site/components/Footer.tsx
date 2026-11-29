@@ -27,7 +27,7 @@ export default function Footer() {
             <h4>School</h4>
             <ul>
               <li><a href="#facilities">Facilities</a></li>
-              <li><a href="#scholarship">S-NEST Scholarship</a></li>
+              <li><a href="#scholarship">SCOREX Scholarship</a></li>
               <li><a href="#contact">Admissions</a></li>
               <li><a href="#contact">Contact</a></li>
             </ul>

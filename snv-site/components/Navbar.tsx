@@ -6,7 +6,7 @@ import gsap from 'gsap'
 
 const NAV_LINKS = [
   { href: '#academics', label: 'Academics' },
-  { href: '#scholarship', label: 'S-NEST' },
+  { href: '#scholarship', label: 'SCOREX' },
   { href: '#facilities', label: 'Facilities' },
   { href: '#contact', label: 'Admissions' },
 ]
@@ -77,16 +77,17 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop Bespoke Editorial Enquire CTA */}
+        {/* Desktop Bespoke Architectural Enquire CTA (Zero AI-Slop pill) */}
         <a
           href="https://wa.me/919537575959"
           target="_blank"
           rel="noopener noreferrer"
           className="navbar__enquire"
         >
-          <span className="navbar__enquire-dot" aria-hidden="true" />
-          <span>Enquire Now</span>
+          <span className="navbar__enquire-bracket">[</span>
+          <span className="navbar__enquire-text">Enquire</span>
           <span className="navbar__enquire-arrow" aria-hidden="true">↗</span>
+          <span className="navbar__enquire-bracket">]</span>
         </a>
 
         {/* Minimalist Mobile Menu Trigger */}

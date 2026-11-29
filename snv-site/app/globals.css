@@ -175,45 +175,52 @@ body {
 .navbar__links a:hover { color: var(--white); }
 .navbar__links a:hover::after { width: 100%; }
 
-/* Desktop Bespoke Hairline-Gold Enquire CTA */
+/* Desktop Bespoke Architectural Enquire CTA (Sharp, Monospaced, Zero Rounded Pill) */
 .navbar__enquire {
-  display: inline-flex; align-items: center; gap: 0.65rem;
-  padding: 0.58rem 1.25rem;
-  border: 1px solid rgba(200, 150, 62, 0.52);
-  border-radius: 999px;
-  background: rgba(200, 150, 62, 0.08);
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid rgba(200, 150, 62, 0.4);
+  border-radius: 0;
+  background: rgba(14, 14, 14, 0.7);
+  backdrop-filter: blur(8px);
   color: var(--cream);
-  font-family: var(--font-mono); font-size: 0.68rem; font-weight: 400;
-  letter-spacing: 0.14em; text-transform: uppercase;
-  text-decoration: none; position: relative; overflow: hidden;
-  transition: border-color 0.35s ease, color 0.35s ease, background 0.35s ease, transform 0.35s var(--ease-out-expo);
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.16em; text-transform: uppercase;
+  text-decoration: none; position: relative;
+  transition: all 0.35s var(--ease-out-expo);
 }
-.navbar__enquire-dot {
-  width: clamp(5px, 0.4vw, 7px); height: clamp(5px, 0.4vw, 7px); border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 8px rgba(200, 150, 62, 0.8);
-  animation: pulse-dot 2.2s ease-in-out infinite;
+.navbar__enquire-bracket {
+  color: var(--gold);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  transition: transform 0.3s ease;
+}
+.navbar__enquire-text {
+  color: var(--cream);
+  transition: color 0.3s ease;
 }
 .navbar__enquire-arrow {
   color: var(--gold); font-size: 0.8rem; line-height: 1;
-  transition: transform 0.35s var(--ease-out-expo), color 0.35s ease;
+  transition: transform 0.35s var(--ease-out-expo);
 }
 .navbar__enquire:hover {
   background: var(--gold);
   border-color: var(--gold);
-  color: var(--ink);
   transform: translateY(-1px);
 }
-.navbar__enquire:hover .navbar__enquire-dot {
-  background: var(--ink); box-shadow: none;
+.navbar__enquire:hover .navbar__enquire-bracket,
+.navbar__enquire:hover .navbar__enquire-text,
+.navbar__enquire:hover .navbar__enquire-arrow {
+  color: var(--ink);
 }
 .navbar__enquire:hover .navbar__enquire-arrow {
-  color: var(--ink); transform: translate(2px, -2px);
+  transform: translate(2px, -2px);
 }
-
-@keyframes pulse-dot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.75); }
+.navbar__enquire:hover .navbar__enquire-bracket:first-child {
+  transform: translateX(-2px);
+}
+.navbar__enquire:hover .navbar__enquire-bracket:last-child {
+  transform: translateX(2px);
 }
 
 /* Minimalist Asymmetric Mobile Trigger */
@@ -867,56 +874,195 @@ body {
 }
 
 /* ═══════════════════════════════════════
-   FACILITIES
+   FACILITIES (ARCHITECTURAL 5-BLOCK SYSTEM)
 ═══════════════════════════════════════ */
 .facilities { background: var(--cream); color: var(--ink); padding: 8rem 3rem; }
 .facilities__header { margin-bottom: 4rem; }
 .facilities__label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--terracotta); text-transform: uppercase; display: block; margin-bottom: 1rem; }
-.facilities__title { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
-.facilities-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: auto auto; gap: 1.5rem; }
-.facility-card { background: rgba(14,14,14,0.06); padding: 2.5rem; position: relative; overflow: hidden; transition: background 0.5s ease; }
-.facility-card:hover { background: rgba(14,14,14,0.1); }
+.facilities__title { font-family: var(--font-display); font-size: clamp(2.5rem,5vw,4.2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.05; }
+
+/* Desktop Grid: Left Large Card (1.15fr) + Right 2x2 Subgrid (1.85fr) */
+.facilities-grid--desktop {
+  display: grid;
+  grid-template-columns: 1.15fr 1.85fr;
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.facilities-subgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+
+.facility-card {
+  background: rgba(14, 14, 14, 0.045);
+  border: 1px solid rgba(14, 14, 14, 0.07);
+  padding: 2.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.4s var(--ease-out-expo), background-color 0.4s ease, border-color 0.4s ease;
+}
+.facility-card:hover {
+  background: rgba(14, 14, 14, 0.075);
+  border-color: rgba(14, 14, 14, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Feature Large Card (Science Labs) */
 .facility-card--large {
-  grid-row: span 2;
+  background: #EFE7DA;
+  border: 1px solid rgba(139, 58, 42, 0.2);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: radial-gradient(circle at top right, rgba(200, 150, 62, 0.08), transparent 70%), rgba(14,14,14,0.06);
-  border: 1px solid rgba(200, 150, 62, 0.15);
 }
-.facility-card__bg-num {
-  position: absolute;
-  right: -0.5rem;
-  top: -1.5rem;
-  font-family: var(--font-display);
-  font-size: clamp(8rem, 14vw, 12rem);
-  font-weight: 600;
-  line-height: 0.8;
-  color: rgba(200, 150, 62, 0.07);
-  pointer-events: none;
-  user-select: none;
+.facility-card--large:hover {
+  background: #ECE3D4;
+  border-color: rgba(139, 58, 42, 0.35);
 }
-.facility-card__labs-footer {
-  margin-top: clamp(2rem, 4vh, 3.5rem);
-  padding-top: 1.25rem;
-  border-top: 1px solid rgba(14, 14, 14, 0.08);
+
+.facility-card__large-header {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.facility-card__eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.15em;
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--terracotta);
+  background: rgba(139, 58, 42, 0.08);
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(139, 58, 42, 0.2);
 }
-.facility-card__icon { width: clamp(24px, 3vw, 36px); height: clamp(24px, 3vw, 36px); margin-bottom: clamp(1.25rem, 3svh, 2.25rem); color: var(--terracotta); }
-.facility-card__title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 400; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
-.facility-card__desc { font-family: var(--font-body); font-size: 0.8rem; line-height: 1.7; color: var(--muted); }
-.facility-card__list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
-.facility-card__list li { font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
-.facility-card__list li::before { content: '—'; color: var(--gold); font-family: var(--font-mono); }
-/* Desktop-only grid */
-.facilities-grid--desktop { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: auto auto; gap: 1.5rem; }
+
+.facility-card__icon {
+  width: clamp(26px, 3vw, 36px);
+  height: clamp(26px, 3vw, 36px);
+  color: var(--terracotta);
+}
+
+.facility-card__title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.facility-card__title--large {
+  font-size: clamp(1.85rem, 2.5vw, 2.4rem);
+  color: var(--ink);
+  margin-bottom: 1rem;
+}
+
+.facility-card__desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+.facility-card__desc--large {
+  font-size: 0.95rem;
+  max-width: 95%;
+  margin-bottom: 2rem;
+}
+
+/* 3 Lab Sub-Blocks inside Large Card */
+.facility-labs-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 2rem;
+}
+
+.facility-lab-item {
+  background: rgba(255, 255, 255, 0.45);
+  border: 1px solid rgba(14, 14, 14, 0.06);
+  padding: 1rem 1.2rem;
+  transition: background-color 0.3s ease;
+}
+.facility-lab-item:hover {
+  background: rgba(255, 255, 255, 0.8);
+}
+
+.facility-lab-item__top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.3rem;
+}
+
+.facility-lab-item__num {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--terracotta);
+  font-weight: 700;
+}
+
+.facility-lab-item__name {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.facility-lab-item__focus {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.4;
+  margin-left: 1.7rem;
+}
+
+.facility-card__large-footer {
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(14, 14, 14, 0.08);
+}
+
+.facility-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.facility-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  color: rgba(14, 14, 14, 0.75);
+  background: rgba(14, 14, 14, 0.05);
+  padding: 0.35rem 0.65rem;
+}
+
+.facility-card__list {
+  list-style: none;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.facility-card__list li {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.facility-card__list li::before {
+  content: '—';
+  color: var(--terracotta);
+  font-family: var(--font-mono);
+}
+
 /* Mobile viewport hidden on desktop */
 .facilities-viewport { display: none; }
 
@@ -927,7 +1073,7 @@ body {
   /* Hide desktop grid on mobile */
   .facilities-grid--desktop { display: none; }
 
-  /* Mobile native horizontal carousel with ambient auto-drift */
+  /* Mobile native horizontal carousel */
   .facilities-viewport {
     display: block;
     overflow-x: auto;
@@ -940,7 +1086,6 @@ body {
     scroll-behavior: auto;
     overscroll-behavior-x: contain;
     touch-action: pan-x pan-y;
-    /* subtle fade edges */
     -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
   }
@@ -955,14 +1100,13 @@ body {
   }
   .facility-card--ticker {
     flex-shrink: 0;
-    width: clamp(245px, 78vw, 320px);
+    width: clamp(260px, 80vw, 330px);
     background: rgba(14,14,14,0.06);
-    border: 1px solid rgba(14,14,14,0.04);
+    border: 1px solid rgba(14,14,14,0.05);
     padding: clamp(1.5rem, 5vw, 2.25rem);
     position: relative;
     user-select: none;
   }
-  .facility-card--large { grid-row: unset; }
 }
 
 /* ═══════════════════════════════════════

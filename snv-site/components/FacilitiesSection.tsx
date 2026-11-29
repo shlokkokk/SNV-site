@@ -10,22 +10,29 @@ const FACILITIES = [
   {
     id: 'labs',
     title: 'Science Laboratories',
-    desc: 'Hands-on practicals bring Physics, Chemistry and Biology to life — so students understand concepts by seeing and trying them.',
-    list: ['Physics Lab', 'Chemistry Lab', 'Biology Lab'],
+    badge: 'Hands-on Discovery',
+    desc: 'State-of-the-art, fully-equipped physics, chemistry, and biology labs designed for deep experimental learning and board-level practical mastery.',
+    labsList: [
+      { name: 'Physics Laboratory', focus: 'Mechanics, Optics & Circuitry' },
+      { name: 'Chemistry Laboratory', focus: 'Analytical & Organic Reagent Workstations' },
+      { name: 'Biology Laboratory', focus: 'Specimen Microscopy & Physiology Studies' },
+    ],
+    features: ['Individual experiment stations', 'Board & competitive exam compliant', 'Supervised safety protocols'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M12 4v12l-6 10h20l-6-10V4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M10 4h12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-        <circle cx="11" cy="22" r="1" fill="currentColor" />
-        <circle cx="17" cy="20" r="1" fill="currentColor" />
+        <circle cx="11" cy="22" r="1.2" fill="currentColor" />
+        <circle cx="17" cy="20" r="1.2" fill="currentColor" />
+        <circle cx="14" cy="17" r="1" fill="currentColor" />
       </svg>
     ),
   },
   {
     id: 'library',
-    title: 'Library',
-    desc: 'A calm, well-stocked reading space that builds the habit of reading, research and self-study.',
-    list: ['Story Books', 'Reference Books', 'Newspapers & Magazines'],
+    title: 'Library & Research Center',
+    desc: 'A serene sanctuary housing extensive academic references, encyclopedias, journals, and literature that cultivate deep reading and self-paced study.',
+    list: ['Rich Reference Library', 'Newspapers & Periodicals', 'Silent Study Carrels'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <rect x="4" y="6" width="6" height="20" rx="1" stroke="currentColor" strokeWidth="1.5" />
@@ -37,8 +44,8 @@ const FACILITIES = [
   {
     id: 'campus',
     title: 'Campus & Infrastructure',
-    desc: 'AC classrooms with digital boards, play areas, and a CCTV-monitored safe environment.',
-    list: ['AC Classrooms', 'Digital Boards', 'CCTV Monitored', 'Play & Sports Areas'],
+    desc: 'Air-conditioned modern classrooms equipped with interactive smart panels, expansive play zones, and multi-tier CCTV safety.',
+    list: ['AC Digital Classrooms', 'Smart Interactive Panels', '24/7 CCTV & Security', 'Sports & Activity Grounds'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M4 28V14l12-8 12 8v14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -49,9 +56,9 @@ const FACILITIES = [
   },
   {
     id: 'transport',
-    title: 'Transport',
-    desc: 'Van and bus facility from surrounding areas. Convenient pick-up and drop-off — parents worry less.',
-    list: ['Village Routes', 'Morning & Evening', 'Safe & Monitored'],
+    title: 'Safe Fleet Transport',
+    desc: 'GPS-tracked buses and dedicated van services connecting surrounding villages and neighborhoods with dependable pick-up and drop-off.',
+    list: ['Surrounding Village Routes', 'GPS Tracked & Monitored', 'Trained Drivers & Attendants'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <rect x="3" y="10" width="26" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -64,9 +71,9 @@ const FACILITIES = [
   },
   {
     id: 'app',
-    title: 'School App',
-    desc: "Your child's school day, in your pocket. Attendance · Homework · Test results · Fee reminders.",
-    list: ['Attendance Updates', 'Real-time Progress', 'Fee Reminders', 'Homework & Notices'],
+    title: 'Integrated School App',
+    desc: 'Real-time school updates in parents\' hands: automated attendance notifications, academic test results, homework diaries, and notices.',
+    list: ['Instant Attendance Alerts', 'Exam Analytics & Reports', 'Direct Homework Feeds', 'Circulars & Fee Reminders'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <rect x="9" y="3" width="14" height="26" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -92,16 +99,16 @@ export default function FacilitiesSection() {
         if (!bp.matches) {
           gsap.fromTo(
             '.facilities-grid--desktop .facility-card',
-            { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+            { y: 35, opacity: 0 },
             {
-              clipPath: 'inset(0 0% 0 0)',
+              y: 0,
               opacity: 1,
-              duration: 0.9,
-              ease: 'power4.out',
-              stagger: 0.12,
+              duration: 0.8,
+              ease: 'power3.out',
+              stagger: 0.1,
               scrollTrigger: {
                 trigger: '.facilities-grid--desktop',
-                start: 'top 75%',
+                start: 'top 80%',
               },
             }
           )
@@ -114,14 +121,6 @@ export default function FacilitiesSection() {
               scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' },
             }
           )
-          gsap.fromTo(
-            '.facility-card--ticker',
-            { y: 30, opacity: 0 },
-            {
-              y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out',
-              scrollTrigger: { trigger: '.facilities-viewport', start: 'top 85%' },
-            }
-          )
         }
       }, sectionRef)
     }
@@ -131,7 +130,7 @@ export default function FacilitiesSection() {
     return () => { bp.removeEventListener('change', setup); ctx?.revert() }
   }, [])
 
-  /* ── Mobile ping-pong auto-scroll (pure RAF, no DOM duplication) ── */
+  /* ── Mobile ping-pong auto-scroll ── */
   useEffect(() => {
     const vp = viewportRef.current
     if (!vp) return
@@ -190,46 +189,75 @@ export default function FacilitiesSection() {
     return () => { bp.removeEventListener('change', startCarousel); cleanup?.() }
   }, [])
 
+  const labsCard = FACILITIES[0]
+  const otherCards = FACILITIES.slice(1)
+
   return (
     <section id="facilities" ref={sectionRef} className="facilities">
       <div className="facilities__header facilities-header-anim">
-        <span className="facilities__label">05 · Facilities</span>
+        <span className="facilities__label">05 · Facilities &amp; Campus</span>
         <h2 className="facilities__title">
-          Spaces That<br />
-          <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Inspire Learning.</em>
+          Purpose-Built Spaces.<br />
+          <em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Where Potential Takes Shape.</em>
         </h2>
       </div>
 
-      {/* ── Desktop five-block grid ── */}
+      {/* ── Desktop Architectural 5-Block Grid ── */}
       <div className="facilities-grid facilities-grid--desktop">
-        {FACILITIES.map((f, i) => (
-          <div key={f.id} className={`facility-card${i === 0 ? ' facility-card--large' : ''}`}>
-            {/* Science Labs: architectural oversized number as background element */}
-            {i === 0 && (
-              <span className="facility-card__bg-num" aria-hidden="true">3</span>
-            )}
-            <div className="facility-card__icon">{f.icon}</div>
-            <h3 className="facility-card__title">{f.title}</h3>
-            <p className="facility-card__desc">{f.desc}</p>
-            <ul className="facility-card__list">
-              {f.list.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            {i === 0 && (
-              <div className="facility-card__labs-footer">
-                <span>Physics</span>
-                <span aria-hidden="true">·</span>
-                <span>Chemistry</span>
-                <span aria-hidden="true">·</span>
-                <span>Biology</span>
-              </div>
-            )}
+        
+        {/* Large Feature Block: Science Laboratories */}
+        <div className="facility-card facility-card--large">
+          <div className="facility-card__large-header">
+            <div className="facility-card__icon">{labsCard.icon}</div>
+            <span className="facility-card__eyebrow">{labsCard.badge}</span>
           </div>
-        ))}
+
+          <div className="facility-card__large-body">
+            <h3 className="facility-card__title facility-card__title--large">{labsCard.title}</h3>
+            <p className="facility-card__desc facility-card__desc--large">{labsCard.desc}</p>
+
+            {/* 3 Dedicated Lab Modules inside the big card */}
+            <div className="facility-labs-grid">
+              {labsCard.labsList?.map((lab, idx) => (
+                <div key={lab.name} className="facility-lab-item">
+                  <div className="facility-lab-item__top">
+                    <span className="facility-lab-item__num">0{idx + 1}</span>
+                    <h4 className="facility-lab-item__name">{lab.name}</h4>
+                  </div>
+                  <p className="facility-lab-item__focus">{lab.focus}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="facility-card__large-footer">
+            <div className="facility-card__badges">
+              {labsCard.features?.map((f) => (
+                <span key={f} className="facility-badge">{f}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 4 Regular Blocks: 2x2 side grid */}
+        <div className="facilities-subgrid">
+          {otherCards.map((f) => (
+            <div key={f.id} className="facility-card">
+              <div className="facility-card__icon">{f.icon}</div>
+              <h3 className="facility-card__title">{f.title}</h3>
+              <p className="facility-card__desc">{f.desc}</p>
+              <ul className="facility-card__list">
+                {f.list?.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
       </div>
 
-      {/* ── Mobile carousel (ping-pong, no duplication) ── */}
+      {/* ── Mobile Carousel ── */}
       <div className="facilities-viewport" ref={viewportRef} aria-label="Facilities carousel">
         <div className="facilities-track">
           {FACILITIES.map((f) => (
@@ -238,7 +266,7 @@ export default function FacilitiesSection() {
               <h3 className="facility-card__title">{f.title}</h3>
               <p className="facility-card__desc">{f.desc}</p>
               <ul className="facility-card__list">
-                {f.list.map((item) => (
+                {(f.list || f.features)?.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>

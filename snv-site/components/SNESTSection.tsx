@@ -6,7 +6,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const TEST_DATE = new Date('2026-12-13T09:00:00+05:30')
+// SCOREX 2027 test date: 3rd January 2027 (from latest brochure)
+const TEST_DATE = new Date('2027-01-03T09:00:00+05:30')
 
 function getTimeLeft() {
   const now = new Date()
@@ -15,15 +16,15 @@ function getTimeLeft() {
   return {
     days:    Math.floor(diff / (1000 * 60 * 60 * 24)),
     hours:   Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-    minutes: Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)),
+    minutes: Math.floor((diff % (1000 * 60)) / (1000 * 60)),
     seconds: Math.floor((diff % (1000 * 60)) / 1000),
   }
 }
 
 const STEPS = [
-  { num: '01', title: 'Take S-NEST', desc: '13 December 2026 · Entrance & Scholarship Test' },
-  { num: '02', title: 'Earn Your Scholarship', desc: 'Score higher, save more — up to 100% on school fees' },
-  { num: '03', title: 'Join Shree Narayan', desc: 'Complete admission and begin a brighter chapter' },
+  { num: '01', title: 'Take SCOREX 2027', desc: 'Appear on 3rd January 2027 for Std 6 to 8, Std 9, and Std 11 Science & Commerce.' },
+  { num: '02', title: 'Earn Your Scholarship', desc: 'The higher your score, the more you save — up to 100% scholarship on school fees.' },
+  { num: '03', title: 'Surprise Joining Benefit', desc: 'Top 5 rank holders in each class receive an exclusive joining benefit upon admission.' },
 ]
 
 export default function SNESTSection() {
@@ -64,15 +65,15 @@ export default function SNESTSection() {
 
   return (
     <section id="scholarship" ref={sectionRef} className="snest">
-      <span className="snest__label">04 · S-NEST 2027 Scholarship</span>
+      <span className="snest__label">04 · SCOREX 2027 Scholarship Test</span>
 
       <h2 className="snest__title">
-        Up to 100%<br />Scholarship on School Fees
+        Up to 100%<br />Scholarship on School Fees.
       </h2>
 
       <p className="snest__sub">
-        S-NEST 2027 — Shree Narayan Entrance & Scholarship Test.<br />
-        For Std 9 and Std 11 (Science & Commerce) admissions.
+        SCOREX 2027 — Shree Narayan Entrance &amp; Scholarship Test.<br />
+        Open for Std 6–8, Std 9, and Std 11 (Science &amp; Commerce). Test Date: <strong>3rd January 2027</strong>.
       </p>
 
       {/* Live countdown */}
@@ -102,12 +103,12 @@ export default function SNESTSection() {
       </div>
 
       <a
-        href="https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20register%20for%20S-NEST%202027"
+        href="https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20register%20for%20SCOREX%202027"
         target="_blank"
         rel="noopener noreferrer"
         className="snest__cta"
       >
-        Register for S-NEST 2027
+        Register for SCOREX 2027
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

@@ -56,12 +56,12 @@ export default function ContactSection() {
 
           <div className="contact__info__item">
             <span className="contact__info__label">Admissions Open From</span>
-            <span className="contact__info__value">Tuesday, 24 November 2026</span>
+            <span className="contact__info__value">1st December 2026</span>
           </div>
 
           <div className="contact__info__item">
-            <span className="contact__info__label">S-NEST Scholarship Test</span>
-            <span className="contact__info__value">13 December 2026 · Up to 100% on fees</span>
+            <span className="contact__info__label">SCOREX Scholarship Test</span>
+            <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
           </div>
         </div>
 
