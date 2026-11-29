@@ -113,19 +113,6 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* ── Mobile: Right-side Enquire tab ── */}
-      <a
-        href={WA_ENQUIRE}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`mobile-enquire-pill${menuOpen || nearContact ? ' is-hidden' : ''}`}
-        aria-label="Enquire on WhatsApp"
-      >
-        <span className="mobile-enquire-pill__dot" aria-hidden="true" />
-        <span className="mobile-enquire-pill__text">Enquire</span>
-        <span className="mobile-enquire-pill__arrow" aria-hidden="true">↗</span>
-      </a>
-
       {/* Mobile overlay menu */}
       <div className={`mobile-nav${menuOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
         <div className="mobile-nav__inner">
@@ -151,7 +138,7 @@ export default function Navbar() {
               className="mobile-nav__cta"
             >
               <span>Admissions &amp; Enquiry</span>
-              <span>↗</span>
+              <span className="mobile-nav__cta-arrow">↗</span>
             </a>
             <p className="mobile-nav__contact">95375 75959 · Waghodia Road, Vadodara</p>
           </div>

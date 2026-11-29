@@ -19,7 +19,7 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
 
     let lenis: Lenis | null = null
 
-    // Enable Lenis on desktop pointer devices
+    // Enable Lenis on desktop devices
     const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 768
     if (isDesktop) {
       lenis = new Lenis({
@@ -38,23 +38,52 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
       gsap.ticker.lagSmoothing(0)
     }
 
-    // Global smooth anchor click handler for all devices
+    // Buttery-smooth easing scroll function for mobile & fallback
+    const smoothScrollToTarget = (targetEl: HTMLElement, duration = 1200) => {
+      const navOffset = window.innerWidth <= 768 ? 64 : 80
+      const startY = window.pageYOffset || document.documentElement.scrollTop
+      const targetY = targetEl.getBoundingClientRect().top + startY - navOffset
+      const diff = targetY - startY
+      if (Math.abs(diff) < 2) return
+
+      let startTime: number | null = null
+      // Quintic ease out for a luxurious, gliding decel
+      const easeOutQuint = (t: number) => 1 - Math.pow(1 - t, 5)
+
+      const step = (now: number) => {
+        if (!startTime) startTime = now
+        const elapsed = now - startTime
+        const progress = Math.min(elapsed / duration, 1)
+        const eased = easeOutQuint(progress)
+        window.scrollTo(0, startY + diff * eased)
+        if (progress < 1) {
+          requestAnimationFrame(step)
+        }
+      }
+      requestAnimationFrame(step)
+    }
+
+    // Global smooth anchor click handler for all devices (Explore button, nav links, etc.)
     const handleAnchorClick = (e: MouseEvent) => {
       const target = (e.target as HTMLElement).closest('a')
       if (!target) return
       const href = target.getAttribute('href')
       if (href && href.startsWith('#') && href.length > 1) {
-        const targetEl = document.querySelector(href)
+        const targetEl = document.querySelector(href) as HTMLElement | null
         if (targetEl) {
           e.preventDefault()
           if (lenis) {
-            lenis.scrollTo(targetEl as HTMLElement, {
+            lenis.scrollTo(targetEl, {
+              offset: window.innerWidth <= 768 ? -64 : -80,
               duration: 1.4,
               easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             })
           } else {
-            targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+            smoothScrollToTarget(targetEl, 1200)
           }
+          try {
+            history.pushState(null, '', href)
+          } catch {}
         }
       }
     }
