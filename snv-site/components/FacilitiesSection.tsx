@@ -151,17 +151,40 @@ export default function FacilitiesSection() {
       return () => ctx.revert()
     }
 
-    const loop = () => {
-      if (!isDragging.current && autoSpeed.current > 0) {
-        vp.scrollLeft += autoSpeed.current
+    let direction = 1
+    let scrollPos = vp.scrollLeft
+    let isReversing = false
 
-        // Seamless endless looping
-        const maxScroll = vp.scrollWidth - vp.clientWidth
-        if (vp.scrollLeft >= maxScroll - 5) {
-          // If we reach near end, gently reset back to start for endless loop
-          vp.scrollLeft = 1
+    const loop = () => {
+      if (!isDragging.current) {
+        const maxScroll = Math.max(0, vp.scrollWidth - vp.clientWidth)
+
+        if (maxScroll > 10) {
+          // If we reach either boundary, pause gently then softly reverse
+          if (scrollPos >= maxScroll - 1 && direction === 1 && !isReversing) {
+            isReversing = true
+            direction = 0
+            setTimeout(() => {
+              direction = -1
+              isReversing = false
+            }, 1200)
+          } else if (scrollPos <= 1 && direction === -1 && !isReversing) {
+            isReversing = true
+            direction = 0
+            setTimeout(() => {
+              direction = 1
+              isReversing = false
+            }, 1200)
+          }
+
+          scrollPos += autoSpeed.current * direction
+          scrollPos = Math.max(0, Math.min(scrollPos, maxScroll))
+          vp.scrollLeft = scrollPos
         }
+      } else {
+        scrollPos = vp.scrollLeft
       }
+
       rafId.current = requestAnimationFrame(loop)
     }
 
@@ -172,6 +195,7 @@ export default function FacilitiesSection() {
       isDragging.current = true
       startX.current = e.touches[0].pageX
       startScroll.current = vp.scrollLeft
+      scrollPos = vp.scrollLeft
       if (resumeTimer.current) clearTimeout(resumeTimer.current)
     }
 
@@ -179,16 +203,19 @@ export default function FacilitiesSection() {
       if (!isDragging.current) return
       const diff = e.touches[0].pageX - startX.current
       vp.scrollLeft = startScroll.current - diff
+      scrollPos = vp.scrollLeft
     }
 
     const onTouchEnd = () => {
       isDragging.current = false
+      scrollPos = vp.scrollLeft
       // Pause auto-scroll briefly after manual touch swipe so user can comfortably read
+      const prevSpeed = autoSpeed.current
       autoSpeed.current = 0
       if (resumeTimer.current) clearTimeout(resumeTimer.current)
       resumeTimer.current = setTimeout(() => {
-        autoSpeed.current = 0.6
-      }, 2500)
+        autoSpeed.current = prevSpeed || 0.5
+      }, 3000)
     }
 
     vp.addEventListener('touchstart', onTouchStart, { passive: true })
@@ -221,9 +248,6 @@ export default function FacilitiesSection() {
     </div>
   ))
 
-  // Mobile ticker items (rendered duplicate sequence to allow continuous scrolling)
-  const mobileList = [...FACILITIES, ...FACILITIES]
-
   return (
     <section id="facilities" ref={sectionRef} className="facilities">
       <div className="facilities__header facilities-header-anim">
@@ -239,11 +263,11 @@ export default function FacilitiesSection() {
         {desktopCards}
       </div>
 
-      {/* Mobile interactive endless viewport with swipe/drag */}
+      {/* Mobile interactive viewport with swipe/drag */}
       <div className="facilities-viewport" ref={viewportRef} aria-label="Facilities carousel">
         <div className="facilities-track" ref={trackRef}>
-          {mobileList.map((f, idx) => (
-            <div key={`${f.id}-${idx}`} className="facility-card facility-card--ticker">
+          {FACILITIES.map((f) => (
+            <div key={f.id} className="facility-card facility-card--ticker">
               <div className="facility-card__icon">{f.icon}</div>
               <h3 className="facility-card__title">{f.title}</h3>
               <p className="facility-card__desc">{f.desc}</p>
