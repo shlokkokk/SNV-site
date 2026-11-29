@@ -4,6 +4,8 @@ import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
 import gsap from 'gsap'
 
+const WA_ENQUIRE = 'https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20enquire%20about%20admissions%20at%20Shree%20Narayan%20Vidhyalay'
+
 const NAV_LINKS = [
   { href: '#academics', label: 'Academics' },
   { href: '#scholarship', label: 'SCOREX' },
@@ -13,7 +15,7 @@ const NAV_LINKS = [
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  const [scrolled, setScrolled]     = useState(false)
   const [nearContact, setNearContact] = useState(false)
   const navRef = useRef<HTMLElement>(null)
   const hamburgerRef = useRef<HTMLButtonElement>(null)
@@ -34,7 +36,6 @@ export default function Navbar() {
 
   useEffect(() => {
     if (!navRef.current) return
-    // Animate in after preloader
     gsap.fromTo(
       navRef.current,
       { opacity: 0, y: -16 },
@@ -44,16 +45,29 @@ export default function Navbar() {
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? 'hidden' : ''
-    return () => {
-      document.body.style.overflow = ''
-    }
+    return () => { document.body.style.overflow = '' }
   }, [menuOpen])
 
   const toggleMenu = () => setMenuOpen((v) => !v)
-  const closeMenu = () => setMenuOpen(false)
+  const closeMenu  = () => setMenuOpen(false)
 
   return (
     <>
+      {/* ── Desktop only: Fixed left-edge editorial admission blade ── */}
+      <a
+        href={WA_ENQUIRE}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="adm-left-blade"
+        aria-label="Admissions Open — Enquire on WhatsApp"
+      >
+        <span className="adm-left-blade__dot" aria-hidden="true" />
+        <span className="adm-left-blade__text">
+          ADMISSIONS OPEN · 1 DEC 2026 · CALL 95375 75959
+        </span>
+        <span className="adm-left-blade__arrow" aria-hidden="true">↗</span>
+      </a>
+
       <nav
         ref={navRef}
         className={`navbar${scrolled ? ' navbar--scrolled' : ''}${menuOpen ? ' navbar--menu-open' : ''}`}
@@ -77,9 +91,9 @@ export default function Navbar() {
           ))}
         </ul>
 
-        {/* Desktop Bespoke Architectural Enquire CTA (Zero AI-Slop pill) */}
+        {/* Desktop Enquire CTA */}
         <a
-          href="https://wa.me/919537575959"
+          href={WA_ENQUIRE}
           target="_blank"
           rel="noopener noreferrer"
           className="navbar__enquire"
@@ -90,7 +104,7 @@ export default function Navbar() {
           <span className="navbar__enquire-bracket">]</span>
         </a>
 
-        {/* Minimalist Mobile Menu Trigger */}
+        {/* Mobile Hamburger */}
         <button
           ref={hamburgerRef}
           className={`navbar__hamburger${menuOpen ? ' is-open' : ''}`}
@@ -103,17 +117,35 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {/* Mobile Architectural Enquire Bookmark Tab — Sharp editorial index tag, zero pill slop */}
+      {/* ── Mobile: Right-side Enquire tab ── */}
       <a
-        href="https://wa.me/919537575959"
+        href={WA_ENQUIRE}
         target="_blank"
         rel="noopener noreferrer"
         className={`mobile-enquire-pill${menuOpen || nearContact ? ' is-hidden' : ''}`}
-        aria-label="Enquire Now on WhatsApp"
+        aria-label="Enquire on WhatsApp"
       >
         <span className="mobile-enquire-pill__dot" aria-hidden="true" />
         <span className="mobile-enquire-pill__text">Enquire</span>
         <span className="mobile-enquire-pill__arrow" aria-hidden="true">↗</span>
+      </a>
+
+      {/* ── Mobile: Floating Admissions Badge (bottom-left corner) ── */}
+      <a
+        href={WA_ENQUIRE}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={`mobile-adm-badge${menuOpen || nearContact ? ' is-hidden' : ''}`}
+        aria-label="Admissions Open — Enquire on WhatsApp"
+      >
+        <span className="mobile-adm-badge__live" aria-hidden="true">
+          <span className="mobile-adm-badge__pulse" />
+          <span className="mobile-adm-badge__dot" />
+        </span>
+        <span className="mobile-adm-badge__content">
+          <span className="mobile-adm-badge__title">ADMISSIONS OPEN</span>
+          <span className="mobile-adm-badge__sub">From 1st Dec 2026</span>
+        </span>
       </a>
 
       {/* Mobile overlay menu */}
@@ -134,7 +166,7 @@ export default function Navbar() {
 
           <div className="mobile-nav__footer">
             <a
-              href="https://wa.me/919537575959"
+              href={WA_ENQUIRE}
               target="_blank"
               rel="noopener noreferrer"
               onClick={closeMenu}

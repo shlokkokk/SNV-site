@@ -52,12 +52,6 @@ export default function HeroSection() {
         '-=0.6'
       )
       .fromTo(
-        '.hero__adm-tag',
-        { y: 15, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
-        '-=0.5'
-      )
-      .fromTo(
         ctaRef.current,
         { y: 20, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' },
@@ -121,12 +115,6 @@ export default function HeroSection() {
         <p ref={subRef} className="hero__sub" style={{ opacity: 0 }}>
           Nursery to Std 12 · Science · Commerce · Arts
         </p>
-
-        {/* Dynamic Editorial Admissions Callout inside Hero */}
-        <div className="hero__adm-tag" style={{ opacity: 0 }}>
-          <span className="hero__adm-dot" />
-          <span className="hero__adm-text">Admissions Open From 1st Dec 2026 · Call 95375 75959</span>
-        </div>
 
         <a
           ref={ctaRef}

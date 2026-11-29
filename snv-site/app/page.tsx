@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic'
 import SmoothScroll      from '@/components/SmoothScroll'
 import Cursor            from '@/components/Cursor'
 import Navbar            from '@/components/Navbar'
-import AdmissionsTicker  from '@/components/AdmissionsTicker'
 import HeroSection       from '@/components/HeroSection'
 import LegacySection     from '@/components/LegacySection'
 import AcademicsSection  from '@/components/AcademicsSection'
@@ -26,7 +25,6 @@ export default function Home() {
       <Preloader />
       <main style={{ minHeight: '100vh' }}>
         <Navbar />
-        <AdmissionsTicker />
         <HeroSection />
         <LegacySection />
         <AcademicsSection />
