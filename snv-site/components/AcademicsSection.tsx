@@ -38,9 +38,16 @@ const PROGRAMS = [
   {
     num: '05',
     name: 'Std 11–12 Commerce',
-    tag: 'CA · CS · CMA · BBA',
-    desc: 'Learn business by living it. The Deal Room — signature pitching event.',
-    details: ['Expert Accounts faculty', 'Industrial visits', 'The Deal Room event', 'CA/CS/CMA pathway'],
+    tag: 'CA · IPMAT · BBA · CS',
+    desc: 'Learn business by living it. CA Foundation and BBA/IPMAT preparation integrated alongside Std 11. The Deal Room signature showcase.',
+    details: ['CA Foundation & IPMAT integrated', 'Industrial visits & Startup Showcase', 'The Deal Room signature event', 'Professional expert faculty'],
+  },
+  {
+    num: '06',
+    name: 'Std 11–12 Arts',
+    tag: 'Humanities & Careers',
+    desc: 'Supportive Arts stream with expert educators, personalized mentoring, and career roadmap guidance for competitive exams and civil services.',
+    details: ['Personalized career guidance', 'Civil services & law foundation', 'Critical thinking & debate', 'Dedicated mentorship'],
   },
 ]
 

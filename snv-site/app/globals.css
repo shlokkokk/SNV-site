@@ -830,14 +830,14 @@ body {
 }
 
 /* ═══════════════════════════════════════
-   S-NEST
+   SCOREX 2027 SCHOLARSHIP
 ═══════════════════════════════════════ */
 .snest { background: #100D09; padding: 8rem 3rem; position: relative; overflow: hidden; }
 .snest::before {
-  content: 'S-NEST'; position: absolute;
+  content: 'SCOREX'; position: absolute;
   font-family: var(--font-display); font-size: clamp(8rem,25vw,20rem); font-weight: 700;
-  color: rgba(200,150,62,0.04); top: 50%; left: 50%; transform: translate(-50%,-50%);
-  white-space: nowrap; pointer-events: none; letter-spacing: -0.04em;
+  color: rgba(200,150,62,0.035); top: 50%; left: 50%; transform: translate(-50%,-50%);
+  white-space: nowrap; pointer-events: none; letter-spacing: 0.05em;
 }
 .snest__label { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase; display: block; margin-bottom: 2rem; }
 .snest__title { font-family: var(--font-display); font-size: clamp(2.5rem,6vw,5rem); font-weight: 400; color: var(--white); line-height: 1.05; letter-spacing: -0.02em; margin-bottom: 1.5rem; }
@@ -1110,207 +1110,351 @@ body {
 }
 
 /* ═══════════════════════════════════════
-   ADMISSIONS BANNER
+   PERSISTENT ADMISSIONS TICKER (ARCHITECTURAL HUD)
 ═══════════════════════════════════════ */
-.admissions-banner {
+.adm-ticker {
   position: relative;
-  background: #0B111E; /* Rich deep navy from the school announcement */
-  border-top: 1px solid rgba(200, 150, 62, 0.25);
-  border-bottom: 1px solid rgba(200, 150, 62, 0.25);
-  padding: clamp(3.5rem, 8vh, 6rem) clamp(1.5rem, 5vw, 4rem);
+  z-index: 50;
+  background: #0E0E0E;
+  border-bottom: 1px solid rgba(200, 150, 62, 0.22);
+  padding: 0.55rem 1.5rem;
   overflow: hidden;
-  color: var(--white);
 }
-
-.admissions-banner__glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: clamp(300px, 60vw, 750px);
-  height: clamp(200px, 40vh, 400px);
-  background: radial-gradient(ellipse at center, rgba(200, 150, 62, 0.15), transparent 70%);
-  pointer-events: none;
-}
-
-.admissions-banner__inner {
-  position: relative;
-  z-index: 1;
-  max-width: 1200px;
+.adm-ticker__inner {
+  max-width: 1300px;
   margin: 0 auto;
   display: flex;
-  flex-direction: column;
   align-items: center;
-  text-align: center;
-  gap: clamp(1.5rem, 3.5vh, 2.5rem);
-}
-
-.admissions-banner__top {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
   justify-content: center;
+  gap: clamp(0.6rem, 1.5vw, 1.25rem);
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.1em;
+  color: var(--cream);
+  flex-wrap: wrap;
 }
-
-.admissions-banner__badge {
+.adm-ticker__pulse {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  background: rgba(200, 150, 62, 0.15);
-  border: 1px solid rgba(200, 150, 62, 0.4);
-  color: var(--gold);
-  font-family: var(--font-mono);
-  font-size: clamp(0.65rem, 1.8vw, 0.75rem);
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  padding: 0.4rem 0.9rem;
-  border-radius: 9999px;
+  gap: 0.45rem;
 }
-
-.admissions-banner__pulse {
+.adm-ticker__dot {
   width: 6px;
   height: 6px;
   background: var(--gold);
   border-radius: 50%;
-  box-shadow: 0 0 8px var(--gold);
-  animation: banner-pulse 2s infinite ease-in-out;
+  box-shadow: 0 0 8px rgba(200, 150, 62, 0.9);
+  animation: pulse-dot 2s infinite ease-in-out;
 }
-
-@keyframes banner-pulse {
-  0%, 100% { opacity: 0.4; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.2); }
-}
-
-.admissions-banner__date {
-  font-family: var(--font-mono);
-  font-size: clamp(0.7rem, 2vw, 0.85rem);
-  color: rgba(250, 250, 250, 0.6);
-  letter-spacing: 0.08em;
-}
-
-.admissions-banner__title {
-  font-family: var(--font-display);
-  font-size: clamp(2.5rem, 7vw, 5.5rem);
-  font-weight: 400;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  color: var(--white);
-}
-
-.admissions-banner__title-accent {
+.adm-ticker__badge {
   color: var(--gold);
-  font-style: italic;
-  font-family: var(--font-display);
-}
-
-.admissions-banner__subtitle {
-  font-family: var(--font-body);
-  font-size: clamp(0.9rem, 2vw, 1.15rem);
-  color: rgba(250, 250, 250, 0.65);
-  max-width: 620px;
-  margin: 0.75rem auto 0;
-  line-height: 1.6;
-}
-
-.admissions-banner__action {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
-  justify-content: center;
-  margin-top: 0.5rem;
-}
-
-.admissions-banner__call-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  background: var(--gold);
-  color: var(--ink);
-  padding: clamp(0.75rem, 2vh, 1.1rem) clamp(1.4rem, 3.5vw, 2.2rem);
-  border-radius: 9999px;
-  text-decoration: none;
-  font-family: var(--font-body);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
-  box-shadow: 0 4px 20px rgba(200, 150, 62, 0.25);
-}
-
-.admissions-banner__call-btn:hover {
-  transform: translateY(-2px);
-  background: var(--gold-light);
-  box-shadow: 0 8px 30px rgba(200, 150, 62, 0.35);
-}
-
-.admissions-banner__call-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  background: rgba(14, 14, 14, 0.15);
-  border-radius: 50%;
-}
-
-.admissions-banner__call-text {
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-}
-
-.admissions-banner__call-label {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(14, 14, 14, 0.75);
-}
-
-.admissions-banner__call-num {
-  font-family: var(--font-mono);
-  font-size: clamp(1rem, 2.4vw, 1.25rem);
   font-weight: 700;
-  letter-spacing: 0.05em;
-  line-height: 1.1;
+  letter-spacing: 0.15em;
 }
-
-.admissions-banner__wa-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: clamp(0.75rem, 2vh, 1.1rem) clamp(1.4rem, 3.5vw, 2.2rem);
-  border: 1px solid rgba(250, 250, 250, 0.2);
-  border-radius: 9999px;
-  color: var(--white);
-  text-decoration: none;
-  font-family: var(--font-body);
-  font-size: clamp(0.85rem, 2vw, 0.95rem);
+.adm-ticker__divider {
+  color: rgba(200, 150, 62, 0.4);
+}
+.adm-ticker__text {
+  color: rgba(250, 250, 250, 0.75);
+}
+.adm-ticker__highlight {
+  color: var(--gold-light);
   font-weight: 500;
-  transition: all 0.3s ease;
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(8px);
 }
-
-.admissions-banner__wa-btn:hover {
-  border-color: var(--gold);
+.adm-ticker__phone {
+  color: var(--white);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+.adm-ticker__phone:hover {
   color: var(--gold);
-  background: rgba(200, 150, 62, 0.08);
 }
 
 @media (max-width: 768px) {
-  .admissions-banner {
-    padding: 3.5rem 1.25rem;
+  .adm-ticker {
+    padding: 0.5rem 1rem;
   }
-  .admissions-banner__action {
-    flex-direction: column;
-    width: 100%;
-    gap: 0.9rem;
+  .adm-ticker__inner {
+    justify-content: space-between;
+    gap: 0.4rem;
   }
-  .admissions-banner__call-btn,
-  .admissions-banner__wa-btn {
-    width: 100%;
-    justify-content: center;
+  .adm-ticker__divider {
+    display: none;
+  }
+  .adm-ticker__text {
+    display: none;
+  }
+}
+
+/* ═══════════════════════════════════════
+   HERO ADMISSIONS CALLOUT
+═══════════════════════════════════════ */
+.hero__adm-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.95rem;
+  background: rgba(200, 150, 62, 0.08);
+  border: 1px solid rgba(200, 150, 62, 0.3);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  max-width: fit-content;
+}
+.hero__adm-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--gold);
+}
+.hero__adm-text {
+  font-family: var(--font-mono);
+  font-size: clamp(0.68rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+/* ═══════════════════════════════════════
+   ADMISSIONS EDITORIAL SECTION (EDITORIAL ARCHITECTURE)
+═══════════════════════════════════════ */
+.adm-editorial {
+  background: #0A0A0A;
+  border-top: 1px solid rgba(200, 150, 62, 0.2);
+  border-bottom: 1px solid rgba(200, 150, 62, 0.2);
+  padding: clamp(4.5rem, 9vh, 7.5rem) clamp(1.5rem, 5vw, 4.5rem);
+  position: relative;
+  overflow: hidden;
+}
+
+.adm-editorial__grid {
+  max-width: 1260px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.95fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.adm-editorial__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 1.5rem;
+}
+.adm-editorial__tag-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--gold);
+}
+.adm-editorial__tag-text {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.adm-editorial__heading {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 7.5vw, 6.2rem);
+  font-weight: 400;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin-bottom: 2rem;
+}
+.adm-editorial__heading em {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.adm-editorial__date-badge {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  border-left: 2px solid var(--gold);
+  padding-left: 1rem;
+  margin-bottom: 2rem;
+}
+.adm-editorial__date-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: rgba(250, 250, 250, 0.45);
+}
+.adm-editorial__date-val {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  font-weight: 500;
+  color: var(--cream);
+}
+
+.adm-editorial__mission {
+  font-family: var(--font-body);
+  font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+  line-height: 1.75;
+  color: rgba(250, 250, 250, 0.65);
+  max-width: 520px;
+}
+
+/* Right Column: Admission Desk Terminal Card */
+.adm-terminal {
+  background: rgba(14, 14, 14, 0.85);
+  border: 1px solid rgba(200, 150, 62, 0.35);
+  position: relative;
+  padding: 0;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.45);
+}
+.adm-terminal__header {
+  background: rgba(200, 150, 62, 0.08);
+  border-bottom: 1px solid rgba(200, 150, 62, 0.25);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.adm-terminal__title {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  color: var(--gold);
+  font-weight: 600;
+}
+.adm-terminal__status {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--terracotta);
+  background: rgba(139, 58, 42, 0.12);
+  border: 1px solid rgba(139, 58, 42, 0.25);
+  padding: 0.2rem 0.5rem;
+}
+
+.adm-terminal__body {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.adm-terminal__streams {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.adm-stream-tag {
+  background: rgba(250, 250, 250, 0.035);
+  border: 1px solid rgba(250, 250, 250, 0.08);
+  padding: 0.55rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: rgba(250, 250, 250, 0.75);
+  letter-spacing: 0.05em;
+}
+
+.adm-terminal__contact-box {
+  background: rgba(200, 150, 62, 0.06);
+  border: 1px solid rgba(200, 150, 62, 0.25);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.adm-terminal__contact-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 250, 0.45);
+}
+.adm-terminal__phone {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: clamp(1.4rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: var(--gold);
+  text-decoration: none;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+.adm-terminal__phone:hover {
+  transform: translateX(3px);
+  color: var(--gold-light);
+}
+.adm-terminal__phone-icon {
+  display: flex;
+  color: var(--gold);
+}
+
+.adm-terminal__ctas {
+  display: flex;
+  gap: 0.85rem;
+  flex-direction: column;
+}
+
+.adm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 0.95rem 1.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.35s var(--ease-out-expo);
+}
+.adm-btn--gold {
+  background: var(--gold);
+  color: var(--ink);
+  border: 1px solid var(--gold);
+}
+.adm-btn--gold:hover {
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(200, 150, 62, 0.25);
+}
+.adm-btn--ghost {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid rgba(250, 250, 250, 0.2);
+}
+.adm-btn--ghost:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.adm-terminal__footer {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: rgba(250, 250, 250, 0.35);
+  line-height: 1.5;
+  border-top: 1px solid rgba(250, 250, 250, 0.06);
+  padding-top: 0.85rem;
+}
+
+@media (max-width: 768px) {
+  .adm-editorial {
+    padding: 4.5rem 1.25rem;
+  }
+  .adm-editorial__grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .adm-terminal__streams {
+    grid-template-columns: 1fr;
   }
 }
 
