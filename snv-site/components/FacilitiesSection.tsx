@@ -65,7 +65,7 @@ const FACILITIES = [
   {
     id: 'app',
     title: 'School App',
-    desc: 'Your child\'s school day, in your pocket. Attendance · Homework · Test results · Fee reminders.',
+    desc: "Your child's school day, in your pocket. Attendance · Homework · Test results · Fee reminders.",
     list: ['Attendance Updates', 'Real-time Progress', 'Fee Reminders', 'Homework & Notices'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -78,141 +78,117 @@ const FACILITIES = [
 ]
 
 export default function FacilitiesSection() {
-  const sectionRef   = useRef<HTMLElement>(null)
-  const viewportRef  = useRef<HTMLDivElement>(null)
-  const isInteracting = useRef(false)
-  const rafId        = useRef<number>(0)
-  const resumeTimer  = useRef<NodeJS.Timeout | null>(null)
-  const autoSpeed    = useRef(0.6)
+  const sectionRef  = useRef<HTMLElement>(null)
+  const viewportRef = useRef<HTMLDivElement>(null)
 
+  /* ── GSAP scroll-triggered entrance animations ── */
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // DESKTOP entrance animation (unchanged)
-      const isDesktop = window.matchMedia('(min-width: 769px)').matches
-      if (isDesktop) {
-        gsap.fromTo(
-          '.facilities-grid--desktop .facility-card',
-          { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
-          {
-            clipPath: 'inset(0 0% 0 0)',
-            opacity: 1,
-            duration: 0.9,
-            ease: 'power4.out',
-            stagger: 0.12,
-            scrollTrigger: {
-              trigger: '.facilities-grid--desktop',
-              start: 'top 75%',
-            },
-          }
-        )
-      } else {
-        // MOBILE entrance: snappy stagger up
-        gsap.fromTo(
-          '.facilities-header-anim',
-          { y: 25, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: 'top 85%',
-            },
-          }
-        )
+    const bp = window.matchMedia('(max-width: 768px)')
+    let ctx: gsap.Context | undefined
 
-        gsap.fromTo(
-          '.facility-card--ticker',
-          { y: 30, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.5,
-            stagger: 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: '.facilities-viewport',
-              start: 'top 85%',
-            },
-          }
-        )
-      }
-    }, sectionRef)
-
-    // Mobile ambient auto-drift that yields completely to native touch scroll
-    const isMobile = window.matchMedia('(max-width: 768px)').matches
-    const vp = viewportRef.current
-    if (!isMobile || !vp) {
-      return () => ctx.revert()
-    }
-
-    let direction = 1
-
-    const loop = () => {
-      if (!isInteracting.current && autoSpeed.current > 0) {
-        const maxScroll = vp.scrollWidth - vp.clientWidth
-        if (maxScroll > 10) {
-          if (vp.scrollLeft >= maxScroll - 2 && direction === 1) {
-            direction = -1
-          } else if (vp.scrollLeft <= 2 && direction === -1) {
-            direction = 1
-          }
-          vp.scrollLeft += autoSpeed.current * direction
+    const setup = () => {
+      ctx?.revert()
+      ctx = gsap.context(() => {
+        if (!bp.matches) {
+          gsap.fromTo(
+            '.facilities-grid--desktop .facility-card',
+            { clipPath: 'inset(0 100% 0 0)', opacity: 0 },
+            {
+              clipPath: 'inset(0 0% 0 0)',
+              opacity: 1,
+              duration: 0.9,
+              ease: 'power4.out',
+              stagger: 0.12,
+              scrollTrigger: {
+                trigger: '.facilities-grid--desktop',
+                start: 'top 75%',
+              },
+            }
+          )
+        } else {
+          gsap.fromTo(
+            '.facilities-header-anim',
+            { y: 25, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 0.5, ease: 'power3.out',
+              scrollTrigger: { trigger: sectionRef.current, start: 'top 85%' },
+            }
+          )
+          gsap.fromTo(
+            '.facility-card--ticker',
+            { y: 30, opacity: 0 },
+            {
+              y: 0, opacity: 1, duration: 0.5, stagger: 0.08, ease: 'power3.out',
+              scrollTrigger: { trigger: '.facilities-viewport', start: 'top 85%' },
+            }
+          )
         }
-      }
-      rafId.current = requestAnimationFrame(loop)
+      }, sectionRef)
     }
 
-    rafId.current = requestAnimationFrame(loop)
-
-    // When user touches or scrolls natively, pause auto-drift cleanly
-    const pauseDrift = () => {
-      isInteracting.current = true
-      if (resumeTimer.current) clearTimeout(resumeTimer.current)
-    }
-
-    const resumeDrift = () => {
-      if (resumeTimer.current) clearTimeout(resumeTimer.current)
-      resumeTimer.current = setTimeout(() => {
-        isInteracting.current = false
-      }, 3500)
-    }
-
-    vp.addEventListener('touchstart', pauseDrift, { passive: true })
-    vp.addEventListener('touchend', resumeDrift, { passive: true })
-    vp.addEventListener('touchcancel', resumeDrift, { passive: true })
-    vp.addEventListener('scroll', () => {
-      if (!isInteracting.current) {
-        // If user initiates a momentum scroll, pause drift until they stop
-        pauseDrift()
-        resumeDrift()
-      }
-    }, { passive: true })
-
-    return () => {
-      ctx.revert()
-      cancelAnimationFrame(rafId.current)
-      if (resumeTimer.current) clearTimeout(resumeTimer.current)
-      vp.removeEventListener('touchstart', pauseDrift)
-      vp.removeEventListener('touchend', resumeDrift)
-      vp.removeEventListener('touchcancel', resumeDrift)
-    }
+    setup()
+    bp.addEventListener('change', setup)
+    return () => { bp.removeEventListener('change', setup); ctx?.revert() }
   }, [])
 
-  // Desktop grid cards
-  const desktopCards = FACILITIES.map((f, i) => (
-    <div key={f.id} className={`facility-card${i === 0 ? ' facility-card--large' : ''}`}>
-      <div className="facility-card__icon">{f.icon}</div>
-      <h3 className="facility-card__title">{f.title}</h3>
-      <p className="facility-card__desc">{f.desc}</p>
-      <ul className="facility-card__list">
-        {f.list.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  ))
+  /* ── Mobile ping-pong auto-scroll (pure RAF, no DOM duplication) ── */
+  useEffect(() => {
+    const vp = viewportRef.current
+    if (!vp) return
+
+    const bp = window.matchMedia('(max-width: 768px)')
+    const rm = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let cleanup: (() => void) | undefined
+
+    const startCarousel = () => {
+      cleanup?.()
+      cleanup = undefined
+      if (!bp.matches) return
+
+      let dir = 1
+      let frameId = 0
+      let touching = false
+      let resumeTimer: ReturnType<typeof setTimeout> | undefined
+
+      const loop = () => {
+        if (!rm.matches && !touching) {
+          const max = vp.scrollWidth - vp.clientWidth
+          if (max > 10) {
+            if (vp.scrollLeft >= max - 1) dir = -1
+            else if (vp.scrollLeft <= 1) dir = 1
+            vp.scrollLeft += 0.6 * dir
+          }
+        }
+        frameId = requestAnimationFrame(loop)
+      }
+      frameId = requestAnimationFrame(loop)
+
+      const onDown = () => {
+        touching = true
+        clearTimeout(resumeTimer)
+      }
+      const onUp = () => {
+        clearTimeout(resumeTimer)
+        resumeTimer = setTimeout(() => { touching = false }, 2500)
+      }
+
+      vp.addEventListener('touchstart',  onDown, { passive: true })
+      vp.addEventListener('touchend',    onUp,   { passive: true })
+      vp.addEventListener('touchcancel', onUp,   { passive: true })
+
+      cleanup = () => {
+        cancelAnimationFrame(frameId)
+        clearTimeout(resumeTimer)
+        vp.removeEventListener('touchstart',  onDown)
+        vp.removeEventListener('touchend',    onUp)
+        vp.removeEventListener('touchcancel', onUp)
+      }
+    }
+
+    startCarousel()
+    bp.addEventListener('change', startCarousel)
+    return () => { bp.removeEventListener('change', startCarousel); cleanup?.() }
+  }, [])
 
   return (
     <section id="facilities" ref={sectionRef} className="facilities">
@@ -224,12 +200,36 @@ export default function FacilitiesSection() {
         </h2>
       </div>
 
-      {/* Desktop grid */}
+      {/* ── Desktop five-block grid ── */}
       <div className="facilities-grid facilities-grid--desktop">
-        {desktopCards}
+        {FACILITIES.map((f, i) => (
+          <div key={f.id} className={`facility-card${i === 0 ? ' facility-card--large' : ''}`}>
+            {/* Science Labs: architectural oversized number as background element */}
+            {i === 0 && (
+              <span className="facility-card__bg-num" aria-hidden="true">3</span>
+            )}
+            <div className="facility-card__icon">{f.icon}</div>
+            <h3 className="facility-card__title">{f.title}</h3>
+            <p className="facility-card__desc">{f.desc}</p>
+            <ul className="facility-card__list">
+              {f.list.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+            {i === 0 && (
+              <div className="facility-card__labs-footer">
+                <span>Physics</span>
+                <span aria-hidden="true">·</span>
+                <span>Chemistry</span>
+                <span aria-hidden="true">·</span>
+                <span>Biology</span>
+              </div>
+            )}
+          </div>
+        ))}
       </div>
 
-      {/* Mobile native horizontal carousel with ambient auto-drift */}
+      {/* ── Mobile carousel (ping-pong, no duplication) ── */}
       <div className="facilities-viewport" ref={viewportRef} aria-label="Facilities carousel">
         <div className="facilities-track">
           {FACILITIES.map((f) => (

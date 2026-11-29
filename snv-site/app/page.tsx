@@ -11,6 +11,7 @@ import AcademicsSection  from '@/components/AcademicsSection'
 import WhyUsSection      from '@/components/WhyUsSection'
 import SNESTSection      from '@/components/SNESTSection'
 import FacilitiesSection from '@/components/FacilitiesSection'
+import AdmissionsBanner  from '@/components/AdmissionsBanner'
 import DealRoomSection   from '@/components/DealRoomSection'
 import ContactSection    from '@/components/ContactSection'
 import Footer            from '@/components/Footer'
@@ -30,6 +31,7 @@ export default function Home() {
         <WhyUsSection />
         <SNESTSection />
         <FacilitiesSection />
+        <AdmissionsBanner />
         <DealRoomSection />
         <ContactSection />
         <Footer />
