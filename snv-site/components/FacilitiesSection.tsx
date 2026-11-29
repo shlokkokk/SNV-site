@@ -80,13 +80,10 @@ const FACILITIES = [
 export default function FacilitiesSection() {
   const sectionRef   = useRef<HTMLElement>(null)
   const viewportRef  = useRef<HTMLDivElement>(null)
-  const trackRef     = useRef<HTMLDivElement>(null)
-  const isDragging   = useRef(false)
-  const startX       = useRef(0)
-  const startScroll  = useRef(0)
+  const isInteracting = useRef(false)
   const rafId        = useRef<number>(0)
-  const autoSpeed    = useRef(0.6) // smooth auto-advance speed
   const resumeTimer  = useRef<NodeJS.Timeout | null>(null)
+  const autoSpeed    = useRef(0.6)
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -109,14 +106,14 @@ export default function FacilitiesSection() {
           }
         )
       } else {
-        // MOBILE entrance: immediate, stunning floating scale & fade up into view
+        // MOBILE entrance: snappy stagger up
         gsap.fromTo(
           '.facilities-header-anim',
-          { y: 30, opacity: 0 },
+          { y: 25, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            duration: 0.6,
+            duration: 0.5,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: sectionRef.current,
@@ -127,11 +124,10 @@ export default function FacilitiesSection() {
 
         gsap.fromTo(
           '.facility-card--ticker',
-          { y: 40, opacity: 0, scale: 0.95 },
+          { y: 30, opacity: 0 },
           {
             y: 0,
             opacity: 1,
-            scale: 1,
             duration: 0.5,
             stagger: 0.08,
             ease: 'power3.out',
@@ -144,7 +140,7 @@ export default function FacilitiesSection() {
       }
     }, sectionRef)
 
-    // Mobile continuous smooth auto-scroll + interactive drag/swipe
+    // Mobile ambient auto-drift that yields completely to native touch scroll
     const isMobile = window.matchMedia('(max-width: 768px)').matches
     const vp = viewportRef.current
     if (!isMobile || !vp) {
@@ -152,85 +148,55 @@ export default function FacilitiesSection() {
     }
 
     let direction = 1
-    let scrollPos = vp.scrollLeft
-    let isReversing = false
 
     const loop = () => {
-      if (!isDragging.current) {
-        const maxScroll = Math.max(0, vp.scrollWidth - vp.clientWidth)
-
+      if (!isInteracting.current && autoSpeed.current > 0) {
+        const maxScroll = vp.scrollWidth - vp.clientWidth
         if (maxScroll > 10) {
-          // If we reach either boundary, pause gently then softly reverse
-          if (scrollPos >= maxScroll - 1 && direction === 1 && !isReversing) {
-            isReversing = true
-            direction = 0
-            setTimeout(() => {
-              direction = -1
-              isReversing = false
-            }, 1200)
-          } else if (scrollPos <= 1 && direction === -1 && !isReversing) {
-            isReversing = true
-            direction = 0
-            setTimeout(() => {
-              direction = 1
-              isReversing = false
-            }, 1200)
+          if (vp.scrollLeft >= maxScroll - 2 && direction === 1) {
+            direction = -1
+          } else if (vp.scrollLeft <= 2 && direction === -1) {
+            direction = 1
           }
-
-          scrollPos += autoSpeed.current * direction
-          scrollPos = Math.max(0, Math.min(scrollPos, maxScroll))
-          vp.scrollLeft = scrollPos
+          vp.scrollLeft += autoSpeed.current * direction
         }
-      } else {
-        scrollPos = vp.scrollLeft
       }
-
       rafId.current = requestAnimationFrame(loop)
     }
 
     rafId.current = requestAnimationFrame(loop)
 
-    // Touch & Drag events for fluid interactive swiping
-    const onTouchStart = (e: TouchEvent) => {
-      isDragging.current = true
-      startX.current = e.touches[0].pageX
-      startScroll.current = vp.scrollLeft
-      scrollPos = vp.scrollLeft
+    // When user touches or scrolls natively, pause auto-drift cleanly
+    const pauseDrift = () => {
+      isInteracting.current = true
       if (resumeTimer.current) clearTimeout(resumeTimer.current)
     }
 
-    const onTouchMove = (e: TouchEvent) => {
-      if (!isDragging.current) return
-      const diff = e.touches[0].pageX - startX.current
-      vp.scrollLeft = startScroll.current - diff
-      scrollPos = vp.scrollLeft
-    }
-
-    const onTouchEnd = () => {
-      isDragging.current = false
-      scrollPos = vp.scrollLeft
-      // Pause auto-scroll briefly after manual touch swipe so user can comfortably read
-      const prevSpeed = autoSpeed.current
-      autoSpeed.current = 0
+    const resumeDrift = () => {
       if (resumeTimer.current) clearTimeout(resumeTimer.current)
       resumeTimer.current = setTimeout(() => {
-        autoSpeed.current = prevSpeed || 0.5
-      }, 3000)
+        isInteracting.current = false
+      }, 3500)
     }
 
-    vp.addEventListener('touchstart', onTouchStart, { passive: true })
-    vp.addEventListener('touchmove', onTouchMove, { passive: true })
-    vp.addEventListener('touchend', onTouchEnd, { passive: true })
-    vp.addEventListener('touchcancel', onTouchEnd, { passive: true })
+    vp.addEventListener('touchstart', pauseDrift, { passive: true })
+    vp.addEventListener('touchend', resumeDrift, { passive: true })
+    vp.addEventListener('touchcancel', resumeDrift, { passive: true })
+    vp.addEventListener('scroll', () => {
+      if (!isInteracting.current) {
+        // If user initiates a momentum scroll, pause drift until they stop
+        pauseDrift()
+        resumeDrift()
+      }
+    }, { passive: true })
 
     return () => {
       ctx.revert()
       cancelAnimationFrame(rafId.current)
       if (resumeTimer.current) clearTimeout(resumeTimer.current)
-      vp.removeEventListener('touchstart', onTouchStart)
-      vp.removeEventListener('touchmove', onTouchMove)
-      vp.removeEventListener('touchend', onTouchEnd)
-      vp.removeEventListener('touchcancel', onTouchEnd)
+      vp.removeEventListener('touchstart', pauseDrift)
+      vp.removeEventListener('touchend', resumeDrift)
+      vp.removeEventListener('touchcancel', resumeDrift)
     }
   }, [])
 
@@ -263,9 +229,9 @@ export default function FacilitiesSection() {
         {desktopCards}
       </div>
 
-      {/* Mobile interactive viewport with swipe/drag */}
+      {/* Mobile native horizontal carousel with ambient auto-drift */}
       <div className="facilities-viewport" ref={viewportRef} aria-label="Facilities carousel">
-        <div className="facilities-track" ref={trackRef}>
+        <div className="facilities-track">
           {FACILITIES.map((f) => (
             <div key={f.id} className="facility-card facility-card--ticker">
               <div className="facility-card__icon">{f.icon}</div>
