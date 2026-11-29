@@ -108,7 +108,7 @@ body {
 }
 @keyframes draw-logo { to { stroke-dashoffset: 0; } }
 .preloader__bar {
-  width: 200px; height: 1px;
+  width: clamp(140px, 40vw, 240px); height: 1px;
   background: rgba(200, 150, 62, 0.2);
   position: relative; overflow: hidden;
 }
@@ -244,7 +244,7 @@ body {
 @media (max-width: 768px) {
   .navbar {
     padding: 0 1.25rem;
-    height: 64px;
+    height: clamp(56px, 10svh, 68px);
     background: rgba(14, 14, 14, 0.45);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
@@ -252,7 +252,7 @@ body {
   }
   .navbar--scrolled {
     padding: 0 1.25rem;
-    height: 62px;
+    height: clamp(54px, 9.5svh, 66px);
     background: rgba(12, 12, 12, 0.86);
     border-bottom-color: rgba(200, 150, 62, 0.16);
   }
@@ -425,11 +425,15 @@ body {
 @media (max-width: 768px) {
   .hero { align-items: flex-end; }
   .hero__canvas { display: block; opacity: 0.95; }
-  .hero__content { padding: 0 1.35rem 2.75rem; max-width: 100%; }
-  .hero__eyebrow { font-size: 0.62rem; letter-spacing: 0.18em; margin-bottom: 0.65rem; }
-  .hero__title { font-size: clamp(2.15rem, 8.2vw, 3.05rem); line-height: 1.02; margin-bottom: 1.1rem; }
-  .hero__sub { font-size: 0.7rem; letter-spacing: 0.1em; margin-bottom: 1.35rem; }
-  .hero__cta { font-size: 0.74rem; }
+  /* Content sits in the bottom 48 % of the viewport — logo owns the top 52 % via canvas */
+  .hero__content {
+    padding: 0 clamp(1rem, 4.5vw, 1.5rem) clamp(2rem, 6svh, 3.5rem);
+    max-width: 100%;
+  }
+  .hero__eyebrow { font-size: clamp(0.58rem, 2.2vw, 0.68rem); letter-spacing: 0.18em; margin-bottom: 0.65rem; }
+  .hero__title { font-size: clamp(2rem, 8vw, 3rem); line-height: 1.02; margin-bottom: 1rem; }
+  .hero__sub { font-size: clamp(0.65rem, 2.5vw, 0.78rem); letter-spacing: 0.1em; margin-bottom: 1.25rem; }
+  .hero__cta { font-size: clamp(0.68rem, 2.6vw, 0.78rem); }
 }
 
 /* ═══════════════════════════════════════
@@ -569,11 +573,11 @@ body {
 .legacy-leaders-list { display: flex; flex-direction: column; }
 .legacy-leader-row {
   display: grid;
-  grid-template-columns: 120px 1fr auto;
+  grid-template-columns: clamp(90px, 15%, 140px) 1fr auto;
   align-items: center;
   padding: 1.15rem 0;
   border-top: 1px solid rgba(14, 14, 14, 0.1);
-  gap: 1rem;
+  gap: clamp(0.5rem, 2vw, 1rem);
 }
 .legacy-leader-row:last-child { border-bottom: 1px solid rgba(14, 14, 14, 0.1); }
 .legacy-leader-row__role {
@@ -679,7 +683,8 @@ body {
     gap: 0.25rem;
     padding: 0.95rem 0;
   }
-  .legacy-leader-row__name { font-size: 1.25rem; }
+  .legacy-leader-row__role { font-size: clamp(0.58rem, 2vw, 0.65rem); }
+  .legacy-leader-row__name { font-size: clamp(1.1rem, 4.5vw, 1.3rem); }
   .legacy-leader-row__note { font-size: 0.62rem; opacity: 0.85; }
   .legacy-progress-hud { display: none; }
 }
@@ -797,12 +802,47 @@ body {
 .facility-card__list { list-style: none; margin-top: 1rem; display: flex; flex-direction: column; gap: 0.4rem; }
 .facility-card__list li { font-family: var(--font-body); font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.5rem; }
 .facility-card__list li::before { content: '—'; color: var(--gold); font-family: var(--font-mono); }
+/* Desktop-only grid */
+.facilities-grid--desktop { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: auto auto; gap: 1.5rem; }
+/* Mobile ticker hidden on desktop */
+.facilities-ticker-wrap { display: none; }
+
 @media (max-width: 768px) {
   .facilities { padding: 5rem 0; }
   .facilities__header { padding: 0 1.5rem; margin-bottom: 2.5rem; }
-  .facilities-grid { display: flex; flex-direction: row; overflow-x: auto; gap: 1rem; padding: 0 1.5rem; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
-  .facilities-grid::-webkit-scrollbar { display: none; }
-  .facility-card { scroll-snap-align: start; flex-shrink: 0; width: 80vw; }
+
+  /* Hide desktop grid on mobile */
+  .facilities-grid--desktop { display: none; }
+
+  /* Infinite auto-scroll ticker */
+  .facilities-ticker-wrap {
+    display: block;
+    overflow: hidden;
+    width: 100%;
+    /* fade edges */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+  }
+  .facilities-ticker {
+    display: flex;
+    will-change: transform;
+    gap: 0;
+  }
+  .facilities-ticker__track {
+    display: flex;
+    gap: clamp(0.75rem, 3vw, 1.25rem);
+    padding: 0 clamp(0.75rem, 3vw, 1.25rem);
+    flex-shrink: 0;
+  }
+  .facility-card--ticker {
+    /* Dynamic card width: fills ~82% of screen, never overflows */
+    flex-shrink: 0;
+    width: clamp(240px, 76vw, 320px);
+    background: rgba(14,14,14,0.06);
+    padding: clamp(1.5rem, 5vw, 2.25rem);
+    position: relative;
+    overflow: hidden;
+  }
   .facility-card--large { grid-row: unset; }
 }
 

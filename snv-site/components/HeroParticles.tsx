@@ -178,29 +178,49 @@ export default function HeroParticles() {
     img.src = url
 
     // 6. Dynamic Responsive Layout & Positioning
-    let baseY = 10
+    // Compute world-space Y that maps to targetNDC in [-1,1] screen space
+    // at the camera's distance. This guarantees pixel-accurate placement on
+    // every device height — no magic numbers that drift on taller/shorter screens.
+    const worldYFromNDC = (ndcY: number) => {
+      const dist = camera.position.z  // 950
+      const vFovRad = (camera.fov * Math.PI) / 180
+      const halfH = Math.tan(vFovRad / 2) * dist
+      return ndcY * halfH
+    }
+
+    let baseY = 0
     const updateLayout = () => {
-      const w = container.clientWidth || window.innerWidth
+      const w = container.clientWidth  || window.innerWidth
       const h = container.clientHeight || window.innerHeight
 
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       renderer.setSize(w, h)
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
 
       const isMobile = w <= 768
       if (isMobile) {
-        // Mobile: Scaled compactly and elevated into upper stage so it never collides with hero headline
-        const scale = Math.min(w / 1450, 0.25)
-        logoGroup.scale.set(scale, scale, scale)
-        baseY = Math.max(175, Math.min(h * 0.24, 215))
+        // Scale so the logo fills ≈55 % of the viewport width regardless of screen size
+        const targetLogoWidthPx = w * 0.55
+        const logoWorldWidth    = 600 // native SVG width in world units at scale 1
+        const scale             = targetLogoWidthPx / (logoWorldWidth * (950 / (950 + 0)))
+        // Clamp so it never goes outside [0.14, 0.26]
+        const clampedScale = Math.max(0.14, Math.min(scale, 0.26))
+        logoGroup.scale.set(clampedScale, clampedScale, clampedScale)
+
+        // Place vertically: centre of logo at ≈28 % from top of viewport (NDC ≈ +0.44)
+        baseY = worldYFromNDC(0.28)
         logoGroup.position.set(0, baseY, 0)
       } else {
-        // Desktop: Anchored comfortably in right half without colliding with title
-        const scale = Math.min(w / 1400, 0.78)
-        logoGroup.scale.set(scale, scale, scale)
-        const posX = Math.min(w * 0.22, 280)
-        baseY = 10
-        logoGroup.position.set(posX, baseY, 0)
+        // Desktop: scale to ≈ 42 % of viewport width, offset right
+        const targetLogoWidthPx = w * 0.42
+        const scale             = Math.min(targetLogoWidthPx / 600, 0.82)
+        const clampedScale      = Math.max(0.42, Math.min(scale, 0.82))
+        logoGroup.scale.set(clampedScale, clampedScale, clampedScale)
+
+        const posX = w * 0.18          // 18 % right offset in screen-px → approx world
+        baseY      = worldYFromNDC(0.06)
+        logoGroup.position.set(posX * 0.9, baseY, 0)
       }
     }
 
