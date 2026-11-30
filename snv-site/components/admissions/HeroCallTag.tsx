@@ -17,6 +17,9 @@ export default function HeroCallTag() {
 
   return (
     <div className="hero-calltag-wrap">
+      {/* One-shot particle burst — fires as text coalesces, cool silver-blue */}
+      <div className="hero-calltag-burst" aria-hidden="true" />
+
       {/* Two orbiting particle rings — outer + inner, counter-rotating */}
       <div className="hero-calltag-ring" aria-hidden="true" />
       <div className="hero-calltag-ring hero-calltag-ring--b" aria-hidden="true" />

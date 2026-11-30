@@ -1716,6 +1716,48 @@ section[data-admissions='static'] .hero-calltag-wrap {
   transition: none;
 }
 
+/* ── One-shot particle burst on calltag reveal ───────────────────────────
+   Fires ONCE as the call text coalesces — cool silver-blue, different from
+   the warm gold/orange WebGL particles above. Disappears completely after.
+   Uses multi-layer radial gradients (GPU-safe) to fake scattered particles.
+──────────────────────────────────────────────────────────────────────── */
+.hero-calltag-burst {
+  position: absolute;
+  inset: -4rem -7rem;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: 50%;
+  /* Scattered cool silver-blue particle spots */
+  background:
+    radial-gradient(ellipse 14% 14% at 22% 18%, rgba(190, 215, 255, 0.95) 0%, transparent 100%),
+    radial-gradient(ellipse  9%  9% at 68% 12%, rgba(170, 200, 255, 0.80) 0%, transparent 100%),
+    radial-gradient(ellipse 18% 11% at 50% 48%, rgba(205, 225, 255, 0.60) 0%, transparent 100%),
+    radial-gradient(ellipse  7%  7% at 82% 68%, rgba(185, 210, 255, 0.70) 0%, transparent 100%),
+    radial-gradient(ellipse 11%  9% at 14% 72%, rgba(210, 228, 255, 0.60) 0%, transparent 100%),
+    radial-gradient(ellipse  6%  6% at 88% 28%, rgba(195, 218, 255, 0.50) 0%, transparent 100%),
+    radial-gradient(ellipse 16%  7% at 38% 88%, rgba(180, 208, 255, 0.45) 0%, transparent 100%),
+    radial-gradient(ellipse  8% 12% at 75% 85%, rgba(200, 222, 255, 0.40) 0%, transparent 100%),
+    radial-gradient(ellipse 10%  6% at  5% 42%, rgba(215, 232, 255, 0.35) 0%, transparent 100%),
+    radial-gradient(ellipse  5%  5% at 55% 10%, rgba(190, 212, 255, 0.30) 0%, transparent 100%);
+}
+
+/* Burst fires once when admissions go 'on' */
+section[data-admissions='on'] .hero-calltag-burst {
+  animation: calltag-burst 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+}
+
+/* On static (no animation state) — stay invisible */
+section[data-admissions='static'] .hero-calltag-burst {
+  opacity: 0;
+}
+
+@keyframes calltag-burst {
+  0%   { opacity: 0; transform: scale(0.35); filter: blur(0.5rem); }
+  18%  { opacity: 1; transform: scale(0.75); filter: blur(0.08rem); }
+  55%  { opacity: 0.55; transform: scale(1.05); filter: blur(0.2rem); }
+  100% { opacity: 0; transform: scale(1.5); filter: blur(0.9rem); }
+}
+
 /* ── Orbiting particle rings ─────────────────── */
 /* Outer ring — two dots rotating clockwise */
 .hero-calltag-ring {
