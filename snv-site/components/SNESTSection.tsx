@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// SCOREX 2027 test date: 3rd January 2027 (from latest brochure)
+// SNET 2027 test date: 3rd January 2027 (from latest brochure)
 const TEST_DATE = new Date('2027-01-03T09:00:00+05:30')
 
 function getTimeLeft() {
@@ -22,7 +22,7 @@ function getTimeLeft() {
 }
 
 const STEPS = [
-  { num: '01', title: 'Take SCOREX 2027', desc: 'Appear on 3rd January 2027 for Std 6 to 8, Std 9, and Std 11 Science & Commerce.' },
+  { num: '01', title: 'Take SNET 2027', desc: 'Appear on 3rd January 2027 for Std 6 to 8, Std 9, and Std 11 Science & Commerce.' },
   { num: '02', title: 'Earn Your Scholarship', desc: 'The higher your score, the more you save — up to 100% scholarship on school fees.' },
   { num: '03', title: 'Surprise Joining Benefit', desc: 'Top 5 rank holders in each class receive an exclusive joining benefit upon admission.' },
 ]
@@ -65,14 +65,14 @@ export default function SNESTSection() {
 
   return (
     <section id="scholarship" ref={sectionRef} className="snest">
-      <span className="snest__label">04 · SCOREX 2027 Scholarship Test</span>
+      <span className="snest__label">04 · SNET 2027 Entrance &amp; Scholarship Test</span>
 
       <h2 className="snest__title">
         Up to 100%<br />Scholarship on School Fees.
       </h2>
 
       <p className="snest__sub">
-        SCOREX 2027 — Shree Narayan Entrance &amp; Scholarship Test.<br />
+        SNET 2027 — Shree Narayan Entrance Test.<br />
         Open for Std 6–8, Std 9, and Std 11 (Science &amp; Commerce). Test Date: <strong>3rd January 2027</strong>.
       </p>
 
@@ -103,12 +103,12 @@ export default function SNESTSection() {
       </div>
 
       <a
-        href="https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20register%20for%20SCOREX%202027"
+        href="https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20register%20for%20SNET%202027"
         target="_blank"
         rel="noopener noreferrer"
         className="snest__cta"
       >
-        Register for SCOREX 2027
+        Register for SNET 2027
         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
         </svg>

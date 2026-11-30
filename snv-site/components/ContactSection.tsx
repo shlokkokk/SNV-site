@@ -80,7 +80,7 @@ export default function ContactSection() {
           </div>
 
           <div className="contact__info__item">
-            <span className="contact__info__label">SCOREX Scholarship Test</span>
+            <span className="contact__info__label">SNET Entrance &amp; Scholarship Test</span>
             <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
           </div>
         </div>

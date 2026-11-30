@@ -1022,11 +1022,11 @@ body {
 }
 
 /* ═══════════════════════════════════════
-   SCOREX 2027 SCHOLARSHIP
+   SNET 2027 ENTRANCE & SCHOLARSHIP
 ═══════════════════════════════════════ */
 .snest { background: #100D09; padding: 8rem 3rem; position: relative; overflow: hidden; }
 .snest::before {
-  content: 'SCOREX'; position: absolute;
+  content: 'SNET'; position: absolute;
   font-family: var(--font-display); font-size: clamp(8rem,25vw,20rem); font-weight: 700;
   color: rgba(200,150,62,0.035); top: 50%; left: 50%; transform: translate(-50%,-50%);
   white-space: nowrap; pointer-events: none; letter-spacing: 0.05em;
@@ -1717,24 +1717,24 @@ section[data-admissions='static'] .hero-calltag-wrap {
 }
 
 /* ── One-shot flush on calltag reveal ────────────────────────────────────
-   Fires ONCE as the call text coalesces — cool silver-blue, different from
-   the warm gold/orange WebGL particles above. Disappears completely after.
-   Uses a single soft radial glow so only transform+opacity animate (pure GPU,
-   no repaint — no animated blur).
+   Fires ONCE as the call text coalesces — cool silver-blue flush.
+   Disappears completely after.
+   Uses 100% GPU compositor properties (translateZ + scale + opacity)
+   with soft multi-stop radial gradient for silky 60fps performance on all devices.
 ──────────────────────────────────────────────────────────────────────── */
 .hero-calltag-burst {
   position: absolute;
-  inset: -5rem -8rem;
+  inset: -6rem -10rem;
   pointer-events: none;
   opacity: 0;
   will-change: transform, opacity;
-  /* Single soft cool silver-blue glow — baked blur via filter, not animated */
-  background: radial-gradient(ellipse 55% 45% at 50% 50%,
-    rgba(170, 210, 255, 0.72) 0%,
-    rgba(140, 185, 255, 0.38) 35%,
-    rgba(100, 155, 230, 0.12) 65%,
+  transform: translateZ(0);
+  background: radial-gradient(ellipse 60% 50% at 50% 50%,
+    rgba(220, 240, 255, 0.75) 0%,
+    rgba(165, 210, 255, 0.42) 28%,
+    rgba(110, 165, 245, 0.16) 52%,
+    rgba(70, 130, 220, 0.04) 72%,
     transparent 100%);
-  filter: blur(1.1rem);
 }
 
 /* Burst fires once when admissions go 'on' */
@@ -1747,12 +1747,12 @@ section[data-admissions='static'] .hero-calltag-burst {
   opacity: 0;
 }
 
-/* GPU-only: only transform + opacity, no blur animation = no repaint */
+/* 100% GPU-only: only transform + opacity on a translateZ layer = no repaint */
 @keyframes calltag-burst {
-  0%   { opacity: 0;    transform: scale(0.3); }
-  15%  { opacity: 0.9;  transform: scale(0.85); }
-  50%  { opacity: 0.55; transform: scale(1.1); }
-  100% { opacity: 0;    transform: scale(1.6); }
+  0%   { opacity: 0;   transform: translateZ(0) scale(0.35); }
+  22%  { opacity: 1;   transform: translateZ(0) scale(0.9); }
+  55%  { opacity: 0.5; transform: translateZ(0) scale(1.18); }
+  100% { opacity: 0;   transform: translateZ(0) scale(1.55); }
 }
 
 /* ── Orbiting particle rings ─────────────────── */
@@ -1956,37 +1956,63 @@ section[data-admissions='static'] .hero-calltag__sub {
 /* ── Mobile overrides ────────────────────────── */
 @media (max-width: 768px) {
   .hero-calltag-wrap {
-    top: 62%;
-    width: 100%;
-    max-width: 100%;
+    top: 61%;
+    bottom: auto;
+    width: auto;
+    max-width: 90vw;
     transform: translateX(-50%);
+  }
+  .hero-calltag-burst {
+    inset: -3rem -5rem;
   }
   /* Rings too wide on mobile — shrink */
   .hero-calltag-ring {
-    width: calc(100% + 4rem);
-    height: calc(100% + 3.5rem);
-    left: -2rem;
-    top: -1.75rem;
+    width: calc(100% + 3.5rem);
+    height: calc(100% + 3rem);
+    left: -1.75rem;
+    top: -1.5rem;
   }
   .hero-calltag-ring--b {
-    width: calc(100% + 2.5rem);
-    height: calc(100% + 2.5rem);
-    left: -1.25rem;
-    top: -1.25rem;
+    width: calc(100% + 2.2rem);
+    height: calc(100% + 2.2rem);
+    left: -1.1rem;
+    top: -1.1rem;
   }
-  .hero-calltag { flex-direction: column; align-items: center; gap: 0.2rem; text-align: center; }
+  .hero-calltag {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    text-align: center;
+  }
   .hero-calltag__rule { width: 1.35rem; }
-  .hero-calltag__copy { flex-direction: column; align-items: center; gap: 0.05rem; }
+  .hero-calltag__copy {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.05rem;
+  }
   .hero-calltag__label { font-size: 0.58rem; letter-spacing: 0.14em; }
   .hero-calltag__num   { font-size: 1.1rem; }
-  .hero-calltag__early-bird {
-    display: inline-flex;
-    margin-top: 0.3rem;
-    padding: 0.2rem 0.45rem;
+  .hero-calltag__sub {
+    margin-top: 0.15rem;
     gap: 0.25rem;
   }
-  .hero-calltag__eb-text { font-size: 0.55rem; letter-spacing: 0.06em; }
-  .hero-calltag__eb-star { font-size: 0.55rem; }
+  .hero-calltag__rel {
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+  }
+  .hero-calltag__early-bird {
+    display: inline-flex;
+    margin-top: 0.2rem;
+    padding: 0.18rem 0.5rem;
+    gap: 0.3rem;
+  }
+  .hero-calltag__eb-text {
+    font-size: 0.54rem;
+    letter-spacing: 0.06em;
+  }
+  .hero-calltag__eb-star {
+    font-size: 0.54rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2036,38 +2062,6 @@ section[data-admissions='static'] .hero-calltag__sub {
 /* Hide on mobile — phone layout is perfect as-is */
 @media (max-width: 768px) {
   .hero__early-bird-tag { display: none; }
-}
-@media (max-width: 768px) {
-  .hero-calltag-wrap {
-    top: 62%;
-    bottom: auto;
-    width: 100%;
-    max-width: 100%;
-    transform: translateX(-50%);
-  }
-  .hero-calltag {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.2rem;
-    text-align: center;
-  }
-  .hero-calltag__rule { width: 1.35rem; }
-  .hero-calltag__copy {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.05rem;
-  }
-  .hero-calltag__label {
-    font-size: 0.56rem;
-    letter-spacing: 0.14em;
-  }
-  .hero-calltag__num {
-    font-size: 1.05rem;
-  }
-  .hero-calltag__rel {
-    position: static;
-    margin: 0;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   section[data-admissions] .hero-calltag-wrap {

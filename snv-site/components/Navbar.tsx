@@ -8,7 +8,7 @@ const WA_ENQUIRE = 'https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20enqu
 
 const NAV_LINKS = [
   { href: '#academics', label: 'Academics' },
-  { href: '#scholarship', label: 'SCOREX' },
+  { href: '#scholarship', label: 'SNET' },
   { href: '#facilities', label: 'Facilities' },
   { href: '#contact', label: 'Admissions' },
 ]
