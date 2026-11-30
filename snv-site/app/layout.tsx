@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import AdmissionsTab from '@/components/admissions/AdmissionsTab'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body suppressHydrationWarning>
         <div className="grain" aria-hidden="true" />
         {children}
+        <AdmissionsTab />
       </body>
     </html>
   )

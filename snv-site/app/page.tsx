@@ -15,6 +15,7 @@ import AdmissionsBanner  from '@/components/AdmissionsBanner'
 import DealRoomSection   from '@/components/DealRoomSection'
 import ContactSection    from '@/components/ContactSection'
 import Footer            from '@/components/Footer'
+import AdmissionsMarquee from '@/components/admissions/AdmissionsMarquee'
 
 const Preloader = dynamic(() => import('@/components/Preloader'), { ssr: false })
 
@@ -26,6 +27,7 @@ export default function Home() {
       <main style={{ minHeight: '100vh' }}>
         <Navbar />
         <HeroSection />
+        <AdmissionsMarquee />
         <LegacySection />
         <AcademicsSection />
         <WhyUsSection />

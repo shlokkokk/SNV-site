@@ -1,0 +1,41 @@
+'use client'
+
+import { useEffect, useState } from 'react'
+import { useAdmissions } from '@/lib/useAdmissions'
+
+export default function HeroCallTag() {
+  const adm = useAdmissions()
+  const [copied, setCopied] = useState(false)
+
+  useEffect(() => {
+    if (!copied) return
+    const id = window.setTimeout(() => setCopied(false), 1400)
+    return () => window.clearTimeout(id)
+  }, [copied])
+
+  if (!adm.visible) return null
+
+  return (
+    <div className="hero-calltag-wrap">
+      <a
+        className="hero-calltag"
+        href={adm.telHref}
+        aria-label={`Call us for admissions on ${adm.phoneDisplay}`}
+        onClick={() => {
+          if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
+          navigator.clipboard?.writeText(adm.phoneDisplay).then(
+            () => setCopied(true),
+            () => undefined
+          )
+        }}
+      >
+        <span className="hero-calltag__rule" aria-hidden="true" />
+        <span className="hero-calltag__copy">
+          <span className="hero-calltag__label">Call for admissions</span>
+          <span className="hero-calltag__num">{copied ? 'Copied' : adm.phoneDisplay}</span>
+        </span>
+        {adm.relative ? <span className="hero-calltag__rel">{adm.relative}</span> : null}
+      </a>
+    </div>
+  )
+}

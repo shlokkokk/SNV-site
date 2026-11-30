@@ -2,7 +2,7 @@ export default function Footer() {
   const year = 2026
 
   return (
-    <footer className="footer">
+    <footer className="footer" data-admissions-hide>
       <span className="footer__bg-text" aria-hidden="true">SNV</span>
 
       <div className="footer__top">

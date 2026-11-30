@@ -25,7 +25,7 @@ export default function ContactSection() {
   }, [])
 
   return (
-    <section id="contact" ref={sectionRef} className="contact">
+    <section id="contact" ref={sectionRef} className="contact" data-admissions-hide>
       <span className="contact__label">07 · Admissions</span>
 
       <h2 className="contact__title">

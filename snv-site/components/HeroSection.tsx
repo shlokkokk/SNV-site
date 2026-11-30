@@ -5,11 +5,12 @@ import dynamic from 'next/dynamic'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import SplitType from 'split-type'
+import { useAdmissions } from '@/lib/useAdmissions'
 
 gsap.registerPlugin(ScrollTrigger)
 
-// Load GPU particle canvas only on client, never SSR
 const HeroParticles = dynamic(() => import('./HeroParticles'), { ssr: false })
+const HeroCallTag = dynamic(() => import('./admissions/HeroCallTag'), { ssr: false })
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -18,6 +19,8 @@ export default function HeroSection() {
   const subRef     = useRef<HTMLParagraphElement>(null)
   const ctaRef     = useRef<HTMLDivElement>(null)
   const fitRef     = useRef<HTMLDivElement>(null)
+  const adm = useAdmissions()
+  const notice = adm.visible ? { line1: adm.line1, line2: adm.line2 } : null
 
   useEffect(() => {
     if (!titleRef.current) return
@@ -96,11 +99,13 @@ export default function HeroSection() {
 
       {/* 3D GPU Particle Sculpture Canvas */}
       <div className="hero__canvas" aria-hidden="true">
-        <HeroParticles fitRef={fitRef} />
+        <HeroParticles fitRef={fitRef} notice={notice} />
       </div>
 
-      {/* Target bounding box for particle logo layout positioning */}
-      <div className="hero__logo-target" ref={fitRef} aria-hidden="true" />
+      <div className="hero__stage">
+        <div className="hero__logo-target" ref={fitRef} aria-hidden="true" />
+        <HeroCallTag />
+      </div>
 
       <div className="hero__content">
         <span ref={eyebrowRef} className="hero__eyebrow" style={{ opacity: 0 }}>
@@ -128,14 +133,6 @@ export default function HeroSection() {
             </svg>
           </a>
 
-          <a
-            href="#admissions-announcement"
-            className="hero__adm-badge"
-          >
-            <span className="hero__adm-dot" aria-hidden="true" />
-            <span className="hero__adm-text">Admissions Open 2027–28</span>
-            <span className="hero__adm-date">· From 1st Dec 2026</span>
-          </a>
         </div>
       </div>
     </section>
