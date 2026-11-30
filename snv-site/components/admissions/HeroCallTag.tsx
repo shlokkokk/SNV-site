@@ -17,6 +17,11 @@ export default function HeroCallTag() {
 
   return (
     <div className="hero-calltag-wrap">
+      {/* Two orbiting particle rings — outer + inner, counter-rotating */}
+      <div className="hero-calltag-ring" aria-hidden="true" />
+      <div className="hero-calltag-ring hero-calltag-ring--b" aria-hidden="true" />
+
+      {/* Main call number */}
       <a
         className="hero-calltag"
         href={adm.telHref}
@@ -32,15 +37,19 @@ export default function HeroCallTag() {
         <span className="hero-calltag__rule" aria-hidden="true" />
         <span className="hero-calltag__copy">
           <span className="hero-calltag__label">Call for admissions</span>
-          <span className="hero-calltag__num">{copied ? 'Copied' : adm.phoneDisplay}</span>
+          <span className="hero-calltag__num">{copied ? 'Copied ✓' : adm.phoneDisplay}</span>
         </span>
-        {adm.relative ? <span className="hero-calltag__rel">{adm.relative}</span> : null}
       </a>
 
-      {/* Early discount hint under the call number */}
-      <div className="hero-calltag__early-bird" aria-hidden="true">
-        <span className="hero-calltag__eb-star">✦</span>
-        <span className="hero-calltag__eb-text">Early discount · Nurs–Std 5 · 31 Dec</span>
+      {/* Sub-info: opens timing + early discount — cleanly stacked, centered */}
+      <div className="hero-calltag__sub">
+        {adm.relative && (
+          <span className="hero-calltag__rel">{adm.relative}</span>
+        )}
+        <div className="hero-calltag__early-bird">
+          <span className="hero-calltag__eb-star">✦</span>
+          <span className="hero-calltag__eb-text">Early discount · Nursery – Std 5 · till 31 Dec</span>
+        </div>
       </div>
     </div>
   )

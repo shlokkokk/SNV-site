@@ -1686,17 +1686,16 @@ a.contact__info__value:hover { color: var(--gold); }
 }
 
 /* ═══════════════════════════════════════
-   HERO CALL TAG (PARTICLE-FLUID ENTRANCE & SHIMMER)
+   HERO CALL TAG (PARTICLE ORBIT ENTRANCE)
 ═══════════════════════════════════════ */
 .hero-calltag-wrap {
   position: absolute;
   left: 50%;
-  /* Clamp so it never sits in the bottom edge regardless of logo size */
   top: clamp(66%, calc(50% + (var(--logo-h, 300px) / 2) + 0.4rem), 78%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  gap: 0.55rem;
   width: max-content;
   max-width: calc(100% - 0.5rem);
   transform: translateX(-50%);
@@ -1717,6 +1716,75 @@ section[data-admissions='static'] .hero-calltag-wrap {
   transition: none;
 }
 
+/* ── Orbiting particle rings ─────────────────── */
+/* Outer ring — two dots rotating clockwise */
+.hero-calltag-ring {
+  position: absolute;
+  width: calc(100% + 7rem);
+  height: calc(100% + 4.5rem);
+  left: -3.5rem;
+  top: -2.25rem;
+  border-radius: 50%;
+  animation: hero-calltag-orbit 11s linear infinite;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1s ease 1.4s;
+}
+section[data-admissions='on'] .hero-calltag-ring,
+section[data-admissions='static'] .hero-calltag-ring {
+  opacity: 1;
+}
+/* Primary bright dot at top of outer ellipse */
+.hero-calltag-ring::before {
+  content: '';
+  position: absolute;
+  width: 0.3rem;
+  height: 0.3rem;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 0.5rem 0.1rem rgba(200, 150, 62, 0.85);
+  top: -0.15rem;
+  left: 50%;
+  margin-left: -0.15rem;
+}
+/* Faint trailing dot at bottom */
+.hero-calltag-ring::after {
+  content: '';
+  position: absolute;
+  width: 0.2rem;
+  height: 0.2rem;
+  background: rgba(200, 150, 62, 0.45);
+  border-radius: 50%;
+  box-shadow: 0 0 0.35rem rgba(200, 150, 62, 0.4);
+  bottom: -0.1rem;
+  left: 50%;
+  margin-left: -0.1rem;
+}
+
+/* Inner ring — single dot, counter-rotating, faster */
+.hero-calltag-ring--b {
+  width: calc(100% + 4.5rem);
+  height: calc(100% + 3rem);
+  left: -2.25rem;
+  top: -1.5rem;
+  animation: hero-calltag-orbit 7s linear infinite reverse;
+}
+.hero-calltag-ring--b::before {
+  width: 0.22rem;
+  height: 0.22rem;
+  background: rgba(220, 170, 80, 0.75);
+  box-shadow: 0 0 0.4rem rgba(200, 150, 62, 0.6);
+}
+.hero-calltag-ring--b::after {
+  display: none;
+}
+
+@keyframes hero-calltag-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Main call link ───────────────────────────── */
 .hero-calltag {
   pointer-events: auto;
   position: relative;
@@ -1727,11 +1795,11 @@ section[data-admissions='static'] .hero-calltag-wrap {
   gap: 0.45rem 0.7rem;
   text-decoration: none;
   min-height: 2.75rem;
-  padding: 0.35rem 0.2rem;
+  padding: 0.3rem 0.2rem;
   max-width: 100%;
 }
 
-/* Hairline rule expands smoothly like light */
+/* Hairline expands left→right on entrance */
 .hero-calltag__rule {
   display: inline-block;
   width: 2.2rem;
@@ -1742,123 +1810,145 @@ section[data-admissions='static'] .hero-calltag-wrap {
   transform: scaleX(0);
   transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
 }
-section[data-admissions='on'] .hero-calltag__rule {
-  transform: scaleX(1);
-}
-section[data-admissions='static'] .hero-calltag__rule {
-  transform: scaleX(1);
-  transition: none;
-}
+section[data-admissions='on'] .hero-calltag__rule  { transform: scaleX(1); }
+section[data-admissions='static'] .hero-calltag__rule { transform: scaleX(1); transition: none; }
 
+/* Text copy blur-to-clear entrance */
 .hero-calltag__copy {
   display: flex;
   align-items: baseline;
   gap: 0.55rem;
   min-width: 0;
   opacity: 0;
-  transform: translateY(6px);
-  filter: blur(4px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
-              transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
-              filter 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+  transform: translateY(0.375rem);
+  filter: blur(0.25rem);
+  transition:
+    opacity  0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
+    filter   0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
 }
 section[data-admissions='on'] .hero-calltag__copy {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
+  opacity: 1; transform: translateY(0); filter: blur(0);
 }
 section[data-admissions='static'] .hero-calltag__copy {
-  opacity: 1;
-  transform: translateY(0);
-  filter: blur(0px);
-  transition: none;
+  opacity: 1; transform: translateY(0); filter: blur(0); transition: none;
 }
 
 .hero-calltag__label {
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.6);
+  color: rgba(250, 250, 250, 0.65);
   white-space: nowrap;
 }
 .hero-calltag__num {
   font-family: var(--font-display);
-  font-size: 1.15rem;
+  font-size: 1.2rem;
   line-height: 1;
   color: var(--gold-light);
   font-variant-numeric: tabular-nums;
   border-bottom: 1px solid transparent;
-  text-shadow: 0 0 12px rgba(200, 150, 62, 0.35);
+  text-shadow: 0 0 0.75rem rgba(200, 150, 62, 0.4);
   transition: border-color 0.3s ease, text-shadow 0.3s ease;
   white-space: nowrap;
 }
 .hero-calltag:hover .hero-calltag__num,
 .hero-calltag:focus-visible .hero-calltag__num {
   border-color: var(--gold);
-  text-shadow: 0 0 16px rgba(200, 150, 62, 0.85);
-}
-.hero-calltag__rel {
-  position: absolute;
-  left: 2.9rem;
-  top: calc(100% - 0.15rem);
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.45);
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.5s ease 0.8s;
-}
-section[data-admissions='on'] .hero-calltag__rel {
-  opacity: 1;
-}
-section[data-admissions='static'] .hero-calltag__rel {
-  opacity: 1;
-  transition: none;
+  text-shadow: 0 0 1rem rgba(200, 150, 62, 0.9);
 }
 
-/* Subtle early bird hint — desktop only, inline not stacked */
+/* ── Sub-info block (opens + discount) ────────── */
+.hero-calltag__sub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  opacity: 0;
+  transform: translateY(0.35rem);
+  transition: opacity 0.6s ease 0.85s, transform 0.6s var(--ease-out-expo) 0.85s;
+  pointer-events: auto;
+}
+section[data-admissions='on'] .hero-calltag__sub {
+  opacity: 1;
+  transform: translateY(0);
+}
+section[data-admissions='static'] .hero-calltag__sub {
+  opacity: 1; transform: translateY(0); transition: none;
+}
+
+/* "Opens Tomorrow" — clear, warm */
+.hero-calltag__rel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 250, 0.72);
+  white-space: nowrap;
+  text-align: center;
+}
+
+/* Early discount badge */
 .hero-calltag__early-bird {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.3rem;
-  padding: 0.18rem 0.5rem;
-  background: rgba(200, 150, 62, 0.07);
-  border: 1px solid rgba(200, 150, 62, 0.2);
-  border-radius: 2px;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.6s ease 0.85s, transform 0.6s var(--ease-out-expo) 0.85s;
-  pointer-events: auto;
-}
-section[data-admissions='on'] .hero-calltag__early-bird {
-  opacity: 1;
-  transform: translateY(0);
-}
-section[data-admissions='static'] .hero-calltag__early-bird {
-  opacity: 1;
-  transform: translateY(0);
-  transition: none;
+  padding: 0.22rem 0.65rem;
+  background: rgba(200, 150, 62, 0.1);
+  border: 1px solid rgba(200, 150, 62, 0.3);
+  border-radius: 0.125rem;
 }
 .hero-calltag__eb-star {
   color: var(--gold);
   font-size: 0.6rem;
   line-height: 1;
+  text-shadow: 0 0 0.4rem rgba(200, 150, 62, 0.8);
 }
 .hero-calltag__eb-text {
   font-family: var(--font-mono);
-  font-size: 0.56rem;
-  letter-spacing: 0.08em;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: rgba(200, 150, 62, 0.8);
+  color: var(--gold-light);
   white-space: nowrap;
 }
-/* On mobile, hide the early-bird hint under calltag — CTA row is enough */
+
+/* ── Mobile overrides ────────────────────────── */
 @media (max-width: 768px) {
+  .hero-calltag-wrap {
+    top: 62%;
+    width: 100%;
+    max-width: 100%;
+    transform: translateX(-50%);
+  }
+  /* Rings too wide on mobile — shrink */
+  .hero-calltag-ring {
+    width: calc(100% + 4rem);
+    height: calc(100% + 3.5rem);
+    left: -2rem;
+    top: -1.75rem;
+  }
+  .hero-calltag-ring--b {
+    width: calc(100% + 2.5rem);
+    height: calc(100% + 2.5rem);
+    left: -1.25rem;
+    top: -1.25rem;
+  }
+  .hero-calltag { flex-direction: column; align-items: center; gap: 0.2rem; text-align: center; }
+  .hero-calltag__rule { width: 1.35rem; }
+  .hero-calltag__copy { flex-direction: column; align-items: center; gap: 0.05rem; }
+  .hero-calltag__label { font-size: 0.58rem; letter-spacing: 0.14em; }
+  .hero-calltag__num   { font-size: 1.1rem; }
   .hero-calltag__early-bird { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-calltag-ring,
+  .hero-calltag-ring--b { animation: none; }
+  section[data-admissions] .hero-calltag-wrap {
+    opacity: 1; visibility: visible; transition: none;
+  }
 }
 
 /* Hero CTA action row early bird tag */
