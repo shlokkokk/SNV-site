@@ -9,16 +9,16 @@ gsap.registerPlugin(ScrollTrigger)
 const FACILITIES = [
   {
     id: 'labs',
+    num: '01',
     title: 'Science Laboratories',
-    badge: 'Hands-on Discovery',
-    desc: 'State-of-the-art, fully-equipped physics, chemistry, and biology labs designed for deep experimental learning and board-level practical mastery.',
-    labsList: [
-      { name: 'Physics Laboratory', focus: 'Mechanics, Optics & Circuitry' },
-      { name: 'Chemistry Laboratory', focus: 'Analytical & Organic Reagent Workstations' },
-      { name: 'Biology Laboratory', focus: 'Specimen Microscopy & Physiology Studies' },
-      { name: 'Computer Laboratory', focus: 'Modern Terminals, Digital Literacy & Practical IT' },
+    badge: 'Practical Discovery',
+    desc: 'State-of-the-art physics, chemistry, and biology labs designed for deep experimental learning and board-level practical mastery.',
+    list: [
+      'Physics: Mechanics, Optics & Circuitry Stations',
+      'Chemistry: Analytical & Organic Reagent Tables',
+      'Biology: Specimen Microscopy & Physiology',
+      'Supervised Safety Protocols & Workstations',
     ],
-    features: ['Individual experiment stations', 'Board & competitive exam compliant', 'Supervised safety protocols', 'Dedicated Computer Systems'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M12 4v12l-6 10h20l-6-10V4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -30,10 +30,37 @@ const FACILITIES = [
     ),
   },
   {
+    id: 'computer',
+    num: '02',
+    title: 'Computer Laboratory',
+    badge: 'Digital Literacy',
+    desc: 'Dedicated digital computing labs with high-speed internet, modern terminals, coding suites, and guided practical IT coursework.',
+    list: [
+      'Modern High-Speed Workstations',
+      'Individual Terminal per Student',
+      'Coding, Digital Skills & ICT Curriculum',
+      'Filtered Safe Academic Internet',
+    ],
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <rect x="3" y="5" width="26" height="17" rx="2" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M9 26h14M16 22v4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M7 17h18" stroke="currentColor" strokeWidth="1" strokeDasharray="2 2" />
+      </svg>
+    ),
+  },
+  {
     id: 'library',
+    num: '03',
     title: 'Library & Research Center',
-    desc: 'A serene sanctuary housing extensive academic references, encyclopedias, journals, and literature that cultivate deep reading and self-paced study.',
-    list: ['Rich Reference Library', 'Newspapers & Periodicals', 'Silent Study Carrels'],
+    badge: 'Knowledge Hub',
+    desc: 'A serene sanctuary housing extensive academic references, encyclopedias, journals, and literature that cultivate deep self-paced study.',
+    list: [
+      'Rich Reference & Fiction Library',
+      'Daily Periodicals & Educational Journals',
+      'Quiet Study & Reading Carrels',
+      'Curated Competitive Exam Archives',
+    ],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <rect x="4" y="6" width="6" height="20" rx="1" stroke="currentColor" strokeWidth="1.5" />
@@ -44,9 +71,16 @@ const FACILITIES = [
   },
   {
     id: 'campus',
-    title: 'Campus & Infrastructure',
+    num: '04',
+    title: 'Campus & Digital Classes',
+    badge: 'Infrastructure',
     desc: 'Air-conditioned modern classrooms equipped with interactive smart panels, expansive play zones, and multi-tier CCTV safety.',
-    list: ['AC Digital Classrooms', 'Smart Interactive Panels', '24/7 CCTV & Security', 'Sports & Activity Grounds'],
+    list: [
+      'AC Digital Classrooms with Smart Panels',
+      'Continuous 24/7 CCTV & Campus Guarding',
+      'Open Athletic Grounds & Play Areas',
+      'Purified RO Drinking Water Systems',
+    ],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M4 28V14l12-8 12 8v14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -57,9 +91,16 @@ const FACILITIES = [
   },
   {
     id: 'transport',
+    num: '05',
     title: 'Safe Fleet Transport',
+    badge: 'Commute',
     desc: 'GPS-tracked buses and dedicated van services connecting surrounding villages and neighborhoods with dependable pick-up and drop-off.',
-    list: ['Surrounding Village Routes', 'GPS Tracked & Monitored', 'Trained Drivers & Attendants'],
+    list: [
+      'Coverage Across Surrounding Village Routes',
+      'Real-Time GPS Tracking & Speed Monitoring',
+      'Trained Female Attendants & Drivers',
+      'Fixed Punctual Morning & Evening Timings',
+    ],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <rect x="3" y="10" width="26" height="14" rx="2" stroke="currentColor" strokeWidth="1.5" />
@@ -71,23 +112,17 @@ const FACILITIES = [
     ),
   },
   {
-    id: 'app',
-    title: 'Integrated School App',
-    desc: 'Real-time school updates in parents\' hands: automated attendance notifications, academic test results, homework diaries, and notices.',
-    list: ['Instant Attendance Alerts', 'Exam Analytics & Reports', 'Direct Homework Feeds', 'Circulars & Fee Reminders'],
-    icon: (
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-        <rect x="9" y="3" width="14" height="26" rx="2" stroke="currentColor" strokeWidth="1.5" />
-        <path d="M14 27h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-        <path d="M12 7h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-      </svg>
-    ),
-  },
-  {
     id: 'canteen',
+    num: '06',
     title: 'Hygienic Campus Canteen',
-    desc: 'Fresh food, happy breaks. A clean, friendly canteen where students recharge with wholesome food between morning sessions and afternoon practice.',
-    list: ['Hygienic Preparation & Serving', 'Healthy Student-Friendly Choices', 'Clean Supervised Dining Space'],
+    badge: 'Wellness',
+    desc: 'Wholesome fresh food and clean supervised breaks. A clean dining facility where students recharge between morning classes and practice.',
+    list: [
+      'Daily Fresh Hygienic Food Preparation',
+      'Strict Cleanliness & Supervised Dining',
+      'Wholesome, Student-Friendly Choices',
+      'Direct Parent App Notifications',
+    ],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M6 11v13a4 4 0 004 4h12a4 4 0 004-4V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -203,9 +238,6 @@ export default function FacilitiesSection() {
     return () => { bp.removeEventListener('change', startCarousel); cleanup?.() }
   }, [])
 
-  const labsCard = FACILITIES[0]
-  const otherCards = FACILITIES.slice(1)
-
   return (
     <section id="facilities" ref={sectionRef} className="facilities">
       <div className="facilities__header facilities-header-anim">
@@ -216,59 +248,28 @@ export default function FacilitiesSection() {
         </h2>
       </div>
 
-      {/* ── Desktop Architectural 5-Block Grid ── */}
+      {/* ── Desktop Architectural 6-Block Balanced Grid ── */}
       <div className="facilities-grid facilities-grid--desktop">
-        
-        {/* Large Feature Block: Science Laboratories */}
-        <div className="facility-card facility-card--large">
-          <div className="facility-card__large-header">
-            <div className="facility-card__icon">{labsCard.icon}</div>
-            <span className="facility-card__eyebrow">{labsCard.badge}</span>
-          </div>
-
-          <div className="facility-card__large-body">
-            <h3 className="facility-card__title facility-card__title--large">{labsCard.title}</h3>
-            <p className="facility-card__desc facility-card__desc--large">{labsCard.desc}</p>
-
-            {/* 3 Dedicated Lab Modules inside the big card */}
-            <div className="facility-labs-grid">
-              {labsCard.labsList?.map((lab, idx) => (
-                <div key={lab.name} className="facility-lab-item">
-                  <div className="facility-lab-item__top">
-                    <span className="facility-lab-item__num">0{idx + 1}</span>
-                    <h4 className="facility-lab-item__name">{lab.name}</h4>
-                  </div>
-                  <p className="facility-lab-item__focus">{lab.focus}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="facility-card__large-footer">
-            <div className="facility-card__badges">
-              {labsCard.features?.map((f) => (
-                <span key={f} className="facility-badge">{f}</span>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        {/* 4 Regular Blocks: 2x2 side grid */}
-        <div className="facilities-subgrid">
-          {otherCards.map((f) => (
-            <div key={f.id} className="facility-card">
+        {FACILITIES.map((f) => (
+          <div key={f.id} className="facility-card">
+            <div className="facility-card__header">
               <div className="facility-card__icon">{f.icon}</div>
-              <h3 className="facility-card__title">{f.title}</h3>
-              <p className="facility-card__desc">{f.desc}</p>
-              <ul className="facility-card__list">
-                {f.list?.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
+              <div className="facility-card__meta">
+                <span className="facility-card__num">{f.num}</span>
+                <span className="facility-card__eyebrow">{f.badge}</span>
+              </div>
             </div>
-          ))}
-        </div>
 
+            <h3 className="facility-card__title">{f.title}</h3>
+            <p className="facility-card__desc">{f.desc}</p>
+
+            <ul className="facility-card__list">
+              {f.list.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
 
       {/* ── Mobile Carousel ── */}
@@ -276,11 +277,17 @@ export default function FacilitiesSection() {
         <div className="facilities-track">
           {FACILITIES.map((f) => (
             <div key={f.id} className="facility-card facility-card--ticker">
-              <div className="facility-card__icon">{f.icon}</div>
+              <div className="facility-card__header">
+                <div className="facility-card__icon">{f.icon}</div>
+                <div className="facility-card__meta">
+                  <span className="facility-card__num">{f.num}</span>
+                  <span className="facility-card__eyebrow">{f.badge}</span>
+                </div>
+              </div>
               <h3 className="facility-card__title">{f.title}</h3>
               <p className="facility-card__desc">{f.desc}</p>
               <ul className="facility-card__list">
-                {(f.list || f.features)?.map((item) => (
+                {f.list.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
