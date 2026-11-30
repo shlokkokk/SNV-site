@@ -37,5 +37,3 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 
 
-
-wth is that scorex is it somethign from two new brcohure if so why is snest in back and bro youve full creativity freedom so add stuff from these two new brochure in our site too like anyhow anywhere i dont mind in those horizotnal scroll or like vertical ni section nav bar anywhere read new brochures line by line find worth adding stuff and think where theyll look cool adn add them therea dn that admisson bro wth is that ugly ahh normal UI we want more peak better fulyl stunning sometihing super new unique nice and also do like um something like so the thing is my dad told me main sight of site shuold be like the admission thing but i think it will look ugly if we make it highligt and entire site wont be that focus so i want u to do sometihing like the admisson thingy is always kind of like yk main-ish but also not ruining looks on phone or pc anything and um yea use updated number everythwere and yea yea
