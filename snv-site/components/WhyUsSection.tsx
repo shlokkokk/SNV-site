@@ -9,19 +9,28 @@ gsap.registerPlugin(ScrollTrigger)
 
 const SESSIONS = [
   {
+    num: '01',
+    phase: 'TEACH',
     time: '7:30 AM → 12:30 PM',
-    label: 'Session 1 · Teach',
-    sub: 'Core concepts explained clearly. (Std 1–5 complete their day here & go home on time).',
+    title: 'Core Teaching',
+    desc: 'Core concepts explained clearly by subject experts. Primary students (Std 1–5) complete their entire academic day here and go home on time with lighter, stress-free learning.',
+    badge: 'Std 1–5 Home by 12:30 PM · Lighter Day',
   },
   {
+    num: '02',
+    phase: 'PRACTISE',
     time: '1:00 PM → 3:00 PM',
-    label: 'Session 2 · Practise',
-    sub: 'Revision, key subjects & guided practice. (Std 9–10: 1:00 PM → 2:30 PM board focus).',
+    title: 'Guided Practice',
+    desc: 'Daily revision, key subject reinforcement, and supervised problem solving inside school under direct teacher guidance. (Std 9–10: 1:00 PM → 2:30 PM board focus). No outside tuition needed.',
+    badge: 'Zero Tuition Dependency · Study Inside School',
   },
   {
+    num: '03',
+    phase: 'MASTER',
     time: '3:15 PM → 5:00 PM',
-    label: 'Remedial · Master',
-    sub: 'Targeted doubt-solving & exam mastery. (Std 9–10: 2:45 PM → 5:00 PM).',
+    title: 'Remedial & Mastery',
+    desc: 'Targeted 1-on-1 doubt solving, personalized attention, and rigorous board preparation. (Std 9–10: 2:45 PM → 5:00 PM). Ensures every student masters difficult topics.',
+    badge: 'Personal Attention · Exam Mastery',
   },
 ]
 
@@ -51,15 +60,15 @@ export default function WhyUsSection() {
       )
 
       gsap.fromTo(
-        '.session-item',
-        { x: -40, opacity: 0 },
+        '.session-card',
+        { y: 35, opacity: 0 },
         {
-          x: 0, opacity: 1,
-          duration: 0.7,
+          y: 0, opacity: 1,
+          duration: 0.75,
           ease: 'power3.out',
-          stagger: 0.12,
+          stagger: 0.14,
           scrollTrigger: {
-            trigger: '.session-timeline',
+            trigger: '.session-grid',
             start: 'top 80%',
           },
         }
@@ -79,27 +88,25 @@ export default function WhyUsSection() {
         <span className="line"><span className="gold-line">Complete Learning.</span></span>
       </div>
 
-      <p style={{
-        fontFamily: 'var(--font-body)',
-        fontSize: '0.95rem',
-        color: 'rgba(250,250,250,0.4)',
-        maxWidth: 500,
-        lineHeight: 1.8,
-        marginTop: '3rem',
-      }}>
+      <p className="why-us__intro">
         Everything your child needs is taught inside school hours — through two sessions and remedial support.
         No separate tuition classes needed. Ever.
       </p>
 
-      <div className="session-timeline">
+      {/* 3-Column Architectural Session Grid */}
+      <div className="session-grid">
         {SESSIONS.map((s) => (
-          <div key={s.label} className="session-item">
-            <span className="session-item__time">{s.time}</span>
-            <div className="session-divider" />
-            <span className="session-item__label">
-              {s.label}
-              <em>{s.sub}</em>
-            </span>
+          <div key={s.num} className="session-card">
+            <div className="session-card__header">
+              <span className="session-card__phase">{s.num} // {s.phase}</span>
+              <span className="session-card__time">{s.time}</span>
+            </div>
+            <h3 className="session-card__title">{s.title}</h3>
+            <p className="session-card__desc">{s.desc}</p>
+            <div className="session-card__badge">
+              <span className="session-card__badge-dot" aria-hidden="true">◆</span>
+              <span>{s.badge}</span>
+            </div>
           </div>
         ))}
       </div>

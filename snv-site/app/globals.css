@@ -1008,17 +1008,117 @@ body {
 .why-us__statement .line { display: block; overflow: hidden; }
 .why-us__statement .line span { display: block; }
 .why-us__statement .gold-line { color: var(--gold); font-style: italic; }
-.session-timeline { margin-top: 6rem; display: flex; flex-direction: column; gap: 0; max-width: min(600px, 90vw); }
-.session-item { display: grid; grid-template-columns: clamp(110px, 15vw, 180px) 1px 1fr; gap: 0 clamp(1rem, 2.5vw, 2.5rem); padding: 1.5rem 0; border-top: 1px solid rgba(250,250,250,0.08); }
-.session-item:last-child { border-bottom: 1px solid rgba(250,250,250,0.08); }
-.session-item__time { font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.1em; color: rgba(250,250,250,0.3); align-self: center; }
-.session-divider { background: rgba(200,150,62,0.3); height: 100%; }
-.session-item__label { font-family: var(--font-body); font-size: 0.85rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); align-self: center; }
-.session-item__label em { display: block; font-family: var(--font-mono); font-style: normal; font-size: 0.65rem; letter-spacing: 0.15em; color: var(--gold); margin-top: 0.2rem; }
+.why-us__intro {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+  color: rgba(250, 250, 250, 0.65);
+  max-width: min(42rem, 90vw);
+  line-height: 1.7;
+  margin-top: 2.5rem;
+  margin-bottom: 0;
+}
+.session-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1.5rem, 3vw, 3rem);
+  margin-top: 5rem;
+  position: relative;
+  z-index: 1;
+}
+.session-card {
+  display: flex;
+  flex-direction: column;
+  padding: 2.25rem 1.75rem 2rem 0;
+  border-top: 1px solid rgba(200, 150, 62, 0.35);
+  transition: border-color 0.3s ease;
+}
+.session-card:hover {
+  border-color: var(--gold);
+}
+.session-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+.session-card__phase {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+  font-weight: 500;
+}
+.session-card__time {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  font-weight: 500;
+  background: rgba(200, 150, 62, 0.1);
+  border: 1px solid rgba(200, 150, 62, 0.25);
+  padding: 0.22rem 0.55rem;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+.session-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  color: var(--white);
+  line-height: 1.2;
+  margin-bottom: 0.85rem;
+  letter-spacing: -0.01em;
+}
+.session-card__desc {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: rgba(250, 250, 250, 0.65);
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
+  flex-grow: 1;
+}
+.session-card__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  padding: 0.35rem 0.65rem;
+  background: rgba(200, 150, 62, 0.06);
+  border-left: 2px solid var(--gold);
+  border-radius: 2px;
+  align-self: flex-start;
+}
+.session-card__badge-dot {
+  color: var(--gold);
+  font-size: 0.5rem;
+}
+
+@media (max-width: 900px) {
+  .session-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+  .session-card {
+    padding: 1.75rem 0 1.5rem;
+    border-top: 1px solid rgba(200, 150, 62, 0.3);
+  }
+}
 @media (max-width: 768px) {
-  .why-us { padding: clamp(4rem, 10svh, 7rem) clamp(1rem, 4vw, 1.5rem); }
-  .why-us__statement { font-size: clamp(3rem,13vw,5.5rem); }
-  .session-item { grid-template-columns: clamp(90px, 28vw, 140px) 1px 1fr; gap: 0 clamp(0.75rem, 2vw, 1.5rem); }
+  .why-us { padding: clamp(4rem, 10svh, 6rem) clamp(1rem, 4vw, 1.5rem); }
+  .why-us__label { margin-bottom: 2rem; }
+  .why-us__statement { font-size: clamp(2.8rem, 11vw, 4.5rem); }
+  .why-us__intro { margin-top: 1.75rem; font-size: 0.92rem; }
+  .session-card__time { font-size: 0.76rem; }
+  .session-card__title { font-size: 1.35rem; }
+  .session-card__desc { font-size: 0.84rem; }
 }
 
 /* ═══════════════════════════════════════
