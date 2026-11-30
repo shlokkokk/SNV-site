@@ -31,7 +31,7 @@ export default function AdmissionsMarquee() {
 
   const group = (hidden: boolean) => (
     <span className="adm-marquee__group" aria-hidden={hidden || undefined}>
-      <span className="adm-marquee__word">{adm.title}</span>
+      <span className="adm-marquee__word">{adm.line1}</span>
       <span className="adm-marquee__sep"><Star /></span>
       <span className="adm-marquee__word">FROM {adm.longDate.toUpperCase()}</span>
       <span className="adm-marquee__sep"><Star /></span>
