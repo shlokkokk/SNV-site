@@ -112,8 +112,10 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
         aria-label="Toggle Admissions information"
         onClick={() => setOpen((prev) => !prev)}
       >
-        <span className="adm-tab__dot" aria-hidden="true" />
-        <span className="adm-tab__label">Admissions Open '27</span>
+        <span className="adm-tab__sliver-track">
+          <span className="adm-tab__dot" aria-hidden="true" />
+          <span className="adm-tab__label">Admissions Open '27</span>
+        </span>
       </button>
     </div>
   )

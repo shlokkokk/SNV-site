@@ -1869,8 +1869,9 @@ section[data-admissions='static'] .hero-calltag-wrap {
 }
 .adm-tab__sliver {
   position: relative;
-  width: 1.65rem;
-  height: 7.25rem;
+  width: auto;
+  height: auto;
+  padding: clamp(0.75rem, 1.8vh, 1.15rem) clamp(0.35rem, 0.8vw, 0.45rem);
   background: #111e3b;
   border: none;
   border-left: 1px solid var(--gold);
@@ -1879,19 +1880,23 @@ section[data-admissions='static'] .hero-calltag-wrap {
   border-radius: 6px 0 0 6px;
   cursor: pointer;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0;
   flex-shrink: 0;
-  box-shadow: -4px 6px 16px rgba(0, 0, 0, 0.4);
+  box-shadow: -4px 6px 18px rgba(0, 0, 0, 0.45);
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 .adm-tab__sliver::before {
   content: '';
   position: absolute;
   inset: -6px 0 -6px -12px;
+}
+.adm-tab__sliver-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
 }
 .adm-tab__dot {
   width: 5px;
@@ -1904,19 +1909,17 @@ section[data-admissions='static'] .hero-calltag-wrap {
 }
 .adm-tab__label {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
+  font-size: clamp(0.56rem, 1.2vw, 0.62rem);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold-light);
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
   white-space: nowrap;
 }
 .adm-tab__card {
   position: absolute;
-  right: calc(1.65rem + env(safe-area-inset-right, 0px));
+  right: calc(100% + 0.35rem);
   top: 50%;
-  width: min(18.5rem, calc(100vw - 2.8rem));
+  width: clamp(260px, 80vw, 320px);
   background: #0d172e;
   border: 1px solid rgba(200, 150, 62, 0.4);
   border-right: none;
