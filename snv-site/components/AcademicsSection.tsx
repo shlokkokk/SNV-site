@@ -12,14 +12,14 @@ const PROGRAMS = [
     name: 'Nursery & KG',
     tag: 'Early Years · AC Classrooms',
     desc: 'Joyful, play-based learning and English from day one. Digital boards and gentle guidance so children settle in with confidence.',
-    details: ['Learning through play & storytelling', 'English immersion from day one', 'Early numbers & pre-reading', '★ Early bird discount till 31 Dec'],
+    details: ['Learning through play & storytelling', 'English immersion from day one', 'Early numbers & pre-reading', '◆ Early Bird Discount till 31 Dec'],
   },
   {
     num: '02',
     name: 'Std 1 to 8',
     tag: 'Foundation · Max 20 / Class',
     desc: 'Maximum 20 students per class. Std 1–5 enjoy a lighter day (home on time). Std 6–8 follow two-session teaching with extra practice.',
-    details: ['Std 1–5: lighter day, home on time', 'Std 6–8: two-session concept mastery', '★ Early bird discount (Std 1–5 till 31 Dec)', 'Government approval applied (see note)'],
+    details: ['Std 1–5: lighter day, home on time', 'Std 6–8: two-session concept mastery', '◆ Early Bird Discount (Std 1–5 till 31 Dec)', 'Government approval applied (see note)'],
   },
   {
     num: '03',

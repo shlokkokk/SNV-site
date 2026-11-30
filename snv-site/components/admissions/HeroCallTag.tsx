@@ -44,14 +44,14 @@ export default function HeroCallTag() {
         </span>
       </a>
 
-      {/* Sub-info: opens timing + early discount — cleanly stacked, centered */}
+      {/* Sub-info: session info + early bird discount — cleanly stacked, centered */}
       <div className="hero-calltag__sub">
-        {adm.relative && (
-          <span className="hero-calltag__rel">{adm.relative}</span>
-        )}
+        <span className="hero-calltag__rel">
+          {adm.relative === 'Opens tomorrow' ? 'Academic Year 2027–28' : adm.relative}
+        </span>
         <div className="hero-calltag__early-bird">
           <span className="hero-calltag__eb-star" aria-hidden="true">◆</span>
-          <span className="hero-calltag__eb-text">Early discount · Nursery – Std 5 · till 31 Dec</span>
+          <span className="hero-calltag__eb-text">Early Bird Discount · Nursery – Std 5 · Till 31 Dec</span>
         </div>
       </div>
     </div>

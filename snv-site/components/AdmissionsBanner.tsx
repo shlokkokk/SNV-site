@@ -78,14 +78,14 @@ export default function AdmissionsBanner() {
 
           <div className="adm-spread__date-block">
             <span className="adm-date-label">COMMENCING</span>
-            <span className="adm-date-value">1st December<br />2026</span>
+            <span className="adm-date-value">1 December<br />2026</span>
           </div>
 
           <div className="adm-early-bird-callout">
-            <span className="adm-early-bird-star">★</span>
+            <span className="adm-early-bird-star">◆</span>
             <div>
-              <strong>Early Bird Concession (Nursery to Std 5)</strong><br />
-              <span>Special fee concession valid till 31 December 2026</span>
+              <strong>Early Bird Discount (Nursery to Std 5)</strong><br />
+              <span>Special fee discount valid till 31 December 2026</span>
             </div>
           </div>
 

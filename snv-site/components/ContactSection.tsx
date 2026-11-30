@@ -56,11 +56,11 @@ export default function ContactSection() {
 
           <div className="contact__info__item">
             <span className="contact__info__label">Admissions Open From</span>
-            <span className="contact__info__value">1st December 2026</span>
+            <span className="contact__info__value">1 December 2026</span>
           </div>
 
           <div className="contact__info__item">
-            <span className="contact__info__label">Early Bird Concession</span>
+            <span className="contact__info__label">Early Bird Discount</span>
             <span className="contact__info__value" style={{ color: 'var(--gold-light)' }}>
               Nursery to Std 5 · Till 31 Dec 2026
             </span>

@@ -59,13 +59,13 @@ export function ordinal(n: number): string {
   }
 }
 
-/** '2026-12-01' -> '1st December 2026' */
+/** '2026-12-01' -> '1 December 2026' */
 export function formatLongDate(ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number)
   const month = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(
     new Date(Date.UTC(y, m - 1, d))
   )
-  return `${ordinal(d)} ${month} ${y}`
+  return `${d} ${month} ${y}`
 }
 
 /** Dev-only time travel: add ?admNow=2026-12-01 to the URL. Never active in production builds. */
@@ -88,8 +88,23 @@ export function evaluate(now: Date = getNow()): AdmState {
   else if (daysToOpen > 0) status = 'upcoming'
 
   let relative = 'Now open'
-  if (status === 'upcoming') relative = daysToOpen === 1 ? 'Opens tomorrow' : `Opens in ${daysToOpen} days`
-  else if (daysToOpen === 0) relative = 'Open from today'
+  let line2 = 'Academic Year 2027–28'
+
+  if (status === 'upcoming') {
+    if (daysToOpen === 1) {
+      relative = 'Opens tomorrow'
+      line2 = 'Opens Tomorrow'
+    } else {
+      relative = `Opens in ${daysToOpen} days`
+      line2 = `Opens in ${daysToOpen} Days`
+    }
+  } else if (daysToOpen === 0) {
+    relative = 'Open from today'
+    line2 = 'Open From Today'
+  } else {
+    relative = 'Now open'
+    line2 = 'Academic Year 2027–28'
+  }
 
   const longDate = formatLongDate(ADMISSIONS.openDate)
   return {
@@ -99,10 +114,10 @@ export function evaluate(now: Date = getNow()): AdmState {
     relative,
     longDate,
     line1: ADMISSIONS.title,
-    line2: `from ${longDate}`,
+    line2,
     phoneDisplay: ADMISSIONS.phoneDisplay,
     telHref: `tel:${ADMISSIONS.phoneE164}`,
-    a11y: `Admissions open from ${longDate}. Call ${ADMISSIONS.phoneDisplay}.`,
+    a11y: `Admissions open. Call ${ADMISSIONS.phoneDisplay}.`,
   }
 }
 
