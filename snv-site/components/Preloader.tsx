@@ -147,7 +147,7 @@ export default function Preloader() {
             src="/snv_logo_transparent.png"
             alt="Shree Narayan Vidhyalay"
             style={{
-              height: 'clamp(52px, 10vw, 80px)',
+              height: 'clamp(3.25rem, 10vw, 5rem)',
               width: 'auto',
               display: 'block',
               margin: '0 auto',
@@ -217,13 +217,13 @@ export default function Preloader() {
           </div>
 
           {/* Dynamic Fill Progress Bar */}
-          <div style={{ width: '100%', maxWidth: '14rem', height: '2px', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '9999px', overflow: 'hidden' }}>
+          <div style={{ width: '100%', maxWidth: '14rem', height: '0.125rem', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', overflow: 'hidden' }}>
             <div
               ref={progressBarRef}
               style={{
                 height: '100%',
                 background: 'linear-gradient(to right, rgba(200, 150, 62, 0.5), #C8963E, #E8B86D)',
-                borderRadius: '9999px',
+                borderRadius: '0.5rem',
                 width: '0%',
                 transition: 'width 75ms linear',
               }}

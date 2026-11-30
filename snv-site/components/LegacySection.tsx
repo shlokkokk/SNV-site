@@ -222,7 +222,7 @@ export default function LegacySection() {
 
           {/* Panel 04 — Leadership */}
           <div className="legacy-panel legacy-panel--cream legacy-panel--4">
-            <div className="legacy-panel__inner" style={{ maxWidth: 'min(980px, 92vw)' }}>
+            <div className="legacy-panel__inner" style={{ maxWidth: 'min(61.25rem, 92vw)' }}>
               <div className="legacy-panel__meta">
                 <span className="legacy-panel__number legacy-panel__number--terracotta">04 · LEADERSHIP</span>
                 <span className="legacy-panel__counter legacy-panel__counter--dark">04 / 04</span>
