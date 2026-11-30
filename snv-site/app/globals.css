@@ -1716,34 +1716,30 @@ section[data-admissions='static'] .hero-calltag-wrap {
   transition: none;
 }
 
-/* ── One-shot particle burst on calltag reveal ───────────────────────────
+/* ── One-shot flush on calltag reveal ────────────────────────────────────
    Fires ONCE as the call text coalesces — cool silver-blue, different from
    the warm gold/orange WebGL particles above. Disappears completely after.
-   Uses multi-layer radial gradients (GPU-safe) to fake scattered particles.
+   Uses a single soft radial glow so only transform+opacity animate (pure GPU,
+   no repaint — no animated blur).
 ──────────────────────────────────────────────────────────────────────── */
 .hero-calltag-burst {
   position: absolute;
-  inset: -4rem -7rem;
+  inset: -5rem -8rem;
   pointer-events: none;
   opacity: 0;
-  border-radius: 50%;
-  /* Scattered cool silver-blue particle spots */
-  background:
-    radial-gradient(ellipse 14% 14% at 22% 18%, rgba(190, 215, 255, 0.95) 0%, transparent 100%),
-    radial-gradient(ellipse  9%  9% at 68% 12%, rgba(170, 200, 255, 0.80) 0%, transparent 100%),
-    radial-gradient(ellipse 18% 11% at 50% 48%, rgba(205, 225, 255, 0.60) 0%, transparent 100%),
-    radial-gradient(ellipse  7%  7% at 82% 68%, rgba(185, 210, 255, 0.70) 0%, transparent 100%),
-    radial-gradient(ellipse 11%  9% at 14% 72%, rgba(210, 228, 255, 0.60) 0%, transparent 100%),
-    radial-gradient(ellipse  6%  6% at 88% 28%, rgba(195, 218, 255, 0.50) 0%, transparent 100%),
-    radial-gradient(ellipse 16%  7% at 38% 88%, rgba(180, 208, 255, 0.45) 0%, transparent 100%),
-    radial-gradient(ellipse  8% 12% at 75% 85%, rgba(200, 222, 255, 0.40) 0%, transparent 100%),
-    radial-gradient(ellipse 10%  6% at  5% 42%, rgba(215, 232, 255, 0.35) 0%, transparent 100%),
-    radial-gradient(ellipse  5%  5% at 55% 10%, rgba(190, 212, 255, 0.30) 0%, transparent 100%);
+  will-change: transform, opacity;
+  /* Single soft cool silver-blue glow — baked blur via filter, not animated */
+  background: radial-gradient(ellipse 55% 45% at 50% 50%,
+    rgba(170, 210, 255, 0.72) 0%,
+    rgba(140, 185, 255, 0.38) 35%,
+    rgba(100, 155, 230, 0.12) 65%,
+    transparent 100%);
+  filter: blur(1.1rem);
 }
 
 /* Burst fires once when admissions go 'on' */
 section[data-admissions='on'] .hero-calltag-burst {
-  animation: calltag-burst 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.45s both;
+  animation: calltag-burst 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
 }
 
 /* On static (no animation state) — stay invisible */
@@ -1751,11 +1747,12 @@ section[data-admissions='static'] .hero-calltag-burst {
   opacity: 0;
 }
 
+/* GPU-only: only transform + opacity, no blur animation = no repaint */
 @keyframes calltag-burst {
-  0%   { opacity: 0; transform: scale(0.35); filter: blur(0.5rem); }
-  18%  { opacity: 1; transform: scale(0.75); filter: blur(0.08rem); }
-  55%  { opacity: 0.55; transform: scale(1.05); filter: blur(0.2rem); }
-  100% { opacity: 0; transform: scale(1.5); filter: blur(0.9rem); }
+  0%   { opacity: 0;    transform: scale(0.3); }
+  15%  { opacity: 0.9;  transform: scale(0.85); }
+  50%  { opacity: 0.55; transform: scale(1.1); }
+  100% { opacity: 0;    transform: scale(1.6); }
 }
 
 /* ── Orbiting particle rings ─────────────────── */
@@ -1982,7 +1979,14 @@ section[data-admissions='static'] .hero-calltag__sub {
   .hero-calltag__copy { flex-direction: column; align-items: center; gap: 0.05rem; }
   .hero-calltag__label { font-size: 0.58rem; letter-spacing: 0.14em; }
   .hero-calltag__num   { font-size: 1.1rem; }
-  .hero-calltag__early-bird { display: none; }
+  .hero-calltag__early-bird {
+    display: inline-flex;
+    margin-top: 0.3rem;
+    padding: 0.2rem 0.45rem;
+    gap: 0.25rem;
+  }
+  .hero-calltag__eb-text { font-size: 0.55rem; letter-spacing: 0.06em; }
+  .hero-calltag__eb-star { font-size: 0.55rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
