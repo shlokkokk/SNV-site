@@ -48,8 +48,9 @@ export default function Footer() {
           © {year} Shree Narayan Vidhyalay, Waghodia Road, Vadodara. All rights reserved.
         </p>
         <div className="footer__social">
-          <a href="#" aria-label="Facebook">Facebook</a>
-          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="https://instagram.com/shreenarayan.vidhyalay" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            Instagram (@shreenarayan.vidhyalay)
+          </a>
         </div>
       </div>
     </footer>

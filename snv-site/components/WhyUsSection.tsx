@@ -8,9 +8,21 @@ import SplitType from 'split-type'
 gsap.registerPlugin(ScrollTrigger)
 
 const SESSIONS = [
-  { time: '7:30 AM → 12:30 PM', label: 'Session 1', sub: 'Teach — Concepts explained clearly' },
-  { time: '1:00 PM → 3:00 PM',  label: 'Session 2', sub: 'Practise — Revision & guided practice' },
-  { time: '3:15 PM → 5:00 PM',  label: 'Remedial',  sub: 'Master — Extra help & exam prep' },
+  {
+    time: '7:30 AM → 12:30 PM',
+    label: 'Session 1 · Teach',
+    sub: 'Core concepts explained clearly. (Std 1–5 complete their day here & go home on time).',
+  },
+  {
+    time: '1:00 PM → 3:00 PM',
+    label: 'Session 2 · Practise',
+    sub: 'Revision, key subjects & guided practice. (Std 9–10: 1:00 PM → 2:30 PM board focus).',
+  },
+  {
+    time: '3:15 PM → 5:00 PM',
+    label: 'Remedial · Master',
+    sub: 'Targeted doubt-solving & exam mastery. (Std 9–10: 2:45 PM → 5:00 PM).',
+  },
 ]
 
 export default function WhyUsSection() {

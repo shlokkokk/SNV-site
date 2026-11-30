@@ -60,6 +60,26 @@ export default function ContactSection() {
           </div>
 
           <div className="contact__info__item">
+            <span className="contact__info__label">Early Bird Concession</span>
+            <span className="contact__info__value" style={{ color: 'var(--gold-light)' }}>
+              Nursery to Std 5 · Till 31 Dec 2026
+            </span>
+          </div>
+
+          <div className="contact__info__item">
+            <span className="contact__info__label">Official Instagram</span>
+            <a
+              href="https://instagram.com/shreenarayan.vidhyalay"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact__info__value"
+              style={{ color: 'var(--gold-light)' }}
+            >
+              @shreenarayan.vidhyalay ↗
+            </a>
+          </div>
+
+          <div className="contact__info__item">
             <span className="contact__info__label">SCOREX Scholarship Test</span>
             <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
           </div>

@@ -16,8 +16,9 @@ const FACILITIES = [
       { name: 'Physics Laboratory', focus: 'Mechanics, Optics & Circuitry' },
       { name: 'Chemistry Laboratory', focus: 'Analytical & Organic Reagent Workstations' },
       { name: 'Biology Laboratory', focus: 'Specimen Microscopy & Physiology Studies' },
+      { name: 'Computer Laboratory', focus: 'Modern Terminals, Digital Literacy & Practical IT' },
     ],
-    features: ['Individual experiment stations', 'Board & competitive exam compliant', 'Supervised safety protocols'],
+    features: ['Individual experiment stations', 'Board & competitive exam compliant', 'Supervised safety protocols', 'Dedicated Computer Systems'],
     icon: (
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
         <path d="M12 4v12l-6 10h20l-6-10V4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -79,6 +80,19 @@ const FACILITIES = [
         <rect x="9" y="3" width="14" height="26" rx="2" stroke="currentColor" strokeWidth="1.5" />
         <path d="M14 27h4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         <path d="M12 7h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    ),
+  },
+  {
+    id: 'canteen',
+    title: 'Hygienic Campus Canteen',
+    desc: 'Fresh food, happy breaks. A clean, friendly canteen where students recharge with wholesome food between morning sessions and afternoon practice.',
+    list: ['Hygienic Preparation & Serving', 'Healthy Student-Friendly Choices', 'Clean Supervised Dining Space'],
+    icon: (
+      <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+        <path d="M6 11v13a4 4 0 004 4h12a4 4 0 004-4V11" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M4 11h24" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M12 4v7M16 4v7M20 4v7" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
     ),
   },

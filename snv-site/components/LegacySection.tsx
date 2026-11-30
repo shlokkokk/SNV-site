@@ -21,9 +21,26 @@ const MISSION_ITEMS = [
 ]
 
 const LEADERS = [
-  { role: 'Director', name: 'Swapnil Shah', note: '29+ years · Founder, SSIC' },
-  { role: 'Director', name: 'Pratik Desai', note: '22+ years · KAI-VIDHYA' },
-  { role: 'Principal', name: 'Parmar Jitendrakumar', note: 'Leading since 2011' },
+  {
+    role: 'Managing Trustee',
+    name: 'R. C. Patel',
+    note: 'Gen. Sec.: Rajya Shala Sanchalak Mahamandal · Pres.: Shaher Sanchalak Mandal · Ex-Senate: MSU',
+  },
+  {
+    role: 'Managing Trustee',
+    name: 'N. I. Patel',
+    note: 'Trustee: Shri Saraswat Trust · Pres.: Memorial & Rugved Trusts · VP: Vadodara Jilla Sanchalak Sangh',
+  },
+  {
+    role: 'Principal',
+    name: 'Parmar Jitendrakumar',
+    note: 'Leading Secondary & Higher Secondary sections since 2011',
+  },
+  {
+    role: 'Principal (Granted)',
+    name: 'Shah Dharmeshkumar',
+    note: 'Guiding every child with care, focus and personal attention',
+  },
 ]
 
 const SLIDE_TITLES = ['Vision', 'Mission', 'By The Numbers', 'Leadership']

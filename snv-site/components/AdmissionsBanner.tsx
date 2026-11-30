@@ -81,6 +81,14 @@ export default function AdmissionsBanner() {
             <span className="adm-date-value">1st December<br />2026</span>
           </div>
 
+          <div className="adm-early-bird-callout">
+            <span className="adm-early-bird-star">★</span>
+            <div>
+              <strong>Early Bird Concession (Nursery to Std 5)</strong><br />
+              <span>Special fee concession valid till 31 December 2026</span>
+            </div>
+          </div>
+
           <p className="adm-spread__mission">
             &ldquo;Complete learning without extra tuition.&rdquo;<br />
             All lessons, practice &amp; doubts resolved within school hours.
