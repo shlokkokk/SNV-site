@@ -81,7 +81,7 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
 
         <div className="adm-docket__header">
           <div className="adm-docket__kicker">
-            <span className="adm-docket__kicker-diamond" aria-hidden="true">✦</span>
+            <span className="adm-docket__kicker-diamond" aria-hidden="true">◆</span>
             <span>OFFICIAL ADMISSIONS 2027–28</span>
           </div>
 
@@ -125,8 +125,8 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
         aria-label="Toggle Admissions Docket"
         onClick={() => setOpen((prev) => !prev)}
       >
-        <span className="adm-docket__ribbon-diamond" aria-hidden="true">✦</span>
-        <span className="adm-docket__ribbon-text">ADMISSIONS '27</span>
+        <span className="adm-docket__ribbon-diamond" aria-hidden="true">◆</span>
+        <span className="adm-docket__ribbon-text">ADMISSIONS &apos;27</span>
       </button>
     </div>
   )

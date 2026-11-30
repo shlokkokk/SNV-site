@@ -1195,7 +1195,7 @@ body {
   line-height: 1.45;
 }
 .facility-card__list li::before {
-  content: '✦';
+  content: '—';
   font-size: 0.62rem;
   color: var(--terracotta);
   flex-shrink: 0;
@@ -2059,15 +2059,37 @@ section[data-admissions='static'] .hero-calltag__sub {
   color: rgba(250, 250, 250, 0.55);
   white-space: nowrap;
 }
-/* Hide on mobile — phone layout is perfect as-is */
+.show-mobile { display: none; }
+
+/* Mobile styling for hero early bird tag */
 @media (max-width: 768px) {
-  .hero__early-bird-tag { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  section[data-admissions] .hero-calltag-wrap {
-    opacity: 1;
-    visibility: visible;
-    transition: none;
+  .show-mobile { display: inline; }
+  .hide-mobile { display: none !important; }
+
+  .hero__early-bird-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.28rem 0.6rem;
+    background: rgba(200, 150, 62, 0.08);
+    border: 1px solid rgba(200, 150, 62, 0.22);
+    border-left: 2px solid var(--gold);
+    border-radius: 2px;
+    margin-top: 0.2rem;
+    max-width: 100%;
+  }
+  .hero__early-bird-star {
+    font-size: 0.55rem;
+  }
+  .hero__early-bird-badge {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+  .hero__early-bird-scope {
+    font-size: 0.64rem;
+    letter-spacing: 0.02em;
+    color: rgba(250, 250, 250, 0.65);
+    white-space: nowrap;
   }
 }
 

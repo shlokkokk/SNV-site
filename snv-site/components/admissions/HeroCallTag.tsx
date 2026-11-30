@@ -50,7 +50,7 @@ export default function HeroCallTag() {
           <span className="hero-calltag__rel">{adm.relative}</span>
         )}
         <div className="hero-calltag__early-bird">
-          <span className="hero-calltag__eb-star">✦</span>
+          <span className="hero-calltag__eb-star" aria-hidden="true">◆</span>
           <span className="hero-calltag__eb-text">Early discount · Nursery – Std 5 · till 31 Dec</span>
         </div>
       </div>
