@@ -59,13 +59,13 @@ export function ordinal(n: number): string {
   }
 }
 
-/** '2026-12-01' -> '1 December 2026' */
+/** '2026-12-01' -> '1st December 2026' */
 export function formatLongDate(ymd: string): string {
   const [y, m, d] = ymd.split('-').map(Number)
   const month = new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(
     new Date(Date.UTC(y, m - 1, d))
   )
-  return `${d} ${month} ${y}`
+  return `${ordinal(d)} ${month} ${y}`
 }
 
 /** Dev-only time travel: add ?admNow=2026-12-01 to the URL. Never active in production builds. */

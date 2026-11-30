@@ -97,7 +97,7 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
             <span>EARLY BIRD BENEFIT</span>
           </div>
           <p className="adm-docket__eb-text">
-            Special fee discount for <strong>Nursery to Std 5</strong> valid till <strong>31 December 2026</strong>.
+            Special fee discount for <strong>Nursery to Std 5</strong> valid till <strong>31st December 2026</strong>.
           </p>
         </div>
 

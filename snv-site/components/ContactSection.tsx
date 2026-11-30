@@ -56,7 +56,7 @@ export default function ContactSection() {
 
           <div className="contact__info__item">
             <span className="contact__info__label">Admissions Open From</span>
-            <span className="contact__info__value">1 December 2026</span>
+            <span className="contact__info__value">1st December 2026</span>
           </div>
 
           <div className="contact__info__item">
