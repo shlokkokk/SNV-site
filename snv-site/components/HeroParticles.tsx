@@ -731,9 +731,9 @@ export default function HeroParticles({
     let mState: MState = 'logo'
     let mT = 0
     let nextMorphAt = 0
-    const M_FIRST = 5000
-    const M_IN = 2400
-    const M_HOLD = 6500
+    const M_FIRST = 2000
+    const M_IN = 2000
+    const M_HOLD = 7000
     const M_OUT = 2200
     const M_GAP = 18000
     const M_MAX = 3 // automatic morphs per page view; the replay event ignores this
