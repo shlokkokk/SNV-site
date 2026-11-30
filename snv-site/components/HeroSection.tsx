@@ -133,11 +133,11 @@ export default function HeroSection() {
             </svg>
           </a>
 
-          {/* Clean Early Bird Concession Architectural Tag */}
+          {/* Early Admission Discount tag — desktop only */}
           <a href="#admissions" className="hero__early-bird-tag">
             <span className="hero__early-bird-star">✦</span>
-            <span className="hero__early-bird-badge">Early Bird Concession</span>
-            <span className="hero__early-bird-scope">Nursery to Std 5 · Till 31 Dec</span>
+            <span className="hero__early-bird-badge">Early Discount</span>
+            <span className="hero__early-bird-scope">Nursery – Std 5 · Till 31 Dec</span>
           </a>
         </div>
       </div>

@@ -37,10 +37,10 @@ export default function HeroCallTag() {
         {adm.relative ? <span className="hero-calltag__rel">{adm.relative}</span> : null}
       </a>
 
-      {/* Subtle secondary early bird hint docked under notice */}
+      {/* Early discount hint under the call number */}
       <div className="hero-calltag__early-bird" aria-hidden="true">
         <span className="hero-calltag__eb-star">✦</span>
-        <span className="hero-calltag__eb-text">Early Bird Concession till 31 Dec</span>
+        <span className="hero-calltag__eb-text">Early discount · Nurs–Std 5 · 31 Dec</span>
       </div>
     </div>
   )

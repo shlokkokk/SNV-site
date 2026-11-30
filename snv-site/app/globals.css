@@ -1691,7 +1691,8 @@ a.contact__info__value:hover { color: var(--gold); }
 .hero-calltag-wrap {
   position: absolute;
   left: 50%;
-  top: calc(50% + (var(--logo-h, 320px) / 2) + 0.65rem);
+  /* Clamp so it never sits in the bottom edge regardless of logo size */
+  top: clamp(66%, calc(50% + (var(--logo-h, 300px) / 2) + 0.4rem), 78%);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1818,19 +1819,20 @@ section[data-admissions='static'] .hero-calltag__rel {
   transition: none;
 }
 
-/* Subtle secondary Early Bird hint under hero call tag */
+/* Subtle early bird hint — desktop only, inline not stacked */
 .hero-calltag__early-bird {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  margin-top: 0.35rem;
-  padding: 0.2rem 0.55rem;
-  background: rgba(200, 150, 62, 0.08);
-  border: 1px solid rgba(200, 150, 62, 0.25);
+  margin-top: 0.3rem;
+  padding: 0.18rem 0.5rem;
+  background: rgba(200, 150, 62, 0.07);
+  border: 1px solid rgba(200, 150, 62, 0.2);
   border-radius: 2px;
   opacity: 0;
   transform: translateY(4px);
   transition: opacity 0.6s ease 0.85s, transform 0.6s var(--ease-out-expo) 0.85s;
+  pointer-events: auto;
 }
 section[data-admissions='on'] .hero-calltag__early-bird {
   opacity: 1;
@@ -1843,54 +1845,61 @@ section[data-admissions='static'] .hero-calltag__early-bird {
 }
 .hero-calltag__eb-star {
   color: var(--gold);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   line-height: 1;
 }
 .hero-calltag__eb-text {
   font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
+  font-size: 0.56rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--gold-light);
+  color: rgba(200, 150, 62, 0.8);
   white-space: nowrap;
+}
+/* On mobile, hide the early-bird hint under calltag — CTA row is enough */
+@media (max-width: 768px) {
+  .hero-calltag__early-bird { display: none; }
 }
 
 /* Hero CTA action row early bird tag */
 .hero__early-bird-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.45rem 0.85rem;
-  background: rgba(200, 150, 62, 0.08);
-  border: 1px solid rgba(200, 150, 62, 0.3);
+  gap: 0.4rem;
+  padding: 0.38rem 0.75rem;
+  background: rgba(200, 150, 62, 0.07);
+  border: 1px solid rgba(200, 150, 62, 0.25);
   border-left: 2px solid var(--gold);
   border-radius: 2px;
   text-decoration: none;
-  transition: background 0.3s ease, border-color 0.3s ease, transform 0.25s ease;
+  transition: background 0.3s ease, border-color 0.3s ease;
 }
 .hero__early-bird-tag:hover {
-  background: rgba(200, 150, 62, 0.15);
+  background: rgba(200, 150, 62, 0.14);
   border-color: var(--gold);
-  transform: translateY(-1px);
 }
 .hero__early-bird-star {
   color: var(--gold);
-  font-size: 0.7rem;
+  font-size: 0.65rem;
   line-height: 1;
 }
 .hero__early-bird-badge {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 0.65rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-light);
 }
 .hero__early-bird-scope {
   font-family: var(--font-body);
-  font-size: 0.72rem;
-  color: rgba(250, 250, 250, 0.6);
+  font-size: 0.7rem;
+  color: rgba(250, 250, 250, 0.55);
   white-space: nowrap;
+}
+/* Hide on mobile — phone layout is perfect as-is */
+@media (max-width: 768px) {
+  .hero__early-bird-tag { display: none; }
 }
 @media (max-width: 768px) {
   .hero-calltag-wrap {
