@@ -1852,14 +1852,14 @@ section[data-admissions='static'] .hero-calltag-wrap {
 .adm-tab {
   position: fixed;
   right: 0;
-  top: max(58%, calc(var(--nav-h, 4.5rem) + 2rem));
+  top: max(55%, calc(var(--nav-h, 4.5rem) + 3rem));
   z-index: 60;
   display: flex;
   align-items: center;
-  transform: translateX(110%);
+  transform: translateX(100%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.45s var(--ease-out-expo), opacity 0.4s ease;
+  transition: transform 0.4s var(--ease-out-expo), opacity 0.35s ease;
   padding-right: env(safe-area-inset-right, 0px);
 }
 .adm-tab--visible {
@@ -1867,126 +1867,183 @@ section[data-admissions='static'] .hero-calltag-wrap {
   opacity: 1;
   pointer-events: auto;
 }
-.adm-tab--visible.adm-tab--hidden {
-  transform: translateX(110%);
-  opacity: 0;
-  pointer-events: none;
-}
-.adm-tab--visible.adm-tab--peek:not(.adm-tab--open):not(.adm-tab--hidden) {
-  transform: translateX(-0.9rem);
-}
 .adm-tab__sliver {
   position: relative;
-  width: 1.6rem;
+  width: 1.65rem;
   height: 7.25rem;
-  background: var(--navy);
+  background: #111e3b;
   border: none;
   border-left: 1px solid var(--gold);
-  border-radius: 4px 0 0 4px;
+  border-top: 1px solid rgba(200, 150, 62, 0.4);
+  border-bottom: 1px solid rgba(200, 150, 62, 0.4);
+  border-radius: 6px 0 0 6px;
   cursor: pointer;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 0.4rem;
   padding: 0;
   flex-shrink: 0;
+  box-shadow: -4px 6px 16px rgba(0, 0, 0, 0.4);
+  transition: background 0.25s ease, border-color 0.25s ease;
 }
 .adm-tab__sliver::before {
   content: '';
   position: absolute;
-  inset: -8px 0 -8px -10px;
+  inset: -6px 0 -6px -12px;
+}
+.adm-tab__dot {
+  width: 5px;
+  height: 5px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 6px var(--gold);
+  animation: pulse-dot 2.2s ease-in-out infinite;
+  flex-shrink: 0;
 }
 .adm-tab__label {
   font-family: var(--font-mono);
   font-size: 0.58rem;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--gold);
+  color: var(--gold-light);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
+  white-space: nowrap;
 }
 .adm-tab__card {
   position: absolute;
-  right: calc(1.6rem + env(safe-area-inset-right, 0px));
+  right: calc(1.65rem + env(safe-area-inset-right, 0px));
   top: 50%;
-  width: min(18rem, calc(100vw - 3rem));
-  background: #0d1a35;
-  border-left: 1px solid var(--gold);
-  padding: 1.35rem 1.2rem 1.15rem;
+  width: min(18.5rem, calc(100vw - 2.8rem));
+  background: #0d172e;
+  border: 1px solid rgba(200, 150, 62, 0.4);
+  border-right: none;
+  border-radius: 8px 0 0 8px;
+  padding: 1.25rem 1.2rem;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 0.45rem;
-  transform: translate(12%, -50%);
+  gap: 0.85rem;
+  box-shadow: -10px 18px 40px rgba(0, 0, 0, 0.65);
+  transform: translate(10%, -50%);
   opacity: 0;
   pointer-events: none;
-  transition: transform 0.35s var(--ease-out-expo), opacity 0.3s ease;
+  transition: transform 0.35s var(--ease-out-expo), opacity 0.28s ease;
 }
 .adm-tab--open .adm-tab__card {
   transform: translate(0, -50%);
   opacity: 1;
   pointer-events: auto;
 }
+.adm-tab__card-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
 .adm-tab__card-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
   font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--gold);
 }
+.adm-tab__card-dot {
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  box-shadow: 0 0 5px var(--gold);
+}
 .adm-tab__card-date {
   font-family: var(--font-display);
-  font-size: 1.45rem;
-  line-height: 1.05;
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.1;
   color: var(--cream);
+  margin-top: 0.15rem;
 }
 .adm-tab__card-rel {
   font-family: var(--font-mono);
-  font-size: 0.62rem;
+  font-size: 0.6rem;
   letter-spacing: 0.08em;
   color: rgba(244, 237, 225, 0.55);
 }
+.adm-tab__card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.2rem;
+}
 .adm-tab__call {
-  margin-top: 0.45rem;
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 0.95rem;
+  justify-content: center;
+  gap: 0.55rem;
+  height: 42px;
+  padding: 0 1rem;
   background: var(--gold);
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-body);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
-.adm-tab__enquire,
-.adm-tab__dismiss {
-  background: none;
-  border: none;
-  padding: 0.35rem 0;
-  min-height: 44px;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: rgba(244, 237, 225, 0.55);
+.adm-tab__call:hover {
+  background: var(--gold-light);
+  transform: translateY(-1px);
+}
+.adm-tab__wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 38px;
+  padding: 0 1rem;
+  background: rgba(200, 150, 62, 0.08);
+  border: 1px solid rgba(200, 150, 62, 0.35);
+  color: var(--gold-light);
   text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  border-radius: 4px;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.adm-tab__wa:hover {
+  background: rgba(200, 150, 62, 0.18);
+  border-color: var(--gold);
 }
 .adm-tab__close {
   position: absolute;
-  top: 0.35rem;
-  right: 0.35rem;
-  width: 44px;
-  height: 44px;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 32px;
+  height: 32px;
   border: none;
   background: transparent;
-  color: rgba(244, 237, 225, 0.7);
+  color: rgba(244, 237, 225, 0.6);
   cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   font-size: 0.85rem;
+  border-radius: 50%;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.adm-tab__close:hover {
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
 }
 @media (hover: hover) and (pointer: fine) {
-  .adm-tab__sliver:hover { background: #1c3268; }
+  .adm-tab__sliver:hover { background: #182b52; border-left-color: var(--gold-light); }
 }
 @media (max-height: 32rem) and (orientation: landscape) {
   .adm-tab { display: none !important; }

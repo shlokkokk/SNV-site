@@ -2,22 +2,9 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
-import { ADMISSIONS } from '@/lib/admissions'
 import { useAdmissions } from '@/lib/useAdmissions'
 
-const LS_PEEKED = 'snv-adm-peeked'
-const LS_DISMISS = 'snv-adm-dismissed'
-
-function readDismissed() {
-  try {
-    const raw = localStorage.getItem(LS_DISMISS)
-    if (!raw) return false
-    const data = JSON.parse(raw) as { key?: string; until?: number }
-    return data.key === ADMISSIONS.openDate && typeof data.until === 'number' && data.until > Date.now()
-  } catch {
-    return false
-  }
-}
+const WA_LINK = 'https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20enquire%20about%20admissions%20at%20Shree%20Narayan%20Vidhyalay'
 
 export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hideOnRoutes?: string[] }) {
   const adm = useAdmissions()
@@ -27,15 +14,7 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
   const closeRef = useRef<HTMLButtonElement>(null)
 
   const [open, setOpen] = useState(false)
-  const [show, setShow] = useState(false)
-  const [slide, setSlide] = useState(false)
-  const [peek, setPeek] = useState(false)
-  const [dismissed, setDismissed] = useState(false)
-  const [morphing, setMorphing] = useState(false)
   const [inHero, setInHero] = useState(true)
-  const [inMarquee, setInMarquee] = useState(false)
-  const [inHideZone, setInHideZone] = useState(false)
-  const [shortLandscape, setShortLandscape] = useState(false)
 
   const routeHidden = hideOnRoutes.some((route) => pathname === route || pathname.startsWith(`${route}/`))
 
@@ -44,111 +23,24 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
     sliverRef.current?.focus()
   }, [])
 
-  useEffect(() => {
-    setDismissed(readDismissed())
-  }, [])
-
-  useEffect(() => {
-    const mq = window.matchMedia('(max-height: 32rem) and (orientation: landscape)')
-    const sync = () => setShortLandscape(mq.matches)
-    sync()
-    mq.addEventListener('change', sync)
-    return () => mq.removeEventListener('change', sync)
-  }, [])
-
-  useEffect(() => {
-    const id = window.setTimeout(() => setShow(true), 6000)
-    return () => window.clearTimeout(id)
-  }, [])
-
-  useEffect(() => {
-    if (!show || dismissed) return
-    let peeked = false
-    try {
-      peeked = localStorage.getItem(LS_PEEKED) === '1'
-    } catch {
-      peeked = false
-    }
-    if (peeked || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    setPeek(true)
-    try {
-      localStorage.setItem(LS_PEEKED, '1')
-    } catch {
-      /* ignore */
-    }
-    const id = window.setTimeout(() => setPeek(false), 1200)
-    return () => window.clearTimeout(id)
-  }, [show, dismissed])
-
-  useEffect(() => {
-    const onMorph = (e: Event) => {
-      const active = Boolean((e as CustomEvent<{ active?: boolean }>).detail?.active)
-      setMorphing(active)
-      if (active) setOpen(false)
-    }
-    window.addEventListener('admissions:morph', onMorph)
-    return () => window.removeEventListener('admissions:morph', onMorph)
-  }, [])
-
+  // Only show the edge tab once scrolled past the hero section
   useEffect(() => {
     const hero = document.getElementById('hero')
-    const marquee = document.querySelector('.adm-marquee')
-    const zones = Array.from(document.querySelectorAll('[data-admissions-hide]'))
+    if (!hero) {
+      setInHero(false)
+      return
+    }
     const io = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.target === hero) setInHero(entry.intersectionRatio > 0.5)
-          else if (entry.target === marquee) setInMarquee(entry.isIntersecting)
-        }
-        const hiding = zones.some((node) => {
-          const hit = entries.find((entry) => entry.target === node)
-          if (!hit) return node.getBoundingClientRect().top < window.innerHeight * 0.72 && node.getBoundingClientRect().bottom > 80
-          return hit.isIntersecting
-        })
-        if (entries.some((entry) => zones.includes(entry.target))) setInHideZone(hiding)
+      ([entry]) => {
+        setInHero(entry.isIntersecting && entry.intersectionRatio > 0.3)
       },
-      { threshold: [0, 0.5, 0.75] }
+      { threshold: [0, 0.3, 0.5] }
     )
-    if (hero) io.observe(hero)
-    if (marquee) io.observe(marquee)
-    zones.forEach((node) => io.observe(node))
+    io.observe(hero)
     return () => io.disconnect()
-  }, [adm.visible])
-
-  useEffect(() => {
-    let lastY = window.scrollY
-    let down = 0
-    let frame = 0
-    let stopTimer = 0
-    const onScroll = () => {
-      if (frame) return
-      frame = window.requestAnimationFrame(() => {
-        frame = 0
-        const y = window.scrollY
-        const dy = y - lastY
-        lastY = y
-        if (dy > 0) {
-          down += dy
-          if (down > 80) setSlide(true)
-        } else if (dy < 0) {
-          down = 0
-          setSlide(false)
-        }
-        window.clearTimeout(stopTimer)
-        stopTimer = window.setTimeout(() => {
-          down = 0
-          setSlide(false)
-        }, 1200)
-      })
-    }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.cancelAnimationFrame(frame)
-      window.clearTimeout(stopTimer)
-    }
   }, [])
 
+  // Keyboard (Esc) and click-outside handling
   useEffect(() => {
     if (!open) return
     closeRef.current?.focus()
@@ -166,63 +58,62 @@ export default function AdmissionsTab({ hideOnRoutes = ['/admissions'] }: { hide
     }
   }, [open, close])
 
-  if (!adm.visible || dismissed || routeHidden || shortLandscape) return null
+  if (!adm.visible || routeHidden) return null
 
-  const suppressed = morphing || inHero || inMarquee || inHideZone
-
-  const dismiss = () => {
-    try {
-      localStorage.setItem(
-        LS_DISMISS,
-        JSON.stringify({ key: ADMISSIONS.openDate, until: Date.now() + 7 * 86400000 })
-      )
-    } catch {
-      /* ignore */
-    }
-    setDismissed(true)
-    setOpen(false)
-  }
+  // Sliver is visible whenever we're past the hero
+  const isTabVisible = !inHero
 
   return (
     <div
       ref={rootRef}
-      aria-hidden={!open && (!show || suppressed || slide)}
-      inert={!open && (!show || suppressed || slide) ? true : undefined}
       className={[
         'adm-tab',
-        show && !suppressed ? 'adm-tab--visible' : '',
-        slide || suppressed ? 'adm-tab--hidden' : '',
+        isTabVisible ? 'adm-tab--visible' : '',
         open ? 'adm-tab--open' : '',
-        peek && !open ? 'adm-tab--peek' : '',
       ].filter(Boolean).join(' ')}
+      aria-label="Admissions quick access"
     >
-      <div className="adm-tab__card" role="dialog" aria-label="Admissions" aria-hidden={!open}>
-        <button ref={closeRef} className="adm-tab__close" type="button" onClick={close} aria-label="Close">
+      {/* Expanded Flyout Card */}
+      <div className="adm-tab__card" role="dialog" aria-label="Admissions Information" aria-hidden={!open}>
+        <button ref={closeRef} className="adm-tab__close" type="button" onClick={close} aria-label="Close admissions card">
           <span aria-hidden="true">✕</span>
         </button>
-        <span className="adm-tab__card-eyebrow">{adm.line1}</span>
-        <span className="adm-tab__card-date">{adm.line2}</span>
-        {adm.relative ? <span className="adm-tab__card-rel">{adm.relative}</span> : null}
-        <a className="adm-tab__call" href={adm.telHref} onClick={close}>
-          Call {adm.phoneDisplay}
-        </a>
-        <a className="adm-tab__enquire" href="#contact" onClick={close}>
-          Enquire online
-        </a>
-        <button className="adm-tab__dismiss" type="button" onClick={dismiss}>
-          Hide for 7 days
-        </button>
+
+        <div className="adm-tab__card-header">
+          <span className="adm-tab__card-eyebrow">
+            <span className="adm-tab__card-dot" aria-hidden="true" />
+            Admissions Open · 2027–28
+          </span>
+          <h3 className="adm-tab__card-date">{adm.line2}</h3>
+          {adm.relative ? <span className="adm-tab__card-rel">{adm.relative}</span> : null}
+        </div>
+
+        <div className="adm-tab__card-actions">
+          <a className="adm-tab__call" href={adm.telHref} onClick={close}>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span>Call {adm.phoneDisplay}</span>
+          </a>
+
+          <a className="adm-tab__wa" href={WA_LINK} target="_blank" rel="noopener noreferrer" onClick={close}>
+            <span>WhatsApp Enquiry</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
 
+      {/* Docked Edge Sliver Button */}
       <button
         ref={sliverRef}
         className="adm-tab__sliver"
         type="button"
         aria-expanded={open}
-        aria-label="Admissions information"
-        onClick={() => setOpen((value) => !value)}
+        aria-label="Toggle Admissions information"
+        onClick={() => setOpen((prev) => !prev)}
       >
-        <span className="adm-tab__label">Admissions Open</span>
+        <span className="adm-tab__dot" aria-hidden="true" />
+        <span className="adm-tab__label">Admissions Open '27</span>
       </button>
     </div>
   )
