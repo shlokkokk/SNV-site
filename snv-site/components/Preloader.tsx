@@ -167,7 +167,7 @@ export default function Preloader() {
 
         {/* Heading: Shree Narayan Vidhyalay */}
         <div className="preloader-text-reveal" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', marginBottom: '1.5rem', width: '100%' }}>
-          <h1
+          <div
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: 'clamp(2.5rem, 6vw, 4.5rem)',
@@ -180,7 +180,7 @@ export default function Preloader() {
             }}
           >
             SHREE NARAYAN
-          </h1>
+          </div>
           <h2
             style={{
               fontFamily: 'var(--font-display)',
