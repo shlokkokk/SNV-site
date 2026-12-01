@@ -73,7 +73,7 @@ export default function AdmissionsBanner() {
         <div className="adm-spread__left adm-panel__reveal">
           <div className="adm-status-line">
             <span className="adm-status-dot" aria-hidden="true" />
-            <span className="adm-status-label">Official Notification · AY 2027–28</span>
+            <span className="adm-status-label">Official Notification · Academic Year 2027–28</span>
           </div>
 
           <div className="adm-spread__date-block">
@@ -82,11 +82,11 @@ export default function AdmissionsBanner() {
           </div>
 
           <div className="adm-early-bird-callout">
-            <span className="adm-early-bird-star">◆</span>
-            <div>
-              <strong>Early Bird Discount (Nursery to Std 5)</strong><br />
-              <span>Special fee discount valid till 31st December 2026</span>
+            <div className="adm-early-bird-head">
+              <span className="adm-early-bird-star" aria-hidden="true">◆</span>
+              <strong>Early Bird Discount (Nursery to Std 5)</strong>
             </div>
+            <p className="adm-early-bird-sub">Special fee discount valid till 31st December 2026</p>
           </div>
 
           <p className="adm-spread__mission">
