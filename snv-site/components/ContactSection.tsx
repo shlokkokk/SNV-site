@@ -34,8 +34,8 @@ export default function ContactSection() {
       </h2>
 
       <div className="contact__grid">
-        <div>
-          <div className="contact__info__item">
+        <div className="contact__info-grid">
+          <div className="contact__info__item contact__info__item--wide">
             <span className="contact__info__label">Address</span>
             <address
               className="contact__info__value"
@@ -48,22 +48,27 @@ export default function ContactSection() {
           </div>
 
           <div className="contact__info__item">
-            <span className="contact__info__label">Call or WhatsApp</span>
-            <a href="tel:+919537575959" className="contact__info__value">
-              95375 75959
-            </a>
-          </div>
-
-          <div className="contact__info__item">
-            <span className="contact__info__label">Admissions Open From</span>
+            <span className="contact__info__label">Admissions Open</span>
             <span className="contact__info__value">1st December 2026</span>
           </div>
 
           <div className="contact__info__item">
             <span className="contact__info__label">Early Bird Discount</span>
             <span className="contact__info__value" style={{ color: 'var(--gold-light)' }}>
-              Nursery to Std 5 · Till 31 Dec 2026
+              Nursery–Std 5 · Till 31 Dec
             </span>
+          </div>
+
+          <div className="contact__info__item contact__info__item--wide contact__info__item--highlight">
+            <span className="contact__info__label">SNET Entrance &amp; Scholarship Test</span>
+            <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
+          </div>
+
+          <div className="contact__info__item">
+            <span className="contact__info__label">Call or WhatsApp</span>
+            <a href="tel:+919537575959" className="contact__info__value">
+              95375 75959
+            </a>
           </div>
 
           <div className="contact__info__item">
@@ -78,23 +83,12 @@ export default function ContactSection() {
               @shreenarayan.vidhyalay ↗
             </a>
           </div>
-
-          <div className="contact__info__item">
-            <span className="contact__info__label">SNET Entrance &amp; Scholarship Test</span>
-            <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
-          </div>
         </div>
 
-        <div>
-          <p style={{
-            fontFamily: 'var(--font-body)',
-            fontSize: '0.95rem',
-            color: 'rgba(250,250,250,0.72)',
-            lineHeight: 1.8,
-            marginBottom: '2.5rem',
-          }}>
-            Visit the school, meet our team and see where your child's big dreams can grow.
-            Admissions open for Nursery to KG, Std 1–8, Std 9–10, and Std 11–12 Science & Commerce.
+        <div className="contact__action-col">
+          <p className="contact__summary">
+            Visit the school, meet our team and see where your child&apos;s big dreams can grow.
+            Admissions open for Nursery to KG, Std 1–8, Std 9–10, and Std 11–12 Science &amp; Commerce.
           </p>
 
           <div className="contact__ctas">
@@ -102,7 +96,7 @@ export default function ContactSection() {
               href="https://wa.me/919537575959?text=Hi%2C%20I%20want%20to%20enquire%20about%20admissions"
               target="_blank"
               rel="noopener noreferrer"
-              className="contact-btn contact-btn--primary"
+              className="contact-btn contact-btn--primary contact-btn--full"
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M20.52 3.449C18.24 1.245 15.24 0 12.045 0 5.463 0 .104 5.334.101 11.893c0 2.096.549 4.14 1.595 5.945L0 24l6.335-1.652c1.746.943 3.71 1.444 5.71 1.444h.006c6.585 0 11.946-5.336 11.949-11.896 0-3.176-1.24-6.165-3.48-8.447z"/>

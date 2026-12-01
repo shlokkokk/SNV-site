@@ -99,10 +99,10 @@ export default function DealRoomSection() {
           </div>
         </div>
 
-        {/* Right side is just the 3D canvas behind */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <p style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.1rem, 2vw, 1.4rem)', fontWeight: 400, color: 'rgba(250,250,250,0.3)', fontStyle: 'italic', lineHeight: 1.6 }}>
-            "Future Business Leaders<br />Need Personal Attention."
+        {/* Right side: quote floating over the 3D canvas */}
+        <div className="dealroom__quote-wrap">
+          <p className="dealroom__quote">
+            &ldquo;Future Business Leaders<br />Need Personal Attention.&rdquo;
           </p>
         </div>
       </div>
