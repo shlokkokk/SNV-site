@@ -47,23 +47,50 @@ export default function ContactSection() {
             </address>
           </div>
 
-          <div className="contact__info__item">
-            <span className="contact__info__label">Admissions Open</span>
-            <span className="contact__info__value">1st Dec 2026</span>
-          </div>
+          {/* 3-Stage Editorial Admissions Milestone Ledger */}
+          <div className="contact__ledger contact__info__item--wide" aria-label="Key Admissions Dates">
+            <div className="contact__ledger-row">
+              <div className="contact__ledger-date">
+                <span className="contact__ledger-day">01</span>
+                <span className="contact__ledger-mon">DEC</span>
+              </div>
+              <div className="contact__ledger-body">
+                <strong className="contact__ledger-title">Admissions Open</strong>
+                <span className="contact__ledger-sub">Academic Year 2027–28 · Nursery to Std 12</span>
+              </div>
+              <span className="contact__ledger-tag contact__ledger-tag--live">
+                <span className="contact__ledger-dot" aria-hidden="true" />
+                OPEN
+              </span>
+            </div>
 
-          <div className="contact__info__item contact__info__item--earlybird">
-            <span className="contact__info__label contact__info__label--gold">
-              <span aria-hidden="true">◆ </span>Early Bird Discount
-            </span>
-            <span className="contact__info__value contact__info__value--strong">
-              Nursery–Std 5 · Till 31st Dec
-            </span>
-          </div>
+            <div className="contact__ledger-row contact__ledger-row--featured">
+              <div className="contact__ledger-date">
+                <span className="contact__ledger-day">31</span>
+                <span className="contact__ledger-mon">DEC</span>
+              </div>
+              <div className="contact__ledger-body">
+                <strong className="contact__ledger-title">Early Bird Discount</strong>
+                <span className="contact__ledger-sub">Nursery to Std 5 · Valid till 31st Dec 2026</span>
+              </div>
+              <span className="contact__ledger-tag contact__ledger-tag--gold">
+                THIS MONTH ONLY
+              </span>
+            </div>
 
-          <div className="contact__info__item contact__info__item--wide contact__info__item--highlight">
-            <span className="contact__info__label">SNET Entrance &amp; Scholarship Test</span>
-            <span className="contact__info__value">3rd January 2027 · Up to 100% on fees</span>
+            <a href="#scholarship" className="contact__ledger-row contact__ledger-row--snet">
+              <div className="contact__ledger-date">
+                <span className="contact__ledger-day">03</span>
+                <span className="contact__ledger-mon">JAN</span>
+              </div>
+              <div className="contact__ledger-body">
+                <strong className="contact__ledger-title">SNET Scholarship Test</strong>
+                <span className="contact__ledger-sub">Entrance Exam 2027 · Up to 100% off school fees</span>
+              </div>
+              <span className="contact__ledger-tag contact__ledger-tag--snet">
+                UP TO 100% OFF ↗
+              </span>
+            </a>
           </div>
 
           <div className="contact__info__item contact__info__item--split">

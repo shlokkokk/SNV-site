@@ -20,17 +20,19 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     let lenis: Lenis | null = null
 
     // Enable Lenis on desktop devices
+    let updateLenis: ((time: number) => void) | null = null
     const isDesktop = window.matchMedia('(hover: hover) and (pointer: fine)').matches && window.innerWidth > 768
     if (isDesktop) {
       lenis = new Lenis({
-        lerp: 0.09,
+        lerp: 0.052,
+        wheelMultiplier: 0.85,
         smoothWheel: true,
         touchMultiplier: 0,
       })
 
       lenis.on('scroll', ScrollTrigger.update)
 
-      const updateLenis = (time: number) => {
+      updateLenis = (time: number) => {
         lenis?.raf(time * 1000)
       }
 
@@ -75,11 +77,11 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
           if (lenis) {
             lenis.scrollTo(targetEl, {
               offset: window.innerWidth <= 768 ? -64 : -80,
-              duration: 1.4,
+              duration: 1.65,
               easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             })
           } else {
-            smoothScrollToTarget(targetEl, 1200)
+            smoothScrollToTarget(targetEl, 1350)
           }
           try {
             history.pushState(null, '', href)
@@ -100,6 +102,9 @@ export default function SmoothScroll({ children }: { children: ReactNode }) {
     return () => {
       document.removeEventListener('click', handleAnchorClick)
       window.removeEventListener('load', onLoad)
+      if (updateLenis) {
+        gsap.ticker.remove(updateLenis)
+      }
       if (lenis) {
         lenis.destroy()
       }
