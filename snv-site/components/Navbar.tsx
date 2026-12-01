@@ -60,10 +60,10 @@ export default function Navbar() {
       >
         <Link href="#hero" className="navbar__logo" onClick={closeMenu}>
           <img
-            src="/snv_logo_transparent.png"
+            src="/snv_logo_crest.webp"
             alt=""
             width={42}
-            height={56}
+            height={55}
             className="navbar__crest"
           />
           <span className="navbar__brand">Shree Narayan Vidhyalay</span>

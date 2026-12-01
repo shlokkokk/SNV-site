@@ -18,7 +18,7 @@ export default function Preloader() {
       // Smooth numeric count-up and progress bar sync
       gsap.to(counter, {
         val: 100,
-        duration: 1.5,
+        duration: 0.95,
         ease: 'power2.inOut',
         onUpdate() {
           const rounded = Math.round(counter.val)
@@ -34,39 +34,39 @@ export default function Preloader() {
       // Reveal text
       gsap.fromTo(
         '.preloader-text-reveal',
-        { y: 30, opacity: 0 },
+        { y: 24, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.55,
           ease: 'power3.out',
-          stagger: 0.1,
+          stagger: 0.07,
         }
       )
 
       // Curtain split wipe
-      const tl = gsap.timeline({ delay: 1.6 })
+      const tl = gsap.timeline({ delay: 1.0 })
 
       tl.to('.preloader-content', {
         opacity: 0,
         scale: 0.95,
-        duration: 0.35,
+        duration: 0.25,
         ease: 'power2.in',
       })
       .to(
         curtainTopRef.current,
         {
           yPercent: -100,
-          duration: 0.8,
+          duration: 0.55,
           ease: 'power4.inOut',
         },
-        '+=0.05'
+        '+=0.03'
       )
       .to(
         curtainBottomRef.current,
         {
           yPercent: 100,
-          duration: 0.8,
+          duration: 0.55,
           ease: 'power4.inOut',
           onComplete: () => {
             setRemoved(true)
@@ -144,10 +144,10 @@ export default function Preloader() {
         {/* Official School Crest */}
         <div className="preloader-text-reveal" style={{ marginBottom: '1.25rem' }}>
           <img
-            src="/snv_logo_transparent.png"
+            src="/snv_logo_crest.webp"
             alt="Shree Narayan Vidhyalay"
             width={60}
-            height={80}
+            height={79}
             style={{
               height: 'clamp(3.25rem, 10vw, 5rem)',
               width: 'auto',

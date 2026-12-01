@@ -10,10 +10,10 @@ export default function Footer() {
         <div className="footer__brand-block">
           <div className="footer__brand-head">
             <img
-              src="/snv_logo_transparent.png"
+              src="/snv_logo_crest.webp"
               alt=""
               width={36}
-              height={48}
+              height={47}
               className="footer__crest"
             />
             <div className="footer__logo">

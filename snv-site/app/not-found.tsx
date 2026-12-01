@@ -36,8 +36,10 @@ export default function NotFound() {
       {/* Official Crest */}
       <div style={{ marginBottom: '1.75rem', zIndex: 1 }}>
         <img
-          src="/snv_logo_transparent.png"
+          src="/snv_logo_crest.webp"
           alt="Shree Narayan Vidhyalay"
+          width={68}
+          height={89}
           style={{
             height: 'clamp(4rem, 10vw, 5.5rem)',
             width: 'auto',

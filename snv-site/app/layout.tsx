@@ -1,6 +1,29 @@
 import type { Metadata, Viewport } from 'next'
+import { Cormorant_Garamond, DM_Sans, Space_Mono } from 'next/font/google'
 import AdmissionsTab from '@/components/admissions/AdmissionsTab'
 import './globals.css'
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  style: ['normal', 'italic'],
+  variable: '--font-cormorant',
+  display: 'swap',
+})
+
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const spaceMono = Space_Mono({
+  subsets: ['latin'],
+  weight: ['400', '700'],
+  variable: '--font-space-mono',
+  display: 'swap',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://shreenarayanvidhyalay.com'),
@@ -243,7 +266,11 @@ const structuredDataGraph = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${cormorantGaramond.variable} ${dmSans.variable} ${spaceMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Knowledge Graph JSON-LD for Search Engines & AI Models */}
         <script

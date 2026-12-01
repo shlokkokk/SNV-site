@@ -806,7 +806,8 @@ export default function HeroParticles({
 
       W = hr.width
       H = hr.height
-      const dpr = Math.min(window.devicePixelRatio || 1, 2.5)
+      const mobile = window.innerWidth <= 768
+      const dpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2)
       renderer.setPixelRatio(dpr)
       renderer.setSize(W, H, false)
       camera.aspect = W / H
@@ -838,8 +839,7 @@ export default function HeroParticles({
       const radiusPx = coarse ? clamp(logoW * 0.08, 26, 58) : clamp(logoW * 0.2, 56, 150)
       uniforms.uRadius.value = radiusPx / scale
 
-      const mobile = window.innerWidth <= 768
-      const spacing = mobile ? clamp(logoW / 280, 1.2, 1.9) : clamp(logoW / 260, 1.35, 2.4)
+      const spacing = mobile ? clamp(logoW / 260, 1.35, 2.0) : clamp(logoW / 260, 1.35, 2.4)
       if (!builtSpacing || Math.abs(spacing - builtSpacing) / builtSpacing > 0.18) {
         void buildGeometry(spacing)
       }
@@ -854,7 +854,9 @@ export default function HeroParticles({
     ro.observe(host)
     if (fitRef.current) ro.observe(fitRef.current)
     window.addEventListener('orientationchange', scheduleLayout)
-    layout()
+    const initRaf = requestAnimationFrame(() => {
+      if (!disposed) layout()
+    })
 
     /* ---- pointer: cursor and touch ---- */
     const toLocal = (px: number, py: number) => ({
@@ -1046,6 +1048,7 @@ export default function HeroParticles({
 
     return () => {
       disposed = true
+      cancelAnimationFrame(initRaf)
       stop()
       window.clearTimeout(layoutTimer)
       ro.disconnect()
