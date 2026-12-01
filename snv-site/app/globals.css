@@ -931,10 +931,11 @@ body {
   font-size: 0.62rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(250, 250, 250, 0.7);
-  transition: color 0.3s ease;
+  color: #FFFFFF;
+  font-weight: 400;
+  transition: font-weight 0.3s ease;
 }
-.legacy-progress-hud__item.is-active { color: #FFFFFF; }
+.legacy-progress-hud__item.is-active { color: #FFFFFF; font-weight: 700; }
 .legacy-progress-hud__track {
   width: 100%;
   height: 1px;
@@ -2342,12 +2343,12 @@ a.contact__info__value:hover { color: var(--gold); }
   z-index: 4;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+  transition: opacity 0.35s ease;
 }
 section[data-admissions='on'] .hero-calltag-wrap {
   opacity: 1;
   visibility: visible;
-  transition: opacity 0.5s ease 0.4s, visibility 0s linear 0s;
+  transition: opacity 0.5s ease 0.4s;
 }
 section[data-admissions='static'] .hero-calltag-wrap {
   opacity: 1;
@@ -2499,17 +2500,15 @@ section[data-admissions='static'] .hero-calltag__rule { transform: scaleX(1); tr
   min-width: 0;
   opacity: 0;
   transform: translateY(0.375rem);
-  filter: blur(0.25rem);
   transition:
     opacity  0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s,
-    filter   0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.6s;
 }
 section[data-admissions='on'] .hero-calltag__copy {
-  opacity: 1; transform: translateY(0); filter: blur(0);
+  opacity: 1; transform: translateY(0);
 }
 section[data-admissions='static'] .hero-calltag__copy {
-  opacity: 1; transform: translateY(0); filter: blur(0); transition: none;
+  opacity: 1; transform: translateY(0); transition: none;
 }
 
 .hero-calltag__label {

@@ -1,23 +1,22 @@
 'use client'
 
-import { useState, useCallback } from 'react'
 import dynamic from 'next/dynamic'
 import SmoothScroll      from '@/components/SmoothScroll'
 import Cursor            from '@/components/Cursor'
+import Preloader         from '@/components/Preloader'
 import Navbar            from '@/components/Navbar'
 import HeroSection       from '@/components/HeroSection'
-import LegacySection     from '@/components/LegacySection'
-import AcademicsSection  from '@/components/AcademicsSection'
-import WhyUsSection      from '@/components/WhyUsSection'
-import SNESTSection      from '@/components/SNESTSection'
-import FacilitiesSection from '@/components/FacilitiesSection'
-import AdmissionsBanner  from '@/components/AdmissionsBanner'
-import DealRoomSection   from '@/components/DealRoomSection'
-import ContactSection    from '@/components/ContactSection'
-import Footer            from '@/components/Footer'
 import AdmissionsMarquee from '@/components/admissions/AdmissionsMarquee'
 
-const Preloader = dynamic(() => import('@/components/Preloader'), { ssr: false })
+const LegacySection     = dynamic(() => import('@/components/LegacySection'))
+const AcademicsSection  = dynamic(() => import('@/components/AcademicsSection'))
+const WhyUsSection      = dynamic(() => import('@/components/WhyUsSection'))
+const SNESTSection      = dynamic(() => import('@/components/SNESTSection'))
+const FacilitiesSection = dynamic(() => import('@/components/FacilitiesSection'))
+const AdmissionsBanner  = dynamic(() => import('@/components/AdmissionsBanner'))
+const DealRoomSection   = dynamic(() => import('@/components/DealRoomSection'))
+const ContactSection    = dynamic(() => import('@/components/ContactSection'))
+const Footer            = dynamic(() => import('@/components/Footer'))
 
 export default function Home() {
   return (

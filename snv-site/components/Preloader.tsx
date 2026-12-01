@@ -26,7 +26,7 @@ export default function Preloader() {
             counterRef.current.textContent = String(rounded).padStart(3, '0')
           }
           if (progressBarRef.current) {
-            progressBarRef.current.style.width = `${rounded}%`
+            progressBarRef.current.style.transform = `scaleX(${rounded / 100})`
           }
         },
       })
@@ -141,13 +141,15 @@ export default function Preloader() {
           userSelect: 'none',
         }}
       >
-        {/* Official School Crest */}
-        <div className="preloader-text-reveal" style={{ marginBottom: '1.25rem' }}>
+        {/* Official School Crest — immediately visible so LCP paints with zero render delay */}
+        <div style={{ marginBottom: '1.25rem' }}>
           <img
             src="/snv_logo_crest.webp"
             alt="Shree Narayan Vidhyalay"
             width={60}
             height={79}
+            fetchPriority="high"
+            decoding="sync"
             style={{
               height: 'clamp(3.25rem, 10vw, 5rem)',
               width: 'auto',
@@ -218,16 +220,18 @@ export default function Preloader() {
             <span style={{ fontSize: '0.75rem', color: 'rgba(200, 150, 62, 0.6)', fontFamily: 'var(--font-mono)' }}>%</span>
           </div>
 
-          {/* Dynamic Fill Progress Bar */}
+          {/* Dynamic Fill Progress Bar (GPU-composited scaleX) */}
           <div style={{ width: '100%', maxWidth: '14rem', height: '0.125rem', background: 'rgba(255, 255, 255, 0.1)', borderRadius: '0.5rem', overflow: 'hidden' }}>
             <div
               ref={progressBarRef}
               style={{
+                width: '100%',
                 height: '100%',
                 background: 'linear-gradient(to right, rgba(200, 150, 62, 0.5), #C8963E, #E8B86D)',
                 borderRadius: '0.5rem',
-                width: '0%',
-                transition: 'width 75ms linear',
+                transformOrigin: 'left center',
+                transform: 'scaleX(0)',
+                willChange: 'transform',
               }}
             />
           </div>

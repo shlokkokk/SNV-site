@@ -272,6 +272,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       suppressHydrationWarning
     >
       <head>
+        <link rel="preload" as="image" href="/snv_logo_crest.webp" fetchPriority="high" />
         {/* Knowledge Graph JSON-LD for Search Engines & AI Models */}
         <script
           type="application/ld+json"
