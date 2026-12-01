@@ -731,7 +731,7 @@ export default function HeroParticles({
     let mState: MState = 'logo'
     let mT = 0
     let nextMorphAt = 0
-    const M_FIRST = 3200
+    const M_FIRST = 900
     const M_IN = 2400
     const M_HOLD = 5000
     const M_OUT = 2200

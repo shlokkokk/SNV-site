@@ -89,7 +89,7 @@ export default function ContactSection() {
           <p style={{
             fontFamily: 'var(--font-body)',
             fontSize: '0.95rem',
-            color: 'rgba(250,250,250,0.4)',
+            color: 'rgba(250,250,250,0.72)',
             lineHeight: 1.8,
             marginBottom: '2.5rem',
           }}>

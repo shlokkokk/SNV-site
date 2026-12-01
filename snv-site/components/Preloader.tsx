@@ -146,6 +146,8 @@ export default function Preloader() {
           <img
             src="/snv_logo_transparent.png"
             alt="Shree Narayan Vidhyalay"
+            width={60}
+            height={80}
             style={{
               height: 'clamp(3.25rem, 10vw, 5rem)',
               width: 'auto',

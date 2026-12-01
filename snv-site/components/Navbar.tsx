@@ -61,7 +61,9 @@ export default function Navbar() {
         <Link href="#hero" className="navbar__logo" onClick={closeMenu}>
           <img
             src="/snv_logo_transparent.png"
-            alt="Shree Narayan Vidhyalay"
+            alt=""
+            width={42}
+            height={56}
             className="navbar__crest"
           />
           <span className="navbar__brand">Shree Narayan Vidhyalay</span>
@@ -114,7 +116,12 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile overlay menu */}
-      <div className={`mobile-nav${menuOpen ? ' open' : ''}`} role="dialog" aria-modal="true">
+      <div
+        className={`mobile-nav${menuOpen ? ' open' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation menu"
+      >
         <div className="mobile-nav__inner">
           <span className="mobile-nav__eyebrow">Navigation · Est. 1974</span>
           <ul className="mobile-nav__links">

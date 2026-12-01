@@ -87,18 +87,20 @@ export default function AcademicsSection() {
         <h2 className="academics__title">Your Path,<br /><em style={{ fontStyle: 'italic', color: 'var(--terracotta)' }}>Your Stream.</em></h2>
       </div>
 
-      {PROGRAMS.map((p) => (
-        <div key={p.num} className="program-row" role="listitem" tabIndex={0}>
-          <span className="program-row__num">{p.num}</span>
-          <span className="program-row__name">{p.name}</span>
-          <span className="program-row__tag">{p.tag}</span>
-          <span className="program-row__arrow" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-              <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </span>
-        </div>
-      ))}
+      <div role="list">
+        {PROGRAMS.map((p) => (
+          <div key={p.num} className="program-row" role="listitem" tabIndex={0}>
+            <span className="program-row__num">{p.num}</span>
+            <span className="program-row__name">{p.name}</span>
+            <span className="program-row__tag">{p.tag}</span>
+            <span className="program-row__arrow" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path d="M4 10h12M12 6l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </div>
+        ))}
+      </div>
 
       {/* Statutory Government Approval Transparency Note */}
       <div className="academics__disclaimer">
