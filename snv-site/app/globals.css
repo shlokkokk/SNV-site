@@ -1856,10 +1856,12 @@ body {
   border-right: 1px solid rgba(200, 150, 62, 0.22);
 }
 .contact__ledger-day {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-  font-weight: 500;
-  line-height: 0.95;
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
   color: var(--white);
 }
 .contact__ledger-row--featured .contact__ledger-day {
@@ -1992,10 +1994,44 @@ a.contact__info__value:hover { color: var(--gold); }
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.6rem;
   }
   .contact__info__item--split .contact__info__label {
     margin-bottom: 0;
+    white-space: nowrap;
+  }
+  .contact__ledger-row {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas:
+      "date title tag"
+      "date sub   sub";
+    row-gap: 0.3rem;
+    column-gap: 0.7rem;
+    padding: 0.85rem 0.85rem;
+  }
+  .contact__ledger-date {
+    grid-area: date;
+    align-self: center;
+    min-width: 2.35rem;
+    padding-right: 0.65rem;
+  }
+  .contact__ledger-body {
+    display: contents;
+  }
+  .contact__ledger-title {
+    grid-area: title;
+    align-self: center;
+    font-size: clamp(0.84rem, 3.6vw, 0.95rem);
+  }
+  .contact__ledger-tag {
+    grid-area: tag;
+    align-self: center;
+    font-size: clamp(0.5rem, 2.1vw, 0.56rem);
+    padding: 0.24rem 0.5rem;
+  }
+  .contact__ledger-sub {
+    grid-area: sub;
+    font-size: clamp(0.72rem, 3vw, 0.78rem);
   }
 }
 
