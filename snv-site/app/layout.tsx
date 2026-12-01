@@ -127,16 +127,6 @@ export const metadata: Metadata = {
       'Nursery to Std 12 · English Medium · Vadodara. Personal attention, max 20–25 per class, no extra tuition. Admissions Open 1st December 2026.',
     images: ['/og-image.png'],
   },
-  icons: {
-    icon: [
-      { url: '/snv_logo.svg', type: 'image/svg+xml', sizes: 'any' },
-      { url: '/snv_logo_tight.png', type: 'image/png' },
-    ],
-    shortcut: ['/snv_logo.svg'],
-    apple: [
-      { url: '/snv_logo_tight.png', type: 'image/png' },
-    ],
-  },
 }
 
 export const viewport: Viewport = {
